@@ -57,6 +57,10 @@ public class AdSetCategoryBid {
   @SerializedName(SERIALIZED_NAME_CATEGORY_NAME)
   private String categoryName;
 
+  public static final String SERIALIZED_NAME_ID = "id";
+  @SerializedName(SERIALIZED_NAME_ID)
+  private String id;
+
   public AdSetCategoryBid() {
   }
 
@@ -101,6 +105,28 @@ public class AdSetCategoryBid {
 
   public void setCategoryName(String categoryName) {
     this.categoryName = categoryName;
+  }
+
+
+  public AdSetCategoryBid id(String id) {
+    
+    this.id = id;
+    return this;
+  }
+
+   /**
+   * Get id
+   * @return id
+  **/
+  @javax.annotation.Nullable
+
+  public String getId() {
+    return id;
+  }
+
+
+  public void setId(String id) {
+    this.id = id;
   }
 
   /**
@@ -159,7 +185,8 @@ public class AdSetCategoryBid {
     }
     AdSetCategoryBid adSetCategoryBid = (AdSetCategoryBid) o;
     return Objects.equals(this.bidAmount, adSetCategoryBid.bidAmount) &&
-        Objects.equals(this.categoryName, adSetCategoryBid.categoryName)&&
+        Objects.equals(this.categoryName, adSetCategoryBid.categoryName) &&
+        Objects.equals(this.id, adSetCategoryBid.id)&&
         Objects.equals(this.additionalProperties, adSetCategoryBid.additionalProperties);
   }
 
@@ -169,7 +196,7 @@ public class AdSetCategoryBid {
 
   @Override
   public int hashCode() {
-    return Objects.hash(bidAmount, categoryName, additionalProperties);
+    return Objects.hash(bidAmount, categoryName, id, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -185,6 +212,7 @@ public class AdSetCategoryBid {
     sb.append("class AdSetCategoryBid {\n");
     sb.append("    bidAmount: ").append(toIndentedString(bidAmount)).append("\n");
     sb.append("    categoryName: ").append(toIndentedString(categoryName)).append("\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -210,6 +238,7 @@ public class AdSetCategoryBid {
     openapiFields = new HashSet<String>();
     openapiFields.add("bidAmount");
     openapiFields.add("categoryName");
+    openapiFields.add("id");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -229,6 +258,9 @@ public class AdSetCategoryBid {
       }
       if ((jsonObj.get("categoryName") != null && !jsonObj.get("categoryName").isJsonNull()) && !jsonObj.get("categoryName").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `categoryName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("categoryName").toString()));
+      }
+      if ((jsonObj.get("id") != null && !jsonObj.get("id").isJsonNull()) && !jsonObj.get("id").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
       }
   }
 

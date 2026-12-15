@@ -163,7 +163,7 @@ public class RecoApi {
 
     /**
      * /experimental/marketing-solutions/ads/{ad-id}/product-boost/{product-set-id}
-     * Create or update product boosting configuration
+     * Create or update a product boost for an ad &lt;br /&gt; Create or update product boosting configuration
      * @param adId ID of the ad (required)
      * @param productSetId ID of the product set (required)
      * @param valueResourceInputOfBoostingConfigurationRequest  (optional)
@@ -183,7 +183,7 @@ public class RecoApi {
 
     /**
      * /experimental/marketing-solutions/ads/{ad-id}/product-boost/{product-set-id}
-     * Create or update product boosting configuration
+     * Create or update a product boost for an ad &lt;br /&gt; Create or update product boosting configuration
      * @param adId ID of the ad (required)
      * @param productSetId ID of the product set (required)
      * @param valueResourceInputOfBoostingConfigurationRequest  (optional)
@@ -204,7 +204,7 @@ public class RecoApi {
 
     /**
      * /experimental/marketing-solutions/ads/{ad-id}/product-boost/{product-set-id} (asynchronously)
-     * Create or update product boosting configuration
+     * Create or update a product boost for an ad &lt;br /&gt; Create or update product boosting configuration
      * @param adId ID of the ad (required)
      * @param productSetId ID of the product set (required)
      * @param valueResourceInputOfBoostingConfigurationRequest  (optional)
@@ -295,7 +295,7 @@ public class RecoApi {
 
     /**
      * /experimental/product-sets
-     * Create a new product set
+     * Create a product set &lt;br /&gt; Create a new product set
      * @param valueResourceInputOfCreateProductSetRequest  (required)
      * @return ResourceOutcomeOfProductSet
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -312,7 +312,7 @@ public class RecoApi {
 
     /**
      * /experimental/product-sets
-     * Create a new product set
+     * Create a product set &lt;br /&gt; Create a new product set
      * @param valueResourceInputOfCreateProductSetRequest  (required)
      * @return ApiResponse&lt;ResourceOutcomeOfProductSet&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -330,7 +330,7 @@ public class RecoApi {
 
     /**
      * /experimental/product-sets (asynchronously)
-     * Create a new product set
+     * Create a product set &lt;br /&gt; Create a new product set
      * @param valueResourceInputOfCreateProductSetRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -425,7 +425,7 @@ public class RecoApi {
 
     /**
      * /experimental/marketing-solutions/ads/{ad-id}/product-boost/{product-set-id}
-     * Delete association and configuration.
+     * Delete a product boost for an ad &lt;br /&gt; Delete association and configuration.
      * @param adId ID of the ad (required)
      * @param productSetId ID of the product set (required)
      * @return ValueResourceOutcomeOfBoostedAdProductSet
@@ -443,7 +443,7 @@ public class RecoApi {
 
     /**
      * /experimental/marketing-solutions/ads/{ad-id}/product-boost/{product-set-id}
-     * Delete association and configuration.
+     * Delete a product boost for an ad &lt;br /&gt; Delete association and configuration.
      * @param adId ID of the ad (required)
      * @param productSetId ID of the product set (required)
      * @return ApiResponse&lt;ValueResourceOutcomeOfBoostedAdProductSet&gt;
@@ -462,7 +462,7 @@ public class RecoApi {
 
     /**
      * /experimental/marketing-solutions/ads/{ad-id}/product-boost/{product-set-id} (asynchronously)
-     * Delete association and configuration.
+     * Delete a product boost for an ad &lt;br /&gt; Delete association and configuration.
      * @param adId ID of the ad (required)
      * @param productSetId ID of the product set (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -551,7 +551,7 @@ public class RecoApi {
 
     /**
      * /experimental/ads/{ad-id}/product-filter
-     * Disable product filtering for a given ad
+     * Disable product filtering for an ad &lt;br /&gt; Disable product filtering for a given ad
      * @param adId ID of the ad (required)
      * @return ValueResourceOutcomeOfProductFilterConfig
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -568,7 +568,7 @@ public class RecoApi {
 
     /**
      * /experimental/ads/{ad-id}/product-filter
-     * Disable product filtering for a given ad
+     * Disable product filtering for an ad &lt;br /&gt; Disable product filtering for a given ad
      * @param adId ID of the ad (required)
      * @return ApiResponse&lt;ValueResourceOutcomeOfProductFilterConfig&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -586,7 +586,7 @@ public class RecoApi {
 
     /**
      * /experimental/ads/{ad-id}/product-filter (asynchronously)
-     * Disable product filtering for a given ad
+     * Disable product filtering for an ad &lt;br /&gt; Disable product filtering for a given ad
      * @param adId ID of the ad (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -676,7 +676,7 @@ public class RecoApi {
 
     /**
      * /experimental/ads/{ad-id}/product-filter
-     * Enable product filtering for a given ad
+     * Enable product filtering for an ad &lt;br /&gt; Enable product filtering for a given ad
      * @param adId ID of the ad (required)
      * @param valueResourceInputOfCreateProductFilterRequest  (optional)
      * @return ValueResourceOutcomeOfProductFilterConfig
@@ -694,7 +694,7 @@ public class RecoApi {
 
     /**
      * /experimental/ads/{ad-id}/product-filter
-     * Enable product filtering for a given ad
+     * Enable product filtering for an ad &lt;br /&gt; Enable product filtering for a given ad
      * @param adId ID of the ad (required)
      * @param valueResourceInputOfCreateProductFilterRequest  (optional)
      * @return ApiResponse&lt;ValueResourceOutcomeOfProductFilterConfig&gt;
@@ -713,7 +713,7 @@ public class RecoApi {
 
     /**
      * /experimental/ads/{ad-id}/product-filter (asynchronously)
-     * Enable product filtering for a given ad
+     * Enable product filtering for an ad &lt;br /&gt; Enable product filtering for a given ad
      * @param adId ID of the ad (required)
      * @param valueResourceInputOfCreateProductFilterRequest  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -809,7 +809,7 @@ public class RecoApi {
 
     /**
      * /experimental/marketing-solutions/ads/{ad-id}/product-boost/{product-set-id}
-     * Fetch boosting association and configuration
+     * Get a product boost for an ad &lt;br /&gt; Fetch boosting association and configuration
      * @param adId ID of the ad (required)
      * @param productSetId ID of the product set (required)
      * @return ValueResourceOutcomeOfBoostedAdProductSet
@@ -827,7 +827,7 @@ public class RecoApi {
 
     /**
      * /experimental/marketing-solutions/ads/{ad-id}/product-boost/{product-set-id}
-     * Fetch boosting association and configuration
+     * Get a product boost for an ad &lt;br /&gt; Fetch boosting association and configuration
      * @param adId ID of the ad (required)
      * @param productSetId ID of the product set (required)
      * @return ApiResponse&lt;ValueResourceOutcomeOfBoostedAdProductSet&gt;
@@ -846,7 +846,7 @@ public class RecoApi {
 
     /**
      * /experimental/marketing-solutions/ads/{ad-id}/product-boost/{product-set-id} (asynchronously)
-     * Fetch boosting association and configuration
+     * Get a product boost for an ad &lt;br /&gt; Fetch boosting association and configuration
      * @param adId ID of the ad (required)
      * @param productSetId ID of the product set (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -940,7 +940,7 @@ public class RecoApi {
 
     /**
      * /experimental/marketing-solutions/dataset/{dataset-id}/product-boost
-     * Fetch boosting association and configuration for a given partner
+     * List product boosts for a dataset &lt;br /&gt; Fetch boosting association and configuration for a given partner
      * @param datasetId ID of the dataset (required)
      * @param clientType Client type filter (optional)
      * @return ValueResourceCollectionOutcomeOfBoostedAdProductSet
@@ -958,7 +958,7 @@ public class RecoApi {
 
     /**
      * /experimental/marketing-solutions/dataset/{dataset-id}/product-boost
-     * Fetch boosting association and configuration for a given partner
+     * List product boosts for a dataset &lt;br /&gt; Fetch boosting association and configuration for a given partner
      * @param datasetId ID of the dataset (required)
      * @param clientType Client type filter (optional)
      * @return ApiResponse&lt;ValueResourceCollectionOutcomeOfBoostedAdProductSet&gt;
@@ -977,7 +977,7 @@ public class RecoApi {
 
     /**
      * /experimental/marketing-solutions/dataset/{dataset-id}/product-boost (asynchronously)
-     * Fetch boosting association and configuration for a given partner
+     * List product boosts for a dataset &lt;br /&gt; Fetch boosting association and configuration for a given partner
      * @param datasetId ID of the dataset (required)
      * @param clientType Client type filter (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -1066,7 +1066,7 @@ public class RecoApi {
 
     /**
      * /experimental/marketing-solutions/ads/{ad-id}/product-boost
-     * Fetch all boosting associations and configurations
+     * List product boosts for an ad &lt;br /&gt; Fetch all boosting associations and configurations
      * @param adId ID of the ad (required)
      * @return ValueResourceCollectionOutcomeOfBoostedAdProductSet
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1083,7 +1083,7 @@ public class RecoApi {
 
     /**
      * /experimental/marketing-solutions/ads/{ad-id}/product-boost
-     * Fetch all boosting associations and configurations
+     * List product boosts for an ad &lt;br /&gt; Fetch all boosting associations and configurations
      * @param adId ID of the ad (required)
      * @return ApiResponse&lt;ValueResourceCollectionOutcomeOfBoostedAdProductSet&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1101,7 +1101,7 @@ public class RecoApi {
 
     /**
      * /experimental/marketing-solutions/ads/{ad-id}/product-boost (asynchronously)
-     * Fetch all boosting associations and configurations
+     * List product boosts for an ad &lt;br /&gt; Fetch all boosting associations and configurations
      * @param adId ID of the ad (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1189,7 +1189,7 @@ public class RecoApi {
 
     /**
      * /experimental/ads/{ad-id}/product-filter
-     * Fetch product filtering configuration for a given ad
+     * Get product filtering for an ad &lt;br /&gt; Fetch product filtering configuration for a given ad
      * @param adId ID of the ad (required)
      * @return ValueResourceOutcomeOfProductFilterConfig
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1206,7 +1206,7 @@ public class RecoApi {
 
     /**
      * /experimental/ads/{ad-id}/product-filter
-     * Fetch product filtering configuration for a given ad
+     * Get product filtering for an ad &lt;br /&gt; Fetch product filtering configuration for a given ad
      * @param adId ID of the ad (required)
      * @return ApiResponse&lt;ValueResourceOutcomeOfProductFilterConfig&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1224,7 +1224,7 @@ public class RecoApi {
 
     /**
      * /experimental/ads/{ad-id}/product-filter (asynchronously)
-     * Fetch product filtering configuration for a given ad
+     * Get product filtering for an ad &lt;br /&gt; Fetch product filtering configuration for a given ad
      * @param adId ID of the ad (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1312,7 +1312,7 @@ public class RecoApi {
 
     /**
      * /experimental/product-sets/{product-set-id}/product-filters
-     * Fetch product filtering usages for a given product set
+     * List ads filtered by a product set &lt;br /&gt; Fetch product filtering usages for a given product set
      * @param productSetId ID of the product set (required)
      * @return ValueResourceCollectionOutcomeOfProductFilterConfig
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1329,7 +1329,7 @@ public class RecoApi {
 
     /**
      * /experimental/product-sets/{product-set-id}/product-filters
-     * Fetch product filtering usages for a given product set
+     * List ads filtered by a product set &lt;br /&gt; Fetch product filtering usages for a given product set
      * @param productSetId ID of the product set (required)
      * @return ApiResponse&lt;ValueResourceCollectionOutcomeOfProductFilterConfig&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1347,7 +1347,7 @@ public class RecoApi {
 
     /**
      * /experimental/product-sets/{product-set-id}/product-filters (asynchronously)
-     * Fetch product filtering usages for a given product set
+     * List ads filtered by a product set &lt;br /&gt; Fetch product filtering usages for a given product set
      * @param productSetId ID of the product set (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1435,7 +1435,7 @@ public class RecoApi {
 
     /**
      * /experimental/product-sets/{product-set-id}
-     * Fetch an existing product set
+     * Get a product set &lt;br /&gt; Fetch an existing product set
      * @param productSetId ID of the product set (required)
      * @return ResourceOutcomeOfProductSet
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1452,7 +1452,7 @@ public class RecoApi {
 
     /**
      * /experimental/product-sets/{product-set-id}
-     * Fetch an existing product set
+     * Get a product set &lt;br /&gt; Fetch an existing product set
      * @param productSetId ID of the product set (required)
      * @return ApiResponse&lt;ResourceOutcomeOfProductSet&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1470,7 +1470,7 @@ public class RecoApi {
 
     /**
      * /experimental/product-sets/{product-set-id} (asynchronously)
-     * Fetch an existing product set
+     * Get a product set &lt;br /&gt; Fetch an existing product set
      * @param productSetId ID of the product set (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1558,7 +1558,7 @@ public class RecoApi {
 
     /**
      * /experimental/product-sets/dataset/{dataset-id}
-     * Fetch product sets of a given dataset
+     * List product sets for a dataset &lt;br /&gt; Fetch product sets of a given dataset
      * @param datasetId The ID of the dataset that should be used for product set retrieval (required)
      * @return ResourceCollectionOutcomeOfProductSet
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1575,7 +1575,7 @@ public class RecoApi {
 
     /**
      * /experimental/product-sets/dataset/{dataset-id}
-     * Fetch product sets of a given dataset
+     * List product sets for a dataset &lt;br /&gt; Fetch product sets of a given dataset
      * @param datasetId The ID of the dataset that should be used for product set retrieval (required)
      * @return ApiResponse&lt;ResourceCollectionOutcomeOfProductSet&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1593,7 +1593,7 @@ public class RecoApi {
 
     /**
      * /experimental/product-sets/dataset/{dataset-id} (asynchronously)
-     * Fetch product sets of a given dataset
+     * List product sets for a dataset &lt;br /&gt; Fetch product sets of a given dataset
      * @param datasetId The ID of the dataset that should be used for product set retrieval (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1688,7 +1688,7 @@ public class RecoApi {
 
     /**
      * /experimental/product-sets/{product-set-id}
-     * Patch an existing product set
+     * Update a product set &lt;br /&gt; Patch an existing product set
      * @param productSetId ID of the product set (required)
      * @param valueResourceInputOfPatchProductSetRequest  (required)
      * @return ResourceOutcomeOfProductSet
@@ -1706,7 +1706,7 @@ public class RecoApi {
 
     /**
      * /experimental/product-sets/{product-set-id}
-     * Patch an existing product set
+     * Update a product set &lt;br /&gt; Patch an existing product set
      * @param productSetId ID of the product set (required)
      * @param valueResourceInputOfPatchProductSetRequest  (required)
      * @return ApiResponse&lt;ResourceOutcomeOfProductSet&gt;
@@ -1725,7 +1725,7 @@ public class RecoApi {
 
     /**
      * /experimental/product-sets/{product-set-id} (asynchronously)
-     * Patch an existing product set
+     * Update a product set &lt;br /&gt; Patch an existing product set
      * @param productSetId ID of the product set (required)
      * @param valueResourceInputOfPatchProductSetRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1814,7 +1814,7 @@ public class RecoApi {
 
     /**
      * /experimental/product-sets/{product-set-id}
-     * Remove a product set
+     * Delete a product set &lt;br /&gt; Remove a product set
      * @param productSetId ID of the product set to remove (required)
      * @return Outcome
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1831,7 +1831,7 @@ public class RecoApi {
 
     /**
      * /experimental/product-sets/{product-set-id}
-     * Remove a product set
+     * Delete a product set &lt;br /&gt; Remove a product set
      * @param productSetId ID of the product set to remove (required)
      * @return ApiResponse&lt;Outcome&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1849,7 +1849,7 @@ public class RecoApi {
 
     /**
      * /experimental/product-sets/{product-set-id} (asynchronously)
-     * Remove a product set
+     * Delete a product set &lt;br /&gt; Remove a product set
      * @param productSetId ID of the product set to remove (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

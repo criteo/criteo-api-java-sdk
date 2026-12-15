@@ -234,7 +234,7 @@ public class ProductSet {
   }
 
    /**
-   * The creation date of the product set (UTC time in ISO8601 format). Example: \&quot;02/25/2022 14:51:26\&quot;.  Can be null if the value isn&#39;t available.
+   * The creation date of the product set (UTC time in ISO8601 format). Example: \&quot;02/25/2022 14:51:26\&quot;.
    * @return creationDate
   **/
   @javax.annotation.Nonnull
@@ -322,7 +322,7 @@ public class ProductSet {
   }
 
    /**
-   * Get keepVariantProducts
+   * Deprecated. Always false. Kept for backward compatibility with clients that require this property.
    * @return keepVariantProducts
   **/
   @javax.annotation.Nonnull
@@ -388,7 +388,7 @@ public class ProductSet {
   }
 
    /**
-   * The number of products matching the product set.  Can be null for newly created product set.
+   * The number of products matching the product set.  Always included, null when unavailable including for newly created product sets.
    * @return numberOfProducts
   **/
   @javax.annotation.Nullable

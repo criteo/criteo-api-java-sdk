@@ -2,13 +2,13 @@
 
 # SupplyVendor
 
-Supply Vendor model
+A supply vendor available for targeting.
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**name** | **String** |  |  [optional] |
+|**name** | **String** | Name of the supply vendor. |  [optional] |
 
 
 

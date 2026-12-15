@@ -10,8 +10,8 @@ Fields of a campaign that may be changed after creation.  Omitted fields remain 
 |------------ | ------------- | ------------- | -------------|
 |**attributionSettings** | [**AttributionSettingsUpdateModel**](AttributionSettingsUpdateModel.md) |  |  [optional] |
 |**budgetDetails** | [**DynamicBudgetUpdateModel**](DynamicBudgetUpdateModel.md) |  |  [optional] |
+|**campaignName** | **String** |  |  [optional] |
 |**companyName** | [**StringNillableV2**](StringNillableV2.md) |  |  [optional] |
-|**name** | **String** |  |  [optional] |
 |**onBehalfCompanyName** | [**StringNillableV2**](StringNillableV2.md) |  |  [optional] |
 |**scheduleDetails** | [**ScheduleDetailsUpdateModel**](ScheduleDetailsUpdateModel.md) |  |  [optional] |
 

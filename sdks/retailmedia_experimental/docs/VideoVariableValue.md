@@ -2,16 +2,13 @@
 
 # VideoVariableValue
 
-A value of a template video variable
+The value of a video variable: an uploaded video asset.
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**duration** | **String** | The video&#39;s duration |  |
-|**height** | **Integer** | The video&#39;s height |  |
-|**url** | **String** | The vast video url |  |
-|**width** | **Integer** | The video&#39;s width |  |
+|**assetId** | **String** | The id of the uploaded video asset, which must belong to the account. |  |
 
 
 

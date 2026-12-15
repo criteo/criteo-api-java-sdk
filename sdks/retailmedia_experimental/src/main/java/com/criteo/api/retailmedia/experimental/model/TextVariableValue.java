@@ -44,7 +44,7 @@ import java.util.Set;
 import com.criteo.api.retailmedia.experimental.JSON;
 
 /**
- * A value of a template text variable
+ * The value of a text variable.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class TextVariableValue {
@@ -62,10 +62,10 @@ public class TextVariableValue {
   }
 
    /**
-   * The displayed text
+   * The text displayed. Its length is limited by the variable&#39;s {maxChars}.
    * @return text
   **/
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
 
   public String getText() {
     return text;

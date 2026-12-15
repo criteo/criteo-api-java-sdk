@@ -24,7 +24,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
 /**
- * The servability result for a line item.
+ * Overall diagnostic status indicating whether the line item can serve.
  */
 @JsonAdapter(CheckStatus.Adapter.class)
 public enum CheckStatus {

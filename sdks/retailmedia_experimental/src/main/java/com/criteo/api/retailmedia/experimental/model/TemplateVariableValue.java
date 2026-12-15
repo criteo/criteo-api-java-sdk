@@ -51,7 +51,7 @@ import java.util.Set;
 import com.criteo.api.retailmedia.experimental.JSON;
 
 /**
- * A value for a variable in a creative template.
+ * The value of one template variable. Exactly one of the value properties is set, and it matches  the variable&#39;s type in the template.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class TemplateVariableValue {
@@ -71,9 +71,9 @@ public class TemplateVariableValue {
   @SerializedName(SERIALIZED_NAME_HYPERLINK_VARIABLE_VALUE)
   private HyperlinkVariableValue hyperlinkVariableValue;
 
-  public static final String SERIALIZED_NAME_ID = "id";
-  @SerializedName(SERIALIZED_NAME_ID)
-  private String id;
+  public static final String SERIALIZED_NAME_TEMPLATE_VARIABLE_ID = "templateVariableId";
+  @SerializedName(SERIALIZED_NAME_TEMPLATE_VARIABLE_ID)
+  private String templateVariableId;
 
   public static final String SERIALIZED_NAME_TEXT_VARIABLE_VALUE = "textVariableValue";
   @SerializedName(SERIALIZED_NAME_TEXT_VARIABLE_VALUE)
@@ -174,25 +174,25 @@ public class TemplateVariableValue {
   }
 
 
-  public TemplateVariableValue id(String id) {
+  public TemplateVariableValue templateVariableId(String templateVariableId) {
     
-    this.id = id;
+    this.templateVariableId = templateVariableId;
     return this;
   }
 
    /**
-   * The id of the template variable the value is applied to
-   * @return id
+   * The id of the template variable this value is for.
+   * @return templateVariableId
   **/
   @javax.annotation.Nonnull
 
-  public String getId() {
-    return id;
+  public String getTemplateVariableId() {
+    return templateVariableId;
   }
 
 
-  public void setId(String id) {
-    this.id = id;
+  public void setTemplateVariableId(String templateVariableId) {
+    this.templateVariableId = templateVariableId;
   }
 
 
@@ -254,7 +254,7 @@ public class TemplateVariableValue {
         Objects.equals(this.colorVariableValue, templateVariableValue.colorVariableValue) &&
         Objects.equals(this.filesVariableValue, templateVariableValue.filesVariableValue) &&
         Objects.equals(this.hyperlinkVariableValue, templateVariableValue.hyperlinkVariableValue) &&
-        Objects.equals(this.id, templateVariableValue.id) &&
+        Objects.equals(this.templateVariableId, templateVariableValue.templateVariableId) &&
         Objects.equals(this.textVariableValue, templateVariableValue.textVariableValue) &&
         Objects.equals(this.videoVariableValue, templateVariableValue.videoVariableValue);
   }
@@ -265,7 +265,7 @@ public class TemplateVariableValue {
 
   @Override
   public int hashCode() {
-    return Objects.hash(choiceVariableValue, colorVariableValue, filesVariableValue, hyperlinkVariableValue, id, textVariableValue, videoVariableValue);
+    return Objects.hash(choiceVariableValue, colorVariableValue, filesVariableValue, hyperlinkVariableValue, templateVariableId, textVariableValue, videoVariableValue);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -283,7 +283,7 @@ public class TemplateVariableValue {
     sb.append("    colorVariableValue: ").append(toIndentedString(colorVariableValue)).append("\n");
     sb.append("    filesVariableValue: ").append(toIndentedString(filesVariableValue)).append("\n");
     sb.append("    hyperlinkVariableValue: ").append(toIndentedString(hyperlinkVariableValue)).append("\n");
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    templateVariableId: ").append(toIndentedString(templateVariableId)).append("\n");
     sb.append("    textVariableValue: ").append(toIndentedString(textVariableValue)).append("\n");
     sb.append("    videoVariableValue: ").append(toIndentedString(videoVariableValue)).append("\n");
     sb.append("}");
@@ -312,13 +312,13 @@ public class TemplateVariableValue {
     openapiFields.add("colorVariableValue");
     openapiFields.add("filesVariableValue");
     openapiFields.add("hyperlinkVariableValue");
-    openapiFields.add("id");
+    openapiFields.add("templateVariableId");
     openapiFields.add("textVariableValue");
     openapiFields.add("videoVariableValue");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
-    openapiRequiredFields.add("id");
+    openapiRequiredFields.add("templateVariableId");
   }
 
  /**
@@ -364,8 +364,8 @@ public class TemplateVariableValue {
       if (jsonObj.get("hyperlinkVariableValue") != null && !jsonObj.get("hyperlinkVariableValue").isJsonNull()) {
         HyperlinkVariableValue.validateJsonObject(jsonObj.getAsJsonObject("hyperlinkVariableValue"));
       }
-      if (!jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+      if (!jsonObj.get("templateVariableId").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `templateVariableId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("templateVariableId").toString()));
       }
       // validate the optional field `textVariableValue`
       if (jsonObj.get("textVariableValue") != null && !jsonObj.get("textVariableValue").isJsonNull()) {

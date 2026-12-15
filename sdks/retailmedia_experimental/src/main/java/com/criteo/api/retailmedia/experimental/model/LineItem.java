@@ -15,8 +15,8 @@ package com.criteo.api.retailmedia.experimental.model;
 
 import java.util.Objects;
 import java.util.Arrays;
-import com.criteo.api.retailmedia.experimental.model.FlightDates;
-import com.criteo.api.retailmedia.experimental.model.OnsiteDisplayAttributes;
+import com.criteo.api.retailmedia.experimental.model.FlightDatesModel;
+import com.criteo.api.retailmedia.experimental.model.OnsiteDisplayLineItemDetails;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -47,14 +47,10 @@ import java.util.Set;
 import com.criteo.api.retailmedia.experimental.JSON;
 
 /**
- * Line Item search attributes
+ * A unit of ad delivery configuration within a campaign. It defines how a specific subset of ads  is targeted.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class LineItem {
-  public static final String SERIALIZED_NAME_ACCOUNT_ID = "accountId";
-  @SerializedName(SERIALIZED_NAME_ACCOUNT_ID)
-  private String accountId;
-
   /**
    * Indicates whether the line item has budget headroom to serve ads.
    */
@@ -91,7 +87,7 @@ public class LineItem {
           return b;
         }
       }
-      return null;
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
     }
 
     public static class Adapter extends TypeAdapter<BudgetStatusEnum> {
@@ -112,66 +108,17 @@ public class LineItem {
   @SerializedName(SERIALIZED_NAME_BUDGET_STATUS)
   private BudgetStatusEnum budgetStatus;
 
-  /**
-   * The buy type of the line item.
-   */
-  @JsonAdapter(BuyTypeEnum.Adapter.class)
-  public enum BuyTypeEnum {
-    AUCTION("Auction"),
-    
-    PREFERREDDEALS("PreferredDeals"),
-    
-    SPONSORSHIP("Sponsorship");
-
-    private String value;
-
-    BuyTypeEnum(String value) {
-      this.value = value;
-    }
-
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    public static BuyTypeEnum fromValue(String value) {
-      for (BuyTypeEnum b : BuyTypeEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      return null;
-    }
-
-    public static class Adapter extends TypeAdapter<BuyTypeEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final BuyTypeEnum enumeration) throws IOException {
-        jsonWriter.value(enumeration.getValue());
-      }
-
-      @Override
-      public BuyTypeEnum read(final JsonReader jsonReader) throws IOException {
-        String value =  jsonReader.nextString();
-        return BuyTypeEnum.fromValue(value);
-      }
-    }
-  }
-
-  public static final String SERIALIZED_NAME_BUY_TYPE = "buyType";
-  @SerializedName(SERIALIZED_NAME_BUY_TYPE)
-  private BuyTypeEnum buyType;
-
   public static final String SERIALIZED_NAME_CAMPAIGN_ID = "campaignId";
   @SerializedName(SERIALIZED_NAME_CAMPAIGN_ID)
   private String campaignId;
 
-  public static final String SERIALIZED_NAME_FLIGHT_DATES = "flightDates";
-  @SerializedName(SERIALIZED_NAME_FLIGHT_DATES)
-  private FlightDates flightDates;
+  public static final String SERIALIZED_NAME_DEFAULT_BID = "defaultBid";
+  @SerializedName(SERIALIZED_NAME_DEFAULT_BID)
+  private Double defaultBid;
+
+  public static final String SERIALIZED_NAME_EFFECTIVE_FLIGHT_DATES = "effectiveFlightDates";
+  @SerializedName(SERIALIZED_NAME_EFFECTIVE_FLIGHT_DATES)
+  private FlightDatesModel effectiveFlightDates;
 
   public static final String SERIALIZED_NAME_IS_PAUSED = "isPaused";
   @SerializedName(SERIALIZED_NAME_IS_PAUSED)
@@ -185,18 +132,30 @@ public class LineItem {
   @SerializedName(SERIALIZED_NAME_LINE_ITEM_NAME)
   private String lineItemName;
 
+  public static final String SERIALIZED_NAME_ONSITE_DISPLAY_DETAILS = "onsiteDisplayDetails";
+  @SerializedName(SERIALIZED_NAME_ONSITE_DISPLAY_DETAILS)
+  private OnsiteDisplayLineItemDetails onsiteDisplayDetails;
+
+  public static final String SERIALIZED_NAME_RETAILER_ID = "retailerId";
+  @SerializedName(SERIALIZED_NAME_RETAILER_ID)
+  private String retailerId;
+
+  public static final String SERIALIZED_NAME_SERVE_TO_OPT_OUT_USER = "serveToOptOutUser";
+  @SerializedName(SERIALIZED_NAME_SERVE_TO_OPT_OUT_USER)
+  private Boolean serveToOptOutUser;
+
   /**
    * The type of the line item.
    */
-  @JsonAdapter(LineItemTypeEnum.Adapter.class)
-  public enum LineItemTypeEnum {
+  @JsonAdapter(TypeEnum.Adapter.class)
+  public enum TypeEnum {
     SPONSOREDPRODUCT("SponsoredProduct"),
     
     ONSITEDISPLAY("OnsiteDisplay");
 
     private String value;
 
-    LineItemTypeEnum(String value) {
+    TypeEnum(String value) {
       this.value = value;
     }
 
@@ -209,69 +168,35 @@ public class LineItem {
       return String.valueOf(value);
     }
 
-    public static LineItemTypeEnum fromValue(String value) {
-      for (LineItemTypeEnum b : LineItemTypeEnum.values()) {
+    public static TypeEnum fromValue(String value) {
+      for (TypeEnum b : TypeEnum.values()) {
         if (b.value.equals(value)) {
           return b;
         }
       }
-      return null;
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
     }
 
-    public static class Adapter extends TypeAdapter<LineItemTypeEnum> {
+    public static class Adapter extends TypeAdapter<TypeEnum> {
       @Override
-      public void write(final JsonWriter jsonWriter, final LineItemTypeEnum enumeration) throws IOException {
+      public void write(final JsonWriter jsonWriter, final TypeEnum enumeration) throws IOException {
         jsonWriter.value(enumeration.getValue());
       }
 
       @Override
-      public LineItemTypeEnum read(final JsonReader jsonReader) throws IOException {
+      public TypeEnum read(final JsonReader jsonReader) throws IOException {
         String value =  jsonReader.nextString();
-        return LineItemTypeEnum.fromValue(value);
+        return TypeEnum.fromValue(value);
       }
     }
   }
 
-  public static final String SERIALIZED_NAME_LINE_ITEM_TYPE = "lineItemType";
-  @SerializedName(SERIALIZED_NAME_LINE_ITEM_TYPE)
-  private LineItemTypeEnum lineItemType;
-
-  public static final String SERIALIZED_NAME_ONSITE_DISPLAY = "onsiteDisplay";
-  @SerializedName(SERIALIZED_NAME_ONSITE_DISPLAY)
-  private OnsiteDisplayAttributes onsiteDisplay;
-
-  public static final String SERIALIZED_NAME_RETAILER_ID = "retailerId";
-  @SerializedName(SERIALIZED_NAME_RETAILER_ID)
-  private String retailerId;
-
-  public static final String SERIALIZED_NAME_SERVE_TO_OPT_OUT_USER = "serveToOptOutUser";
-  @SerializedName(SERIALIZED_NAME_SERVE_TO_OPT_OUT_USER)
-  private Boolean serveToOptOutUser;
+  public static final String SERIALIZED_NAME_TYPE = "type";
+  @SerializedName(SERIALIZED_NAME_TYPE)
+  private TypeEnum type;
 
   public LineItem() {
   }
-
-  public LineItem accountId(String accountId) {
-    
-    this.accountId = accountId;
-    return this;
-  }
-
-   /**
-   * The account id of the associated account.
-   * @return accountId
-  **/
-  @javax.annotation.Nullable
-
-  public String getAccountId() {
-    return accountId;
-  }
-
-
-  public void setAccountId(String accountId) {
-    this.accountId = accountId;
-  }
-
 
   public LineItem budgetStatus(BudgetStatusEnum budgetStatus) {
     
@@ -283,7 +208,7 @@ public class LineItem {
    * Indicates whether the line item has budget headroom to serve ads.
    * @return budgetStatus
   **/
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
 
   public BudgetStatusEnum getBudgetStatus() {
     return budgetStatus;
@@ -292,28 +217,6 @@ public class LineItem {
 
   public void setBudgetStatus(BudgetStatusEnum budgetStatus) {
     this.budgetStatus = budgetStatus;
-  }
-
-
-  public LineItem buyType(BuyTypeEnum buyType) {
-    
-    this.buyType = buyType;
-    return this;
-  }
-
-   /**
-   * The buy type of the line item.
-   * @return buyType
-  **/
-  @javax.annotation.Nullable
-
-  public BuyTypeEnum getBuyType() {
-    return buyType;
-  }
-
-
-  public void setBuyType(BuyTypeEnum buyType) {
-    this.buyType = buyType;
   }
 
 
@@ -327,7 +230,7 @@ public class LineItem {
    * The campaign id of the associated campaign.
    * @return campaignId
   **/
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
 
   public String getCampaignId() {
     return campaignId;
@@ -339,25 +242,47 @@ public class LineItem {
   }
 
 
-  public LineItem flightDates(FlightDates flightDates) {
+  public LineItem defaultBid(Double defaultBid) {
     
-    this.flightDates = flightDates;
+    this.defaultBid = defaultBid;
     return this;
   }
 
    /**
-   * Get flightDates
-   * @return flightDates
+   * The adaptive default bid.
+   * @return defaultBid
   **/
   @javax.annotation.Nullable
 
-  public FlightDates getFlightDates() {
-    return flightDates;
+  public Double getDefaultBid() {
+    return defaultBid;
   }
 
 
-  public void setFlightDates(FlightDates flightDates) {
-    this.flightDates = flightDates;
+  public void setDefaultBid(Double defaultBid) {
+    this.defaultBid = defaultBid;
+  }
+
+
+  public LineItem effectiveFlightDates(FlightDatesModel effectiveFlightDates) {
+    
+    this.effectiveFlightDates = effectiveFlightDates;
+    return this;
+  }
+
+   /**
+   * Get effectiveFlightDates
+   * @return effectiveFlightDates
+  **/
+  @javax.annotation.Nullable
+
+  public FlightDatesModel getEffectiveFlightDates() {
+    return effectiveFlightDates;
+  }
+
+
+  public void setEffectiveFlightDates(FlightDatesModel effectiveFlightDates) {
+    this.effectiveFlightDates = effectiveFlightDates;
   }
 
 
@@ -371,7 +296,7 @@ public class LineItem {
    * Indicates whether the line item is paused.
    * @return isPaused
   **/
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
 
   public Boolean getIsPaused() {
     return isPaused;
@@ -390,10 +315,10 @@ public class LineItem {
   }
 
    /**
-   * The id of the line item.
+   * The unique identifier of the line item.
    * @return lineItemId
   **/
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
 
   public String getLineItemId() {
     return lineItemId;
@@ -415,7 +340,7 @@ public class LineItem {
    * The name of the line item.
    * @return lineItemName
   **/
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
 
   public String getLineItemName() {
     return lineItemName;
@@ -427,47 +352,25 @@ public class LineItem {
   }
 
 
-  public LineItem lineItemType(LineItemTypeEnum lineItemType) {
+  public LineItem onsiteDisplayDetails(OnsiteDisplayLineItemDetails onsiteDisplayDetails) {
     
-    this.lineItemType = lineItemType;
+    this.onsiteDisplayDetails = onsiteDisplayDetails;
     return this;
   }
 
    /**
-   * The type of the line item.
-   * @return lineItemType
+   * Get onsiteDisplayDetails
+   * @return onsiteDisplayDetails
   **/
   @javax.annotation.Nullable
 
-  public LineItemTypeEnum getLineItemType() {
-    return lineItemType;
+  public OnsiteDisplayLineItemDetails getOnsiteDisplayDetails() {
+    return onsiteDisplayDetails;
   }
 
 
-  public void setLineItemType(LineItemTypeEnum lineItemType) {
-    this.lineItemType = lineItemType;
-  }
-
-
-  public LineItem onsiteDisplay(OnsiteDisplayAttributes onsiteDisplay) {
-    
-    this.onsiteDisplay = onsiteDisplay;
-    return this;
-  }
-
-   /**
-   * Get onsiteDisplay
-   * @return onsiteDisplay
-  **/
-  @javax.annotation.Nullable
-
-  public OnsiteDisplayAttributes getOnsiteDisplay() {
-    return onsiteDisplay;
-  }
-
-
-  public void setOnsiteDisplay(OnsiteDisplayAttributes onsiteDisplay) {
-    this.onsiteDisplay = onsiteDisplay;
+  public void setOnsiteDisplayDetails(OnsiteDisplayLineItemDetails onsiteDisplayDetails) {
+    this.onsiteDisplayDetails = onsiteDisplayDetails;
   }
 
 
@@ -481,7 +384,7 @@ public class LineItem {
    * The retailer id of the associated retailer.
    * @return retailerId
   **/
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
 
   public String getRetailerId() {
     return retailerId;
@@ -500,10 +403,10 @@ public class LineItem {
   }
 
    /**
-   * Whether to serve ads to users who have opted out of personalization.
+   * Whether ads are served to users who have opted out of personalization.
    * @return serveToOptOutUser
   **/
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
 
   public Boolean getServeToOptOutUser() {
     return serveToOptOutUser;
@@ -515,6 +418,72 @@ public class LineItem {
   }
 
 
+  public LineItem type(TypeEnum type) {
+    
+    this.type = type;
+    return this;
+  }
+
+   /**
+   * The type of the line item.
+   * @return type
+  **/
+  @javax.annotation.Nonnull
+
+  public TypeEnum getType() {
+    return type;
+  }
+
+
+  public void setType(TypeEnum type) {
+    this.type = type;
+  }
+
+  /**
+   * A container for additional, undeclared properties.
+   * This is a holder for any undeclared properties as specified with
+   * the 'additionalProperties' keyword in the OAS document.
+   */
+  private Map<String, Object> additionalProperties;
+
+  /**
+   * Set the additional (undeclared) property with the specified name and value.
+   * If the property does not already exist, create it otherwise replace it.
+   *
+   * @param key name of the property
+   * @param value value of the property
+   * @return the LineItem instance itself
+   */
+  public LineItem putAdditionalProperty(String key, Object value) {
+    if (this.additionalProperties == null) {
+        this.additionalProperties = new HashMap<String, Object>();
+    }
+    this.additionalProperties.put(key, value);
+    return this;
+  }
+
+  /**
+   * Return the additional (undeclared) property.
+   *
+   * @return a map of objects
+   */
+  public Map<String, Object> getAdditionalProperties() {
+    return additionalProperties;
+  }
+
+  /**
+   * Return the additional (undeclared) property with the specified name.
+   *
+   * @param key name of the property
+   * @return an object
+   */
+  public Object getAdditionalProperty(String key) {
+    if (this.additionalProperties == null) {
+        return null;
+    }
+    return this.additionalProperties.get(key);
+  }
+
 
   @Override
   public boolean equals(Object o) {
@@ -525,18 +494,18 @@ public class LineItem {
       return false;
     }
     LineItem lineItem = (LineItem) o;
-    return Objects.equals(this.accountId, lineItem.accountId) &&
-        Objects.equals(this.budgetStatus, lineItem.budgetStatus) &&
-        Objects.equals(this.buyType, lineItem.buyType) &&
+    return Objects.equals(this.budgetStatus, lineItem.budgetStatus) &&
         Objects.equals(this.campaignId, lineItem.campaignId) &&
-        Objects.equals(this.flightDates, lineItem.flightDates) &&
+        Objects.equals(this.defaultBid, lineItem.defaultBid) &&
+        Objects.equals(this.effectiveFlightDates, lineItem.effectiveFlightDates) &&
         Objects.equals(this.isPaused, lineItem.isPaused) &&
         Objects.equals(this.lineItemId, lineItem.lineItemId) &&
         Objects.equals(this.lineItemName, lineItem.lineItemName) &&
-        Objects.equals(this.lineItemType, lineItem.lineItemType) &&
-        Objects.equals(this.onsiteDisplay, lineItem.onsiteDisplay) &&
+        Objects.equals(this.onsiteDisplayDetails, lineItem.onsiteDisplayDetails) &&
         Objects.equals(this.retailerId, lineItem.retailerId) &&
-        Objects.equals(this.serveToOptOutUser, lineItem.serveToOptOutUser);
+        Objects.equals(this.serveToOptOutUser, lineItem.serveToOptOutUser) &&
+        Objects.equals(this.type, lineItem.type)&&
+        Objects.equals(this.additionalProperties, lineItem.additionalProperties);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -545,7 +514,7 @@ public class LineItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, budgetStatus, buyType, campaignId, flightDates, isPaused, lineItemId, lineItemName, lineItemType, onsiteDisplay, retailerId, serveToOptOutUser);
+    return Objects.hash(budgetStatus, campaignId, defaultBid, effectiveFlightDates, isPaused, lineItemId, lineItemName, onsiteDisplayDetails, retailerId, serveToOptOutUser, type, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -559,18 +528,18 @@ public class LineItem {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class LineItem {\n");
-    sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
     sb.append("    budgetStatus: ").append(toIndentedString(budgetStatus)).append("\n");
-    sb.append("    buyType: ").append(toIndentedString(buyType)).append("\n");
     sb.append("    campaignId: ").append(toIndentedString(campaignId)).append("\n");
-    sb.append("    flightDates: ").append(toIndentedString(flightDates)).append("\n");
+    sb.append("    defaultBid: ").append(toIndentedString(defaultBid)).append("\n");
+    sb.append("    effectiveFlightDates: ").append(toIndentedString(effectiveFlightDates)).append("\n");
     sb.append("    isPaused: ").append(toIndentedString(isPaused)).append("\n");
     sb.append("    lineItemId: ").append(toIndentedString(lineItemId)).append("\n");
     sb.append("    lineItemName: ").append(toIndentedString(lineItemName)).append("\n");
-    sb.append("    lineItemType: ").append(toIndentedString(lineItemType)).append("\n");
-    sb.append("    onsiteDisplay: ").append(toIndentedString(onsiteDisplay)).append("\n");
+    sb.append("    onsiteDisplayDetails: ").append(toIndentedString(onsiteDisplayDetails)).append("\n");
     sb.append("    retailerId: ").append(toIndentedString(retailerId)).append("\n");
     sb.append("    serveToOptOutUser: ").append(toIndentedString(serveToOptOutUser)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -593,21 +562,28 @@ public class LineItem {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
-    openapiFields.add("accountId");
     openapiFields.add("budgetStatus");
-    openapiFields.add("buyType");
     openapiFields.add("campaignId");
-    openapiFields.add("flightDates");
+    openapiFields.add("defaultBid");
+    openapiFields.add("effectiveFlightDates");
     openapiFields.add("isPaused");
     openapiFields.add("lineItemId");
     openapiFields.add("lineItemName");
-    openapiFields.add("lineItemType");
-    openapiFields.add("onsiteDisplay");
+    openapiFields.add("onsiteDisplayDetails");
     openapiFields.add("retailerId");
     openapiFields.add("serveToOptOutUser");
+    openapiFields.add("type");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields.add("budgetStatus");
+    openapiRequiredFields.add("campaignId");
+    openapiRequiredFields.add("isPaused");
+    openapiRequiredFields.add("lineItemId");
+    openapiRequiredFields.add("lineItemName");
+    openapiRequiredFields.add("retailerId");
+    openapiRequiredFields.add("serveToOptOutUser");
+    openapiRequiredFields.add("type");
   }
 
  /**
@@ -623,44 +599,37 @@ public class LineItem {
         }
       }
 
-      Set<Entry<String, JsonElement>> entries = jsonObj.entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Entry<String, JsonElement> entry : entries) {
-        if (!LineItem.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `LineItem` properties. JSON: %s", entry.getKey(), jsonObj.toString()));
+      // check to make sure all required properties/fields are present in the JSON string
+      for (String requiredField : LineItem.openapiRequiredFields) {
+        if (jsonObj.get(requiredField) == null) {
+          throw new IllegalArgumentException(String.format("The required field `%s` is not found in the JSON string: %s", requiredField, jsonObj.toString()));
         }
       }
-      if ((jsonObj.get("accountId") != null && !jsonObj.get("accountId").isJsonNull()) && !jsonObj.get("accountId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `accountId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("accountId").toString()));
-      }
-      if ((jsonObj.get("budgetStatus") != null && !jsonObj.get("budgetStatus").isJsonNull()) && !jsonObj.get("budgetStatus").isJsonPrimitive()) {
+      if (!jsonObj.get("budgetStatus").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `budgetStatus` to be a primitive type in the JSON string but got `%s`", jsonObj.get("budgetStatus").toString()));
       }
-      if ((jsonObj.get("buyType") != null && !jsonObj.get("buyType").isJsonNull()) && !jsonObj.get("buyType").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `buyType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("buyType").toString()));
-      }
-      if ((jsonObj.get("campaignId") != null && !jsonObj.get("campaignId").isJsonNull()) && !jsonObj.get("campaignId").isJsonPrimitive()) {
+      if (!jsonObj.get("campaignId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `campaignId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("campaignId").toString()));
       }
-      // validate the optional field `flightDates`
-      if (jsonObj.get("flightDates") != null && !jsonObj.get("flightDates").isJsonNull()) {
-        FlightDates.validateJsonObject(jsonObj.getAsJsonObject("flightDates"));
+      // validate the optional field `effectiveFlightDates`
+      if (jsonObj.get("effectiveFlightDates") != null && !jsonObj.get("effectiveFlightDates").isJsonNull()) {
+        FlightDatesModel.validateJsonObject(jsonObj.getAsJsonObject("effectiveFlightDates"));
       }
-      if ((jsonObj.get("lineItemId") != null && !jsonObj.get("lineItemId").isJsonNull()) && !jsonObj.get("lineItemId").isJsonPrimitive()) {
+      if (!jsonObj.get("lineItemId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `lineItemId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("lineItemId").toString()));
       }
-      if ((jsonObj.get("lineItemName") != null && !jsonObj.get("lineItemName").isJsonNull()) && !jsonObj.get("lineItemName").isJsonPrimitive()) {
+      if (!jsonObj.get("lineItemName").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `lineItemName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("lineItemName").toString()));
       }
-      if ((jsonObj.get("lineItemType") != null && !jsonObj.get("lineItemType").isJsonNull()) && !jsonObj.get("lineItemType").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `lineItemType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("lineItemType").toString()));
+      // validate the optional field `onsiteDisplayDetails`
+      if (jsonObj.get("onsiteDisplayDetails") != null && !jsonObj.get("onsiteDisplayDetails").isJsonNull()) {
+        OnsiteDisplayLineItemDetails.validateJsonObject(jsonObj.getAsJsonObject("onsiteDisplayDetails"));
       }
-      // validate the optional field `onsiteDisplay`
-      if (jsonObj.get("onsiteDisplay") != null && !jsonObj.get("onsiteDisplay").isJsonNull()) {
-        OnsiteDisplayAttributes.validateJsonObject(jsonObj.getAsJsonObject("onsiteDisplay"));
-      }
-      if ((jsonObj.get("retailerId") != null && !jsonObj.get("retailerId").isJsonNull()) && !jsonObj.get("retailerId").isJsonPrimitive()) {
+      if (!jsonObj.get("retailerId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `retailerId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("retailerId").toString()));
+      }
+      if (!jsonObj.get("type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
       }
   }
 
@@ -679,6 +648,23 @@ public class LineItem {
            @Override
            public void write(JsonWriter out, LineItem value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
+             obj.remove("additionalProperties");
+             // serialize additional properties
+             if (value.getAdditionalProperties() != null) {
+               for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
+                 if (entry.getValue() instanceof String)
+                   obj.addProperty(entry.getKey(), (String) entry.getValue());
+                 else if (entry.getValue() instanceof Number)
+                   obj.addProperty(entry.getKey(), (Number) entry.getValue());
+                 else if (entry.getValue() instanceof Boolean)
+                   obj.addProperty(entry.getKey(), (Boolean) entry.getValue());
+                 else if (entry.getValue() instanceof Character)
+                   obj.addProperty(entry.getKey(), (Character) entry.getValue());
+                 else {
+                   obj.add(entry.getKey(), gson.toJsonTree(entry.getValue()).getAsJsonObject());
+                 }
+               }
+             }
              elementAdapter.write(out, obj);
            }
 
@@ -686,7 +672,27 @@ public class LineItem {
            public LineItem read(JsonReader in) throws IOException {
              JsonObject jsonObj = elementAdapter.read(in).getAsJsonObject();
              validateJsonObject(jsonObj);
-             return thisAdapter.fromJsonTree(jsonObj);
+             // store additional fields in the deserialized instance
+             LineItem instance = thisAdapter.fromJsonTree(jsonObj);
+             for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
+               if (!openapiFields.contains(entry.getKey())) {
+                 if (entry.getValue().isJsonPrimitive()) { // primitive type
+                   if (entry.getValue().getAsJsonPrimitive().isString())
+                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsString());
+                   else if (entry.getValue().getAsJsonPrimitive().isNumber())
+                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsNumber());
+                   else if (entry.getValue().getAsJsonPrimitive().isBoolean())
+                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsBoolean());
+                   else
+                     throw new IllegalArgumentException(String.format("The field `%s` has unknown primitive type. Value: %s", entry.getKey(), entry.getValue().toString()));
+                 } else if (entry.getValue().isJsonArray()) {
+                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), List.class));
+                 } else { // JSON object
+                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
+                 }
+               }
+             }
+             return instance;
            }
 
        }.nullSafe();

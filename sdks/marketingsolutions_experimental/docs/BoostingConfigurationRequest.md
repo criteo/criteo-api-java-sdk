@@ -2,7 +2,7 @@
 
 # BoostingConfigurationRequest
 
-Encapsulate the parameters needed to create or update a boosting configuration
+The multiplier to apply when boosting a product set for an ad.
 
 ## Properties
 

@@ -57,6 +57,10 @@ public class AdSetDisplayMultiplier {
   @SerializedName(SERIALIZED_NAME_DISPLAY_MULTIPLIER)
   private Double displayMultiplier;
 
+  public static final String SERIALIZED_NAME_ID = "id";
+  @SerializedName(SERIALIZED_NAME_ID)
+  private String id;
+
   public AdSetDisplayMultiplier() {
   }
 
@@ -101,6 +105,28 @@ public class AdSetDisplayMultiplier {
 
   public void setDisplayMultiplier(Double displayMultiplier) {
     this.displayMultiplier = displayMultiplier;
+  }
+
+
+  public AdSetDisplayMultiplier id(String id) {
+    
+    this.id = id;
+    return this;
+  }
+
+   /**
+   * Get id
+   * @return id
+  **/
+  @javax.annotation.Nullable
+
+  public String getId() {
+    return id;
+  }
+
+
+  public void setId(String id) {
+    this.id = id;
   }
 
   /**
@@ -159,7 +185,8 @@ public class AdSetDisplayMultiplier {
     }
     AdSetDisplayMultiplier adSetDisplayMultiplier = (AdSetDisplayMultiplier) o;
     return Objects.equals(this.categoryName, adSetDisplayMultiplier.categoryName) &&
-        Objects.equals(this.displayMultiplier, adSetDisplayMultiplier.displayMultiplier)&&
+        Objects.equals(this.displayMultiplier, adSetDisplayMultiplier.displayMultiplier) &&
+        Objects.equals(this.id, adSetDisplayMultiplier.id)&&
         Objects.equals(this.additionalProperties, adSetDisplayMultiplier.additionalProperties);
   }
 
@@ -169,7 +196,7 @@ public class AdSetDisplayMultiplier {
 
   @Override
   public int hashCode() {
-    return Objects.hash(categoryName, displayMultiplier, additionalProperties);
+    return Objects.hash(categoryName, displayMultiplier, id, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -185,6 +212,7 @@ public class AdSetDisplayMultiplier {
     sb.append("class AdSetDisplayMultiplier {\n");
     sb.append("    categoryName: ").append(toIndentedString(categoryName)).append("\n");
     sb.append("    displayMultiplier: ").append(toIndentedString(displayMultiplier)).append("\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -210,6 +238,7 @@ public class AdSetDisplayMultiplier {
     openapiFields = new HashSet<String>();
     openapiFields.add("categoryName");
     openapiFields.add("displayMultiplier");
+    openapiFields.add("id");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -229,6 +258,9 @@ public class AdSetDisplayMultiplier {
       }
       if ((jsonObj.get("categoryName") != null && !jsonObj.get("categoryName").isJsonNull()) && !jsonObj.get("categoryName").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `categoryName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("categoryName").toString()));
+      }
+      if ((jsonObj.get("id") != null && !jsonObj.get("id").isJsonNull()) && !jsonObj.get("id").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
       }
   }
 

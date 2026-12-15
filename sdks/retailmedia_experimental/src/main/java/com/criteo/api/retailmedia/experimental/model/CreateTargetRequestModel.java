@@ -77,62 +77,9 @@ public class CreateTargetRequestModel {
   @SerializedName(SERIALIZED_NAME_PAGE_TYPE_TARGET_DETAILS)
   private PageTypeTargetDetails pageTypeTargetDetails;
 
-  /**
-   * Gets or Sets targetType
-   */
-  @JsonAdapter(TargetTypeEnum.Adapter.class)
-  public enum TargetTypeEnum {
-    UNKNOWN("Unknown"),
-    
-    MANUALKEYWORD("ManualKeyword"),
-    
-    PAGETYPE("PageType"),
-    
-    CATEGORY("Category"),
-    
-    GEOGRAPHY("Geography");
-
-    private String value;
-
-    TargetTypeEnum(String value) {
-      this.value = value;
-    }
-
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    public static TargetTypeEnum fromValue(String value) {
-      for (TargetTypeEnum b : TargetTypeEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-
-    public static class Adapter extends TypeAdapter<TargetTypeEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final TargetTypeEnum enumeration) throws IOException {
-        jsonWriter.value(enumeration.getValue());
-      }
-
-      @Override
-      public TargetTypeEnum read(final JsonReader jsonReader) throws IOException {
-        String value =  jsonReader.nextString();
-        return TargetTypeEnum.fromValue(value);
-      }
-    }
-  }
-
   public static final String SERIALIZED_NAME_TARGET_TYPE = "targetType";
   @SerializedName(SERIALIZED_NAME_TARGET_TYPE)
-  private TargetTypeEnum targetType;
+  private String targetType;
 
   public CreateTargetRequestModel() {
   }
@@ -269,7 +216,7 @@ public class CreateTargetRequestModel {
   }
 
 
-  public CreateTargetRequestModel targetType(TargetTypeEnum targetType) {
+  public CreateTargetRequestModel targetType(String targetType) {
     
     this.targetType = targetType;
     return this;
@@ -281,12 +228,12 @@ public class CreateTargetRequestModel {
   **/
   @javax.annotation.Nonnull
 
-  public TargetTypeEnum getTargetType() {
+  public String getTargetType() {
     return targetType;
   }
 
 
-  public void setTargetType(TargetTypeEnum targetType) {
+  public void setTargetType(String targetType) {
     this.targetType = targetType;
   }
 

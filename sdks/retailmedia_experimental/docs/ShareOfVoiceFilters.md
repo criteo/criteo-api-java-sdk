@@ -12,9 +12,11 @@ Filters for a Share of Voice insight.
 |**activationPlatforms** | [**List&lt;ActivationPlatformsEnum&gt;**](#List&lt;ActivationPlatformsEnum&gt;) | Activation platforms to filter on. Allowed values: &#x60;commerceMax&#x60;, &#x60;privateMarket&#x60;. |  [optional] |
 |**brandIds** | **List&lt;String&gt;** | Brands to filter on. |  [optional] |
 |**budgetModels** | [**List&lt;BudgetModelsEnum&gt;**](#List&lt;BudgetModelsEnum&gt;) | Budget models to filter on. Allowed values: &#x60;criteoBudget&#x60;, &#x60;retailerBudget&#x60;. |  [optional] |
+|**campaignIds** | **List&lt;String&gt;** | Campaigns to filter on. |  [optional] |
 |**campaignType** | [**CampaignTypeEnum**](#CampaignTypeEnum) | Campaign type to filter on. Allowed values: &#x60;all&#x60;, &#x60;onsiteSponsoredProducts&#x60;, &#x60;onsiteDisplay&#x60;. Defaults to &#x60;all&#x60;. |  [optional] |
 |**keywords** | **List&lt;String&gt;** | Keywords to filter on. |  [optional] |
 |**keywordTypes** | [**List&lt;KeywordTypesEnum&gt;**](#List&lt;KeywordTypesEnum&gt;) | Keyword types to filter on. Allowed values: &#x60;unknown&#x60;, &#x60;generic&#x60;, &#x60;branded&#x60;, &#x60;conquesting&#x60;. |  [optional] |
+|**lineItemIds** | **List&lt;String&gt;** | Line items to filter on. |  [optional] |
 |**retailerIds** | **List&lt;String&gt;** | Retailers to filter on. |  [optional] |
 |**servedCategories** | **List&lt;String&gt;** | Retailer-specific category taxonomy values to filter on. |  [optional] |
 

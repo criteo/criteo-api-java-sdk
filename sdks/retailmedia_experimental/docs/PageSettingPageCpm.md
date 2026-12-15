@@ -2,7 +2,7 @@
 
 # PageSettingPageCpm
 
-Bid CPM override for this page type, as a price per 1,000 impressions.
+Bid CPM for this page type, per 1,000 impressions. Required when `buyType` is `auction`.
 
 ## Properties
 

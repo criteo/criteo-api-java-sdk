@@ -16,6 +16,7 @@ package com.criteo.api.marketingsolutions.experimental.model;
 import java.util.Objects;
 import java.util.Arrays;
 import com.criteo.api.marketingsolutions.experimental.model.AdaptiveColors;
+import com.criteo.api.marketingsolutions.experimental.model.GenerationMethod;
 import com.criteo.api.marketingsolutions.experimental.model.ImageSetBase64;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -197,6 +198,10 @@ public class AdaptiveWriteAttributes {
   public static final String SERIALIZED_NAME_VIDEO_BASE64_STRINGS = "videoBase64Strings";
   @SerializedName(SERIALIZED_NAME_VIDEO_BASE64_STRINGS)
   private List<String> videoBase64Strings = null;
+
+  public static final String SERIALIZED_NAME_VIDEO_GENERATION_METHODS = "videoGenerationMethods";
+  @SerializedName(SERIALIZED_NAME_VIDEO_GENERATION_METHODS)
+  private List<GenerationMethod> videoGenerationMethods = null;
 
   public AdaptiveWriteAttributes() {
   }
@@ -490,6 +495,36 @@ public class AdaptiveWriteAttributes {
     this.videoBase64Strings = videoBase64Strings;
   }
 
+
+  public AdaptiveWriteAttributes videoGenerationMethods(List<GenerationMethod> videoGenerationMethods) {
+    
+    this.videoGenerationMethods = videoGenerationMethods;
+    return this;
+  }
+
+  public AdaptiveWriteAttributes addVideoGenerationMethodsItem(GenerationMethod videoGenerationMethodsItem) {
+    if (this.videoGenerationMethods == null) {
+      this.videoGenerationMethods = new ArrayList<>();
+    }
+    this.videoGenerationMethods.add(videoGenerationMethodsItem);
+    return this;
+  }
+
+   /**
+   * Optional declarations parallel to videoBase64Strings. When non-empty, the array must have the same length.  Every file is verified by its content credentials (C2PA): an AI claim found there replaces the declared  aiGenerated and aiModified and is stored with declaredBy c2pa. Without an AI claim the declaration is stored  with declaredBy selfDeclared, and an omitted entry is stored as not AI.
+   * @return videoGenerationMethods
+  **/
+  @javax.annotation.Nullable
+
+  public List<GenerationMethod> getVideoGenerationMethods() {
+    return videoGenerationMethods;
+  }
+
+
+  public void setVideoGenerationMethods(List<GenerationMethod> videoGenerationMethods) {
+    this.videoGenerationMethods = videoGenerationMethods;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -556,7 +591,8 @@ public class AdaptiveWriteAttributes {
         Objects.equals(this.landingPageUrl, adaptiveWriteAttributes.landingPageUrl) &&
         Objects.equals(this.layouts, adaptiveWriteAttributes.layouts) &&
         Objects.equals(this.logoBase64String, adaptiveWriteAttributes.logoBase64String) &&
-        Objects.equals(this.videoBase64Strings, adaptiveWriteAttributes.videoBase64Strings)&&
+        Objects.equals(this.videoBase64Strings, adaptiveWriteAttributes.videoBase64Strings) &&
+        Objects.equals(this.videoGenerationMethods, adaptiveWriteAttributes.videoGenerationMethods)&&
         Objects.equals(this.additionalProperties, adaptiveWriteAttributes.additionalProperties);
   }
 
@@ -566,7 +602,7 @@ public class AdaptiveWriteAttributes {
 
   @Override
   public int hashCode() {
-    return Objects.hash(callsToAction, colors, descriptionFont, descriptionText, headlineFont, headlineText, imageDisplay, imageSetsBase64, landingPageUrl, layouts, logoBase64String, videoBase64Strings, additionalProperties);
+    return Objects.hash(callsToAction, colors, descriptionFont, descriptionText, headlineFont, headlineText, imageDisplay, imageSetsBase64, landingPageUrl, layouts, logoBase64String, videoBase64Strings, videoGenerationMethods, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -592,6 +628,7 @@ public class AdaptiveWriteAttributes {
     sb.append("    layouts: ").append(toIndentedString(layouts)).append("\n");
     sb.append("    logoBase64String: ").append(toIndentedString(logoBase64String)).append("\n");
     sb.append("    videoBase64Strings: ").append(toIndentedString(videoBase64Strings)).append("\n");
+    sb.append("    videoGenerationMethods: ").append(toIndentedString(videoGenerationMethods)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -627,6 +664,7 @@ public class AdaptiveWriteAttributes {
     openapiFields.add("layouts");
     openapiFields.add("logoBase64String");
     openapiFields.add("videoBase64Strings");
+    openapiFields.add("videoGenerationMethods");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -712,6 +750,20 @@ public class AdaptiveWriteAttributes {
       // ensure the optional json data is an array if present
       if (jsonObj.get("videoBase64Strings") != null && !jsonObj.get("videoBase64Strings").isJsonNull() && !jsonObj.get("videoBase64Strings").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `videoBase64Strings` to be an array in the JSON string but got `%s`", jsonObj.get("videoBase64Strings").toString()));
+      }
+      if (jsonObj.get("videoGenerationMethods") != null && !jsonObj.get("videoGenerationMethods").isJsonNull()) {
+        JsonArray jsonArrayvideoGenerationMethods = jsonObj.getAsJsonArray("videoGenerationMethods");
+        if (jsonArrayvideoGenerationMethods != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("videoGenerationMethods").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `videoGenerationMethods` to be an array in the JSON string but got `%s`", jsonObj.get("videoGenerationMethods").toString()));
+          }
+
+          // validate the optional field `videoGenerationMethods` (array)
+          for (int i = 0; i < jsonArrayvideoGenerationMethods.size(); i++) {
+            GenerationMethod.validateJsonObject(jsonArrayvideoGenerationMethods.get(i).getAsJsonObject());
+          };
+        }
       }
   }
 

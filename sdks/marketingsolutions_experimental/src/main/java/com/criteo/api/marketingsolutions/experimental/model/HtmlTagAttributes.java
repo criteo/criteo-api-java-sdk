@@ -15,6 +15,7 @@ package com.criteo.api.marketingsolutions.experimental.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.criteo.api.marketingsolutions.experimental.model.GenerationMethod;
 import com.criteo.api.marketingsolutions.experimental.model.Tag;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -52,12 +53,38 @@ import com.criteo.api.marketingsolutions.experimental.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class HtmlTagAttributes {
+  public static final String SERIALIZED_NAME_GENERATION_METHOD = "generationMethod";
+  @SerializedName(SERIALIZED_NAME_GENERATION_METHOD)
+  private GenerationMethod generationMethod;
+
   public static final String SERIALIZED_NAME_TAGS = "tags";
   @SerializedName(SERIALIZED_NAME_TAGS)
   private List<Tag> tags = null;
 
   public HtmlTagAttributes() {
   }
+
+  public HtmlTagAttributes generationMethod(GenerationMethod generationMethod) {
+    
+    this.generationMethod = generationMethod;
+    return this;
+  }
+
+   /**
+   * Get generationMethod
+   * @return generationMethod
+  **/
+  @javax.annotation.Nullable
+
+  public GenerationMethod getGenerationMethod() {
+    return generationMethod;
+  }
+
+
+  public void setGenerationMethod(GenerationMethod generationMethod) {
+    this.generationMethod = generationMethod;
+  }
+
 
   public HtmlTagAttributes tags(List<Tag> tags) {
     
@@ -143,7 +170,8 @@ public class HtmlTagAttributes {
       return false;
     }
     HtmlTagAttributes htmlTagAttributes = (HtmlTagAttributes) o;
-    return Objects.equals(this.tags, htmlTagAttributes.tags)&&
+    return Objects.equals(this.generationMethod, htmlTagAttributes.generationMethod) &&
+        Objects.equals(this.tags, htmlTagAttributes.tags)&&
         Objects.equals(this.additionalProperties, htmlTagAttributes.additionalProperties);
   }
 
@@ -153,7 +181,7 @@ public class HtmlTagAttributes {
 
   @Override
   public int hashCode() {
-    return Objects.hash(tags, additionalProperties);
+    return Objects.hash(generationMethod, tags, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -167,6 +195,7 @@ public class HtmlTagAttributes {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class HtmlTagAttributes {\n");
+    sb.append("    generationMethod: ").append(toIndentedString(generationMethod)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -191,6 +220,7 @@ public class HtmlTagAttributes {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
+    openapiFields.add("generationMethod");
     openapiFields.add("tags");
 
     // a set of required properties/fields (JSON key names)
@@ -208,6 +238,10 @@ public class HtmlTagAttributes {
         if (!HtmlTagAttributes.openapiRequiredFields.isEmpty()) { // has required fields but JSON object is null
           throw new IllegalArgumentException(String.format("The required field(s) %s in HtmlTagAttributes is not found in the empty JSON string", HtmlTagAttributes.openapiRequiredFields.toString()));
         }
+      }
+      // validate the optional field `generationMethod`
+      if (jsonObj.get("generationMethod") != null && !jsonObj.get("generationMethod").isJsonNull()) {
+        GenerationMethod.validateJsonObject(jsonObj.getAsJsonObject("generationMethod"));
       }
       if (jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonNull()) {
         JsonArray jsonArraytags = jsonObj.getAsJsonArray("tags");

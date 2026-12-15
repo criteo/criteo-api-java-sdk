@@ -8,7 +8,7 @@ A creative to associate with a line item, and the product collections configured
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**creative** | [**CreativeInput**](CreativeInput.md) |  |  |
+|**creative** | [**LineItemCreativeReferenceInput**](LineItemCreativeReferenceInput.md) |  |  |
 |**creativeProductCollections** | [**List&lt;CreativeProductCollectionInput&gt;**](CreativeProductCollectionInput.md) |  |  |
 
 

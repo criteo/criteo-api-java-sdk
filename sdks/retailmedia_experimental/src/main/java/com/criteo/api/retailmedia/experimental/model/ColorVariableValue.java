@@ -44,7 +44,7 @@ import java.util.Set;
 import com.criteo.api.retailmedia.experimental.JSON;
 
 /**
- * A value of a template color variable
+ * The value of a color variable.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ColorVariableValue {
@@ -62,10 +62,10 @@ public class ColorVariableValue {
   }
 
    /**
-   * The displayed color (HEX format)
+   * The color displayed, in hexadecimal notation, for example {#1A2B3C}.
    * @return color
   **/
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
 
   public String getColor() {
     return color;

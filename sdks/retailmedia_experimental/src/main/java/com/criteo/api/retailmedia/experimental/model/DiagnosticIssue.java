@@ -49,7 +49,7 @@ import java.util.Set;
 import com.criteo.api.retailmedia.experimental.JSON;
 
 /**
- * A rule-based issue that affects line item servability.
+ * An issue found in the line item&#39;s configuration.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class DiagnosticIssue {

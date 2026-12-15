@@ -48,7 +48,7 @@ import java.util.Set;
 import com.criteo.api.marketingsolutions.experimental.JSON;
 
 /**
- * A class implementing the body of a response without data of the Criteo API as described in API Guild Guidelines
+ * The outcome of an API call.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class Outcome {

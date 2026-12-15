@@ -44,7 +44,7 @@ import java.util.Set;
 import com.criteo.api.marketingsolutions.experimental.JSON;
 
 /**
- * Encapsulate a boosted ad product set association and its configuration
+ * A product-set boost associated with an ad, including its factor and last modification time.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class BoostedAdProductSet {
@@ -118,7 +118,7 @@ public class BoostedAdProductSet {
   }
 
    /**
-   * Get modificationDate
+   * The last modification date (UTC time).
    * @return modificationDate
   **/
   @javax.annotation.Nonnull

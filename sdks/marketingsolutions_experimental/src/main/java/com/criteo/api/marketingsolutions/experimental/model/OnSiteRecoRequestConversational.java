@@ -64,8 +64,12 @@ public class OnSiteRecoRequestConversational {
   @SerializedName(SERIALIZED_NAME_CONVERSATION)
   private List<OnSiteRecoChatMessage> conversation = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_GUM_CALLER_ID = "gumCallerId";
+  @SerializedName(SERIALIZED_NAME_GUM_CALLER_ID)
+  private Integer gumCallerId;
+
   /**
-   * Type of the user identifier (CtoBundle, Idfa, Gaid, AgenticUserId...) Optional if its type is CtoBundle
+   * Type of UserId. Defaults to CtoBundle. Mico IDs require IdentityType&#x3D;AgenticUserId.
    */
   @JsonAdapter(IdentityTypeEnum.Adapter.class)
   public enum IdentityTypeEnum {
@@ -77,7 +81,9 @@ public class OnSiteRecoRequestConversational {
     
     INTERNALUSERID("InternalUserId"),
     
-    AGENTICUSERID("AgenticUserId");
+    AGENTICUSERID("AgenticUserId"),
+    
+    GUMID("GumId");
 
     private String value;
 
@@ -132,6 +138,10 @@ public class OnSiteRecoRequestConversational {
   public static final String SERIALIZED_NAME_PRODUCT = "product";
   @SerializedName(SERIALIZED_NAME_PRODUCT)
   private ProductContext product;
+
+  public static final String SERIALIZED_NAME_USER_ATTRIBUTES = "userAttributes";
+  @SerializedName(SERIALIZED_NAME_USER_ATTRIBUTES)
+  private String userAttributes;
 
   public static final String SERIALIZED_NAME_USER_ID = "userId";
   @SerializedName(SERIALIZED_NAME_USER_ID)
@@ -215,6 +225,28 @@ public class OnSiteRecoRequestConversational {
   }
 
 
+  public OnSiteRecoRequestConversational gumCallerId(Integer gumCallerId) {
+    
+    this.gumCallerId = gumCallerId;
+    return this;
+  }
+
+   /**
+   * Gum callerId in case the userId is a GumId
+   * @return gumCallerId
+  **/
+  @javax.annotation.Nullable
+
+  public Integer getGumCallerId() {
+    return gumCallerId;
+  }
+
+
+  public void setGumCallerId(Integer gumCallerId) {
+    this.gumCallerId = gumCallerId;
+  }
+
+
   public OnSiteRecoRequestConversational identityType(IdentityTypeEnum identityType) {
     
     this.identityType = identityType;
@@ -222,7 +254,7 @@ public class OnSiteRecoRequestConversational {
   }
 
    /**
-   * Type of the user identifier (CtoBundle, Idfa, Gaid, AgenticUserId...) Optional if its type is CtoBundle
+   * Type of UserId. Defaults to CtoBundle. Mico IDs require IdentityType&#x3D;AgenticUserId.
    * @return identityType
   **/
   @javax.annotation.Nullable
@@ -303,6 +335,28 @@ public class OnSiteRecoRequestConversational {
   }
 
 
+  public OnSiteRecoRequestConversational userAttributes(String userAttributes) {
+    
+    this.userAttributes = userAttributes;
+    return this;
+  }
+
+   /**
+   * Free-text profile of the requesting user
+   * @return userAttributes
+  **/
+  @javax.annotation.Nullable
+
+  public String getUserAttributes() {
+    return userAttributes;
+  }
+
+
+  public void setUserAttributes(String userAttributes) {
+    this.userAttributes = userAttributes;
+  }
+
+
   public OnSiteRecoRequestConversational userId(String userId) {
     
     this.userId = userId;
@@ -310,7 +364,7 @@ public class OnSiteRecoRequestConversational {
   }
 
    /**
-   * One user identifier: a Criteo bundle, GAID, IDFA, internal user id, or an agentic partner user id.
+   * One user identifier: a Criteo bundle, GAID, IDFA, internal user id, GumId, or an agentic partner user id.
    * @return userId
   **/
   @javax.annotation.Nonnull
@@ -332,7 +386,7 @@ public class OnSiteRecoRequestConversational {
   }
 
    /**
-   * When IdentityType is AgenticUserId, the issuer should recognize themselves with their organization name issued by Criteo.
+   * Issuer of UserId when IdentityType is AgenticUserId. Defaults to Mico.
    * @return userIdOrigin
   **/
   @javax.annotation.Nullable
@@ -404,10 +458,12 @@ public class OnSiteRecoRequestConversational {
     return Objects.equals(this.adId, onSiteRecoRequestConversational.adId) &&
         Objects.equals(this.adSetId, onSiteRecoRequestConversational.adSetId) &&
         Objects.equals(this.conversation, onSiteRecoRequestConversational.conversation) &&
+        Objects.equals(this.gumCallerId, onSiteRecoRequestConversational.gumCallerId) &&
         Objects.equals(this.identityType, onSiteRecoRequestConversational.identityType) &&
         Objects.equals(this.nbRequestedProducts, onSiteRecoRequestConversational.nbRequestedProducts) &&
         Objects.equals(this.partnerId, onSiteRecoRequestConversational.partnerId) &&
         Objects.equals(this.product, onSiteRecoRequestConversational.product) &&
+        Objects.equals(this.userAttributes, onSiteRecoRequestConversational.userAttributes) &&
         Objects.equals(this.userId, onSiteRecoRequestConversational.userId) &&
         Objects.equals(this.userIdOrigin, onSiteRecoRequestConversational.userIdOrigin)&&
         Objects.equals(this.additionalProperties, onSiteRecoRequestConversational.additionalProperties);
@@ -415,7 +471,7 @@ public class OnSiteRecoRequestConversational {
 
   @Override
   public int hashCode() {
-    return Objects.hash(adId, adSetId, conversation, identityType, nbRequestedProducts, partnerId, product, userId, userIdOrigin, additionalProperties);
+    return Objects.hash(adId, adSetId, conversation, gumCallerId, identityType, nbRequestedProducts, partnerId, product, userAttributes, userId, userIdOrigin, additionalProperties);
   }
 
   @Override
@@ -425,10 +481,12 @@ public class OnSiteRecoRequestConversational {
     sb.append("    adId: ").append(toIndentedString(adId)).append("\n");
     sb.append("    adSetId: ").append(toIndentedString(adSetId)).append("\n");
     sb.append("    conversation: ").append(toIndentedString(conversation)).append("\n");
+    sb.append("    gumCallerId: ").append(toIndentedString(gumCallerId)).append("\n");
     sb.append("    identityType: ").append(toIndentedString(identityType)).append("\n");
     sb.append("    nbRequestedProducts: ").append(toIndentedString(nbRequestedProducts)).append("\n");
     sb.append("    partnerId: ").append(toIndentedString(partnerId)).append("\n");
     sb.append("    product: ").append(toIndentedString(product)).append("\n");
+    sb.append("    userAttributes: ").append(toIndentedString(userAttributes)).append("\n");
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    userIdOrigin: ").append(toIndentedString(userIdOrigin)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -457,10 +515,12 @@ public class OnSiteRecoRequestConversational {
     openapiFields.add("adId");
     openapiFields.add("adSetId");
     openapiFields.add("conversation");
+    openapiFields.add("gumCallerId");
     openapiFields.add("identityType");
     openapiFields.add("nbRequestedProducts");
     openapiFields.add("partnerId");
     openapiFields.add("product");
+    openapiFields.add("userAttributes");
     openapiFields.add("userId");
     openapiFields.add("userIdOrigin");
 
@@ -508,6 +568,9 @@ public class OnSiteRecoRequestConversational {
       // validate the optional field `product`
       if (jsonObj.get("product") != null && !jsonObj.get("product").isJsonNull()) {
         ProductContext.validateJsonObject(jsonObj.getAsJsonObject("product"));
+      }
+      if ((jsonObj.get("userAttributes") != null && !jsonObj.get("userAttributes").isJsonNull()) && !jsonObj.get("userAttributes").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `userAttributes` to be a primitive type in the JSON string but got `%s`", jsonObj.get("userAttributes").toString()));
       }
       if (!jsonObj.get("userId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `userId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("userId").toString()));

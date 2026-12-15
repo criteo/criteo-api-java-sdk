@@ -8,6 +8,7 @@ The attributes specific to VastTag creatives (read model).  Most fields are deri
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**generationMethod** | [**GenerationMethod**](GenerationMethod.md) |  |  [optional] |
 |**hasVpaid** | **Boolean** | Whether the tag contains a VPAID unit (vpaid y/n). Derived from the tag. VPAID is a deprecated  interactivity standard; this flag is recorded for information but interactive playback is not guaranteed. |  [optional] |
 |**isSkippable** | **Boolean** | Whether the video is skippable. Derived from the tag. |  [optional] |
 |**mimeTypes** | **List&lt;String&gt;** | The supported media-file mime types (e.g. \&quot;video/mp4\&quot;). Derived from the tag. |  [optional] |

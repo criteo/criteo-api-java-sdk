@@ -8,7 +8,7 @@ Sponsored Product-specific product details.
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**status** | [**StatusEnum**](#StatusEnum) | The product&#39;s status in the sponsored products pool. |  [optional] |
+|**status** | [**StatusEnum**](#StatusEnum) | The product&#39;s status in the sponsored products pool. |  |
 
 
 

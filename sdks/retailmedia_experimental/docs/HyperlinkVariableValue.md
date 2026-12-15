@@ -2,13 +2,13 @@
 
 # HyperlinkVariableValue
 
-A value of a template hyperlink variable
+The value of a hyperlink variable.
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**url** | **String** | The url to redirect to |  |
+|**url** | **String** | The URL the shopper is sent to. |  |
 
 
 

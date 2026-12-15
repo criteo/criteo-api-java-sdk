@@ -6,7 +6,6 @@ All URIs are relative to *https://api.criteo.com*. Please check the detailed ins
 |------------- | ------------- | -------------|
 | [**createAdSet**](CampaignApi.md#createAdSet) | **POST** /experimental/marketing-solutions/ad-sets | /experimental/marketing-solutions/ad-sets |
 | [**createCampaign**](CampaignApi.md#createCampaign) | **POST** /experimental/marketing-solutions/campaigns | /experimental/marketing-solutions/campaigns |
-| [**createMarketplaceStatsReport**](CampaignApi.md#createMarketplaceStatsReport) | **POST** /experimental/marketing-solutions/marketplace-performance-outcomes/stats/report | /experimental/marketing-solutions/marketplace-performance-outcomes/stats/report |
 | [**deleteAdvertiserBundleRules**](CampaignApi.md#deleteAdvertiserBundleRules) | **DELETE** /experimental/advertisers/{advertiserId}/targeting/bundle-rules | /experimental/advertisers/{advertiserId}/targeting/bundle-rules |
 | [**deleteAdvertiserDomainRules**](CampaignApi.md#deleteAdvertiserDomainRules) | **DELETE** /experimental/advertisers/{advertiserId}/targeting/domain-rules | /experimental/advertisers/{advertiserId}/targeting/domain-rules |
 | [**deleteCampaignBundleRules**](CampaignApi.md#deleteCampaignBundleRules) | **DELETE** /experimental/campaigns/{campaignId}/targeting/bundle-rules | /experimental/campaigns/{campaignId}/targeting/bundle-rules |
@@ -15,6 +14,7 @@ All URIs are relative to *https://api.criteo.com*. Please check the detailed ins
 | [**disableAdSetTargetingVideoPositioning**](CampaignApi.md#disableAdSetTargetingVideoPositioning) | **POST** /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/video-positioning/disable | /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/video-positioning/disable |
 | [**getAdSet**](CampaignApi.md#getAdSet) | **GET** /experimental/marketing-solutions/ad-sets/{ad-set-id} | /experimental/marketing-solutions/ad-sets/{ad-set-id} |
 | [**getAdSetCategoryBids**](CampaignApi.md#getAdSetCategoryBids) | **GET** /experimental/marketing-solutions/ad-sets/{ad-set-id}/category-bids | /experimental/marketing-solutions/ad-sets/{ad-set-id}/category-bids |
+| [**getAdSetServerToServerTrackings**](CampaignApi.md#getAdSetServerToServerTrackings) | **GET** /experimental/marketing-solutions/ad-sets/{ad-set-id}/server-to-server-trackings | /experimental/marketing-solutions/ad-sets/{ad-set-id}/server-to-server-trackings |
 | [**getAdSetTargetingDealIds**](CampaignApi.md#getAdSetTargetingDealIds) | **GET** /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/deal-ids | /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/deal-ids |
 | [**getAdSetTargetingVideoPositioning**](CampaignApi.md#getAdSetTargetingVideoPositioning) | **GET** /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/video-positioning | /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/video-positioning |
 | [**getAdvertiserBundleRules**](CampaignApi.md#getAdvertiserBundleRules) | **GET** /experimental/advertisers/{advertiserId}/targeting/bundle-rules | /experimental/advertisers/{advertiserId}/targeting/bundle-rules |
@@ -48,7 +48,7 @@ All URIs are relative to *https://api.criteo.com*. Please check the detailed ins
 
 ## createAdSet
 
-> ResponseReadAdSetV26Q1 createAdSet(createAdSetV26Q1Request)
+> AdSetV27Q1Response createAdSet(createAdSetV27Q1Request)
 
 /experimental/marketing-solutions/ad-sets
 
@@ -93,9 +93,9 @@ public class Example {
         // oauth.setAccessToken("YOUR ACCESS TOKEN");
 
         CampaignApi apiInstance = new CampaignApi(defaultClient);
-        CreateAdSetV26Q1Request createAdSetV26Q1Request = new CreateAdSetV26Q1Request(); // CreateAdSetV26Q1Request | the ad sets to create
+        CreateAdSetV27Q1Request createAdSetV27Q1Request = new CreateAdSetV27Q1Request(); // CreateAdSetV27Q1Request | the ad sets to create
         try {
-            ResponseReadAdSetV26Q1 result = apiInstance.createAdSet(createAdSetV26Q1Request);
+            AdSetV27Q1Response result = apiInstance.createAdSet(createAdSetV27Q1Request);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CampaignApi#createAdSet");
@@ -113,11 +113,11 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **createAdSetV26Q1Request** | [**CreateAdSetV26Q1Request**](CreateAdSetV26Q1Request.md)| the ad sets to create | |
+| **createAdSetV27Q1Request** | [**CreateAdSetV27Q1Request**](CreateAdSetV27Q1Request.md)| the ad sets to create | |
 
 ### Return type
 
-[**ResponseReadAdSetV26Q1**](ResponseReadAdSetV26Q1.md)
+[**AdSetV27Q1Response**](AdSetV27Q1Response.md)
 
 ### Authorization
 
@@ -222,95 +222,6 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **201** | The campaign that has been created and errors / warnings |  -  |
-
-
-## createMarketplaceStatsReport
-
-> SellerReportDataResponse createMarketplaceStatsReport(sellerReportRequestRequest)
-
-/experimental/marketing-solutions/marketplace-performance-outcomes/stats/report
-
-Generates a seller performance report synchronously and returns the report data directly in the response payload.
-
-### Example
-
-```java
-package com.criteo.api.marketingsolutions.experimental;
-
-import com.criteo.api.marketingsolutions.experimental.ApiClient;
-import com.criteo.api.marketingsolutions.experimental.ApiClientBuilder;
-import com.criteo.api.marketingsolutions.experimental.ApiException;
-import com.criteo.api.marketingsolutions.experimental.Configuration;
-import com.criteo.api.marketingsolutions.experimental.auth.*;
-import com.criteo.api.marketingsolutions.experimental.model.*;
-import com.criteo.api.marketingsolutions.experimental.api.CampaignApi;
-
-public class Example {
-    public static void main(String[] args) {
-
-        // Configure OAuth2, two options:
-        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
-        String clientId = "YOUR CLIENT ID";
-        String clientSecret = "YOUR CLIENT SECRET";
-        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
-        
-        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
-        // ApiClient defaultClient = Configuration.getDefaultApiClient();
-        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
-        // oauth.setAccessToken("YOUR ACCESS TOKEN");
-
-        // Configure OAuth2, two options:
-        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
-        String clientId = "YOUR CLIENT ID";
-        String clientSecret = "YOUR CLIENT SECRET";
-        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
-        
-        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
-        // ApiClient defaultClient = Configuration.getDefaultApiClient();
-        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
-        // oauth.setAccessToken("YOUR ACCESS TOKEN");
-
-        CampaignApi apiInstance = new CampaignApi(defaultClient);
-        SellerReportRequestRequest sellerReportRequestRequest = new SellerReportRequestRequest(); // SellerReportRequestRequest | The seller report filters, dimensions, metrics, and output format.
-        try {
-            SellerReportDataResponse result = apiInstance.createMarketplaceStatsReport(sellerReportRequestRequest);
-            System.out.println(result);
-        } catch (ApiException e) {
-            System.err.println("Exception when calling CampaignApi#createMarketplaceStatsReport");
-            System.err.println("Status code: " + e.getCode());
-            System.err.println("Reason: " + e.getResponseBody());
-            System.err.println("Response headers: " + e.getResponseHeaders());
-            e.printStackTrace();
-        }
-    }
-}
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **sellerReportRequestRequest** | [**SellerReportRequestRequest**](SellerReportRequestRequest.md)| The seller report filters, dimensions, metrics, and output format. | |
-
-### Return type
-
-[**SellerReportDataResponse**](SellerReportDataResponse.md)
-
-### Authorization
-
-[oauth](../README.md#oauth), [oauth](../README.md#oauth)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json, text/csv
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | Success |  -  |
 
 
 ## deleteAdvertiserBundleRules
@@ -683,7 +594,7 @@ public class Example {
 
 /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/deal-ids/disable
 
-Disable the Deal Id Targeting configuration for the ad set whose id is specified
+Disable the deal id targeting of an ad set &lt;br /&gt; Disables the deal id targeting of the ad set.
 
 ### Example
 
@@ -724,7 +635,7 @@ public class Example {
         // oauth.setAccessToken("YOUR ACCESS TOKEN");
 
         CampaignApi apiInstance = new CampaignApi(defaultClient);
-        String adSetId = "adSetId_example"; // String | Id of the Ad Set
+        String adSetId = "adSetId_example"; // String | Id of the ad set.
         try {
             AdSetTargetingDealIdsDisableResultResponse result = apiInstance.disableAdSetTargetingDealIds(adSetId);
             System.out.println(result);
@@ -744,7 +655,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **adSetId** | **String**| Id of the Ad Set | |
+| **adSetId** | **String**| Id of the ad set. | |
 
 ### Return type
 
@@ -763,7 +674,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | the errors/warnings if any |  -  |
+| **200** | The outcome of the operation, with any errors or warnings. |  -  |
 
 
 ## disableAdSetTargetingVideoPositioning
@@ -772,7 +683,7 @@ public class Example {
 
 /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/video-positioning/disable
 
-Disable the Video Positioning Targeting configuration for the ad set whose id is specified
+Disable the video positioning targeting of an ad set &lt;br /&gt; Disables the video positioning targeting of the ad set.
 
 ### Example
 
@@ -813,7 +724,7 @@ public class Example {
         // oauth.setAccessToken("YOUR ACCESS TOKEN");
 
         CampaignApi apiInstance = new CampaignApi(defaultClient);
-        String adSetId = "adSetId_example"; // String | Id of the Ad Set
+        String adSetId = "adSetId_example"; // String | Id of the ad set.
         try {
             AdSetTargetingVideoPositioningDisableResultResponse result = apiInstance.disableAdSetTargetingVideoPositioning(adSetId);
             System.out.println(result);
@@ -833,7 +744,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **adSetId** | **String**| Id of the Ad Set | |
+| **adSetId** | **String**| Id of the ad set. | |
 
 ### Return type
 
@@ -852,16 +763,16 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | the errors/warnings if any |  -  |
+| **200** | The outcome of the operation, with any errors or warnings. |  -  |
 
 
 ## getAdSet
 
-> ResponseReadAdSetV26Q1 getAdSet(adSetId)
+> AdSetV27Q1Response getAdSet(adSetId)
 
 /experimental/marketing-solutions/ad-sets/{ad-set-id}
 
-Get the data for the specified ad set
+Get the data for the specified ad set.
 
 ### Example
 
@@ -904,7 +815,7 @@ public class Example {
         CampaignApi apiInstance = new CampaignApi(defaultClient);
         String adSetId = "adSetId_example"; // String | Id of the ad set
         try {
-            ResponseReadAdSetV26Q1 result = apiInstance.getAdSet(adSetId);
+            AdSetV27Q1Response result = apiInstance.getAdSet(adSetId);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CampaignApi#getAdSet");
@@ -926,7 +837,7 @@ public class Example {
 
 ### Return type
 
-[**ResponseReadAdSetV26Q1**](ResponseReadAdSetV26Q1.md)
+[**AdSetV27Q1Response**](AdSetV27Q1Response.md)
 
 ### Authorization
 
@@ -1033,13 +944,13 @@ public class Example {
 | **200** | List of Category Bids for all valid Categories associated to an Ad Set. |  -  |
 
 
-## getAdSetTargetingDealIds
+## getAdSetServerToServerTrackings
 
-> AdSetTargetingDealIdsResponse getAdSetTargetingDealIds(adSetId)
+> AdSetServerToServerTrackingsV27Q1Response getAdSetServerToServerTrackings(adSetId)
 
-/experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/deal-ids
+/experimental/marketing-solutions/ad-sets/{ad-set-id}/server-to-server-trackings
 
-Get the Deal Id Targeting configuration for the ad set whose id is specified
+Get the server-to-server (MMP) trackings of the specified ad set: each tracking URL with the environments it applies to.                Server-to-server trackings only apply to app retargeting ad sets. For any other ad set, the trackings are null  and a warning is returned. An app retargeting ad set without trackings returns an empty list.
 
 ### Example
 
@@ -1080,7 +991,96 @@ public class Example {
         // oauth.setAccessToken("YOUR ACCESS TOKEN");
 
         CampaignApi apiInstance = new CampaignApi(defaultClient);
-        String adSetId = "adSetId_example"; // String | Id of the Ad Set
+        String adSetId = "adSetId_example"; // String | Id of the ad set
+        try {
+            AdSetServerToServerTrackingsV27Q1Response result = apiInstance.getAdSetServerToServerTrackings(adSetId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling CampaignApi#getAdSetServerToServerTrackings");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **adSetId** | **String**| Id of the ad set | |
+
+### Return type
+
+[**AdSetServerToServerTrackingsV27Q1Response**](AdSetServerToServerTrackingsV27Q1Response.md)
+
+### Authorization
+
+[oauth](../README.md#oauth), [oauth](../README.md#oauth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Server-to-server trackings of the ad set. Null with a warning when the ad set is not app retargeting. |  -  |
+
+
+## getAdSetTargetingDealIds
+
+> AdSetTargetingDealIdsResponse getAdSetTargetingDealIds(adSetId)
+
+/experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/deal-ids
+
+Get the deal id targeting of an ad set &lt;br /&gt; Returns the deal id targeting of the ad set.
+
+### Example
+
+```java
+package com.criteo.api.marketingsolutions.experimental;
+
+import com.criteo.api.marketingsolutions.experimental.ApiClient;
+import com.criteo.api.marketingsolutions.experimental.ApiClientBuilder;
+import com.criteo.api.marketingsolutions.experimental.ApiException;
+import com.criteo.api.marketingsolutions.experimental.Configuration;
+import com.criteo.api.marketingsolutions.experimental.auth.*;
+import com.criteo.api.marketingsolutions.experimental.model.*;
+import com.criteo.api.marketingsolutions.experimental.api.CampaignApi;
+
+public class Example {
+    public static void main(String[] args) {
+
+        // Configure OAuth2, two options:
+        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
+        String clientId = "YOUR CLIENT ID";
+        String clientSecret = "YOUR CLIENT SECRET";
+        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
+        
+        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
+        // ApiClient defaultClient = Configuration.getDefaultApiClient();
+        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
+        // oauth.setAccessToken("YOUR ACCESS TOKEN");
+
+        // Configure OAuth2, two options:
+        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
+        String clientId = "YOUR CLIENT ID";
+        String clientSecret = "YOUR CLIENT SECRET";
+        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
+        
+        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
+        // ApiClient defaultClient = Configuration.getDefaultApiClient();
+        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
+        // oauth.setAccessToken("YOUR ACCESS TOKEN");
+
+        CampaignApi apiInstance = new CampaignApi(defaultClient);
+        String adSetId = "adSetId_example"; // String | Id of the ad set.
         try {
             AdSetTargetingDealIdsResponse result = apiInstance.getAdSetTargetingDealIds(adSetId);
             System.out.println(result);
@@ -1100,7 +1100,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **adSetId** | **String**| Id of the Ad Set | |
+| **adSetId** | **String**| Id of the ad set. | |
 
 ### Return type
 
@@ -1119,7 +1119,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | the Deal Id Targeting configuration |  -  |
+| **200** | The deal id targeting of the ad set. |  -  |
 
 
 ## getAdSetTargetingVideoPositioning
@@ -1128,7 +1128,7 @@ public class Example {
 
 /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/video-positioning
 
-Get the Video Positioning Targeting configuration for the ad set whose id is specified
+Get the video positioning targeting of an ad set &lt;br /&gt; Returns the video positioning targeting of the ad set.
 
 ### Example
 
@@ -1169,7 +1169,7 @@ public class Example {
         // oauth.setAccessToken("YOUR ACCESS TOKEN");
 
         CampaignApi apiInstance = new CampaignApi(defaultClient);
-        String adSetId = "adSetId_example"; // String | Id of the Ad Set
+        String adSetId = "adSetId_example"; // String | Id of the ad set.
         try {
             AdSetTargetingVideoPositioningResponse result = apiInstance.getAdSetTargetingVideoPositioning(adSetId);
             System.out.println(result);
@@ -1189,7 +1189,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **adSetId** | **String**| Id of the Ad Set | |
+| **adSetId** | **String**| Id of the ad set. | |
 
 ### Return type
 
@@ -1208,7 +1208,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | the Video Positioning Targeting configuration |  -  |
+| **200** | The video positioning targeting of the ad set. |  -  |
 
 
 ## getAdvertiserBundleRules
@@ -1751,7 +1751,7 @@ public class Example {
 
 /experimental/marketing-solutions/ad-sets/targeting/supply-vendors
 
-Fetch the list of available supply vendors for any Ad Set targetings
+List the available supply vendors &lt;br /&gt; Returns the supply vendors available for the targeting of ad sets.
 
 ### Example
 
@@ -1827,7 +1827,7 @@ This endpoint does not need any parameter.
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | the errors/warnings if any |  -  |
+| **200** | The available supply vendors. |  -  |
 
 
 ## patchAdSetCategoryBids
@@ -1923,11 +1923,11 @@ public class Example {
 
 ## patchAdSets
 
-> ResponsesAdSetIdV26Q1 patchAdSets(requestsPatchAdSetV26Q1)
+> IdAdSetV27Q1ListResponse patchAdSets(requestsPatchAdSetV27Q1)
 
 /experimental/marketing-solutions/ad-sets
 
-Patch a list of AdSets.
+Patch a list of ad sets: name, scheduling, bidding, targeting, budget, scheduled budgets and attribution configuration.  Omitted attributes are left unchanged. Each ad set is patched independently: some can succeed while others fail.  Server-to-server trackings of app retargeting ad sets cannot be patched with this endpoint.
 
 ### Example
 
@@ -1968,9 +1968,9 @@ public class Example {
         // oauth.setAccessToken("YOUR ACCESS TOKEN");
 
         CampaignApi apiInstance = new CampaignApi(defaultClient);
-        RequestsPatchAdSetV26Q1 requestsPatchAdSetV26Q1 = new RequestsPatchAdSetV26Q1(); // RequestsPatchAdSetV26Q1 | List of adsets to patch.
+        RequestsPatchAdSetV27Q1 requestsPatchAdSetV27Q1 = new RequestsPatchAdSetV27Q1(); // RequestsPatchAdSetV27Q1 | List of ad sets to patch.
         try {
-            ResponsesAdSetIdV26Q1 result = apiInstance.patchAdSets(requestsPatchAdSetV26Q1);
+            IdAdSetV27Q1ListResponse result = apiInstance.patchAdSets(requestsPatchAdSetV27Q1);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CampaignApi#patchAdSets");
@@ -1988,11 +1988,11 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **requestsPatchAdSetV26Q1** | [**RequestsPatchAdSetV26Q1**](RequestsPatchAdSetV26Q1.md)| List of adsets to patch. | |
+| **requestsPatchAdSetV27Q1** | [**RequestsPatchAdSetV27Q1**](RequestsPatchAdSetV27Q1.md)| List of ad sets to patch. | |
 
 ### Return type
 
-[**ResponsesAdSetIdV26Q1**](ResponsesAdSetIdV26Q1.md)
+[**IdAdSetV27Q1ListResponse**](IdAdSetV27Q1ListResponse.md)
 
 ### Authorization
 
@@ -2007,12 +2007,12 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Patched attributes for adSets specified in the request. |  -  |
+| **200** | Patched ad sets and errors / warnings by ad set. |  -  |
 
 
 ## patchCampaigns
 
-> PatchResultCampaignV27Q1ListResponse patchCampaigns(patchCampaignV27Q1ListRequest)
+> IdCampaignV27Q1ListResponse patchCampaigns(patchCampaignV27Q1ListRequest)
 
 /experimental/marketing-solutions/campaigns
 
@@ -2059,7 +2059,7 @@ public class Example {
         CampaignApi apiInstance = new CampaignApi(defaultClient);
         PatchCampaignV27Q1ListRequest patchCampaignV27Q1ListRequest = new PatchCampaignV27Q1ListRequest(); // PatchCampaignV27Q1ListRequest | List of campaigns to patch.
         try {
-            PatchResultCampaignV27Q1ListResponse result = apiInstance.patchCampaigns(patchCampaignV27Q1ListRequest);
+            IdCampaignV27Q1ListResponse result = apiInstance.patchCampaigns(patchCampaignV27Q1ListRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CampaignApi#patchCampaigns");
@@ -2081,7 +2081,7 @@ public class Example {
 
 ### Return type
 
-[**PatchResultCampaignV27Q1ListResponse**](PatchResultCampaignV27Q1ListResponse.md)
+[**IdCampaignV27Q1ListResponse**](IdCampaignV27Q1ListResponse.md)
 
 ### Authorization
 
@@ -2920,7 +2920,7 @@ public class Example {
 
 ## searchAdSets
 
-> ResponsesReadAdSetV27Q1 searchAdSets(adSetSearchRequestV27Q1)
+> AdSetV27Q1ListResponse searchAdSets(adSetSearchRequestV27Q1)
 
 /experimental/marketing-solutions/ad-sets/search
 
@@ -2967,7 +2967,7 @@ public class Example {
         CampaignApi apiInstance = new CampaignApi(defaultClient);
         AdSetSearchRequestV27Q1 adSetSearchRequestV27Q1 = new AdSetSearchRequestV27Q1(); // AdSetSearchRequestV27Q1 | 
         try {
-            ResponsesReadAdSetV27Q1 result = apiInstance.searchAdSets(adSetSearchRequestV27Q1);
+            AdSetV27Q1ListResponse result = apiInstance.searchAdSets(adSetSearchRequestV27Q1);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CampaignApi#searchAdSets");
@@ -2989,7 +2989,7 @@ public class Example {
 
 ### Return type
 
-[**ResponsesReadAdSetV27Q1**](ResponsesReadAdSetV27Q1.md)
+[**AdSetV27Q1ListResponse**](AdSetV27Q1ListResponse.md)
 
 ### Authorization
 
@@ -3102,7 +3102,7 @@ public class Example {
 
 /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/deal-ids
 
-Set the Deal Id Targeting configuration for the ad set whose id is specified
+Set the deal id targeting of an ad set &lt;br /&gt; Sets the deal id targeting of the ad set. Returns any errors or warnings raised while doing so.
 
 ### Example
 
@@ -3143,8 +3143,8 @@ public class Example {
         // oauth.setAccessToken("YOUR ACCESS TOKEN");
 
         CampaignApi apiInstance = new CampaignApi(defaultClient);
-        String adSetId = "adSetId_example"; // String | Id of the Ad Set
-        SetAdSetTargetingDealIdsRequest setAdSetTargetingDealIdsRequest = new SetAdSetTargetingDealIdsRequest(); // SetAdSetTargetingDealIdsRequest | the new Deal Id Targeting configuration
+        String adSetId = "adSetId_example"; // String | Id of the ad set.
+        SetAdSetTargetingDealIdsRequest setAdSetTargetingDealIdsRequest = new SetAdSetTargetingDealIdsRequest(); // SetAdSetTargetingDealIdsRequest | The deal id targeting to set.
         try {
             AdSetTargetingDealIdsSetResultResponse result = apiInstance.setAdSetTargetingDealIds(adSetId, setAdSetTargetingDealIdsRequest);
             System.out.println(result);
@@ -3164,8 +3164,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **adSetId** | **String**| Id of the Ad Set | |
-| **setAdSetTargetingDealIdsRequest** | [**SetAdSetTargetingDealIdsRequest**](SetAdSetTargetingDealIdsRequest.md)| the new Deal Id Targeting configuration | |
+| **adSetId** | **String**| Id of the ad set. | |
+| **setAdSetTargetingDealIdsRequest** | [**SetAdSetTargetingDealIdsRequest**](SetAdSetTargetingDealIdsRequest.md)| The deal id targeting to set. | |
 
 ### Return type
 
@@ -3184,7 +3184,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | the errors/warnings if any |  -  |
+| **200** | The outcome of the operation, with any errors or warnings. |  -  |
 
 
 ## setAdSetTargetingVideoPositioning
@@ -3193,7 +3193,7 @@ public class Example {
 
 /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/video-positioning
 
-Set the Video Positioning Targeting configuration for the ad set whose id is specified
+Set the video positioning targeting of an ad set &lt;br /&gt; Sets the video positioning targeting of the ad set. Returns any errors or warnings raised while doing so.
 
 ### Example
 
@@ -3234,8 +3234,8 @@ public class Example {
         // oauth.setAccessToken("YOUR ACCESS TOKEN");
 
         CampaignApi apiInstance = new CampaignApi(defaultClient);
-        String adSetId = "adSetId_example"; // String | Id of the Ad Set
-        SetAdSetTargetingVideoPositioningRequest setAdSetTargetingVideoPositioningRequest = new SetAdSetTargetingVideoPositioningRequest(); // SetAdSetTargetingVideoPositioningRequest | the new Video Positioning Targeting configuration
+        String adSetId = "adSetId_example"; // String | Id of the ad set.
+        SetAdSetTargetingVideoPositioningRequest setAdSetTargetingVideoPositioningRequest = new SetAdSetTargetingVideoPositioningRequest(); // SetAdSetTargetingVideoPositioningRequest | The video positioning targeting to set.
         try {
             AdSetTargetingVideoPositioningSetResultResponse result = apiInstance.setAdSetTargetingVideoPositioning(adSetId, setAdSetTargetingVideoPositioningRequest);
             System.out.println(result);
@@ -3255,8 +3255,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **adSetId** | **String**| Id of the Ad Set | |
-| **setAdSetTargetingVideoPositioningRequest** | [**SetAdSetTargetingVideoPositioningRequest**](SetAdSetTargetingVideoPositioningRequest.md)| the new Video Positioning Targeting configuration | |
+| **adSetId** | **String**| Id of the ad set. | |
+| **setAdSetTargetingVideoPositioningRequest** | [**SetAdSetTargetingVideoPositioningRequest**](SetAdSetTargetingVideoPositioningRequest.md)| The video positioning targeting to set. | |
 
 ### Return type
 
@@ -3275,7 +3275,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | the errors/warnings if any |  -  |
+| **200** | The outcome of the operation, with any errors or warnings. |  -  |
 
 
 ## startAdSets

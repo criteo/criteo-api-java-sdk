@@ -36,15 +36,12 @@ import com.criteo.api.marketingsolutions.experimental.model.AudienceEntityV1List
 import com.criteo.api.marketingsolutions.experimental.model.AudienceEstimateSizeInputV1;
 import com.criteo.api.marketingsolutions.experimental.model.AudienceIdEntityV1ListResponse;
 import com.criteo.api.marketingsolutions.experimental.model.AudienceSearchInputV1;
-import com.criteo.api.marketingsolutions.experimental.model.AudienceSegmentBulkCreateInputV1;
 import com.criteo.api.marketingsolutions.experimental.model.AudienceSegmentBulkDeleteInputV1;
-import com.criteo.api.marketingsolutions.experimental.model.AudienceSegmentBulkUpdateInputV1;
 import com.criteo.api.marketingsolutions.experimental.model.AudienceSegmentComputeSizesInputV1;
-import com.criteo.api.marketingsolutions.experimental.model.AudienceSegmentEntityV1AudienceSegmentSearchMetadataV1ListResponse;
-import com.criteo.api.marketingsolutions.experimental.model.AudienceSegmentEntityV1ListResponse;
+import com.criteo.api.marketingsolutions.experimental.model.AudienceSegmentEntityV2AudienceSegmentSearchMetadataV1ListResponse;
+import com.criteo.api.marketingsolutions.experimental.model.AudienceSegmentEntityV2ListResponse;
 import com.criteo.api.marketingsolutions.experimental.model.AudienceSegmentEstimateSizeInputV1;
 import com.criteo.api.marketingsolutions.experimental.model.AudienceSegmentIdEntityV1ListResponse;
-import com.criteo.api.marketingsolutions.experimental.model.AudienceSegmentSearchInputV1;
 import com.criteo.api.marketingsolutions.experimental.model.AudienceSegmentSizeEntityV1ListResponse;
 import com.criteo.api.marketingsolutions.experimental.model.AudienceSegmentSizeEstimationV1Response;
 import com.criteo.api.marketingsolutions.experimental.model.AudienceSizeEntityV1ListResponse;
@@ -52,12 +49,15 @@ import com.criteo.api.marketingsolutions.experimental.model.AudienceSizeEstimati
 import com.criteo.api.marketingsolutions.experimental.model.ContactListStatisticsEntityV1Response;
 import com.criteo.api.marketingsolutions.experimental.model.ContactlistAmendmentRequest;
 import com.criteo.api.marketingsolutions.experimental.model.ContactlistWithAttributesAmendmentRequest;
+import com.criteo.api.marketingsolutions.experimental.model.CreateAudienceSegmentV2ListRequest;
 import com.criteo.api.marketingsolutions.experimental.model.DeleteAudienceContactListResponse;
 import com.criteo.api.marketingsolutions.experimental.model.InMarketAudienceSegmentBrandEntityV1ListResponse;
 import com.criteo.api.marketingsolutions.experimental.model.InMarketAudienceSegmentInterestEntityV1ListResponse;
 import com.criteo.api.marketingsolutions.experimental.model.ModifyAudienceResponse;
 import com.criteo.api.marketingsolutions.experimental.model.RecommendSegmentsRequest;
 import com.criteo.api.marketingsolutions.experimental.model.RecommendSegmentsResponse;
+import com.criteo.api.marketingsolutions.experimental.model.SearchAudienceSegmentV2Request;
+import com.criteo.api.marketingsolutions.experimental.model.UpdateAudienceSegmentV2ListRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -351,7 +351,7 @@ public class AudienceApi {
     }
     /**
      * Build call for createAudienceSegments
-     * @param audienceSegmentBulkCreateInputV1 Segment creation parameter (required)
+     * @param createAudienceSegmentV2ListRequest Segment creation parameter (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -361,7 +361,7 @@ public class AudienceApi {
         <tr><td> 200 </td><td> Success or partial success </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAudienceSegmentsCall(AudienceSegmentBulkCreateInputV1 audienceSegmentBulkCreateInputV1, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call createAudienceSegmentsCall(CreateAudienceSegmentV2ListRequest createAudienceSegmentV2ListRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -375,7 +375,7 @@ public class AudienceApi {
             basePath = null;
         }
 
-        Object localVarPostBody = audienceSegmentBulkCreateInputV1;
+        Object localVarPostBody = createAudienceSegmentV2ListRequest;
 
         // create path and map variables
         String localVarPath = "/experimental/marketing-solutions/audience-segments/create";
@@ -407,21 +407,21 @@ public class AudienceApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAudienceSegmentsValidateBeforeCall(AudienceSegmentBulkCreateInputV1 audienceSegmentBulkCreateInputV1, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'audienceSegmentBulkCreateInputV1' is set
-        if (audienceSegmentBulkCreateInputV1 == null) {
-            throw new ApiException("Missing the required parameter 'audienceSegmentBulkCreateInputV1' when calling createAudienceSegments(Async)");
+    private okhttp3.Call createAudienceSegmentsValidateBeforeCall(CreateAudienceSegmentV2ListRequest createAudienceSegmentV2ListRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'createAudienceSegmentV2ListRequest' is set
+        if (createAudienceSegmentV2ListRequest == null) {
+            throw new ApiException("Missing the required parameter 'createAudienceSegmentV2ListRequest' when calling createAudienceSegments(Async)");
         }
 
-        return createAudienceSegmentsCall(audienceSegmentBulkCreateInputV1, _callback);
+        return createAudienceSegmentsCall(createAudienceSegmentV2ListRequest, _callback);
 
     }
 
     /**
      * /experimental/marketing-solutions/audience-segments/create
      * Creates all segments with a valid configuration, and returns their IDs. For those that cannot be created, one or multiple errors are returned.
-     * @param audienceSegmentBulkCreateInputV1 Segment creation parameter (required)
-     * @return AudienceSegmentEntityV1ListResponse
+     * @param createAudienceSegmentV2ListRequest Segment creation parameter (required)
+     * @return AudienceSegmentEntityV2ListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -429,16 +429,16 @@ public class AudienceApi {
         <tr><td> 200 </td><td> Success or partial success </td><td>  -  </td></tr>
      </table>
      */
-    public AudienceSegmentEntityV1ListResponse createAudienceSegments(AudienceSegmentBulkCreateInputV1 audienceSegmentBulkCreateInputV1) throws ApiException {
-        ApiResponse<AudienceSegmentEntityV1ListResponse> localVarResp = createAudienceSegmentsWithHttpInfo(audienceSegmentBulkCreateInputV1);
+    public AudienceSegmentEntityV2ListResponse createAudienceSegments(CreateAudienceSegmentV2ListRequest createAudienceSegmentV2ListRequest) throws ApiException {
+        ApiResponse<AudienceSegmentEntityV2ListResponse> localVarResp = createAudienceSegmentsWithHttpInfo(createAudienceSegmentV2ListRequest);
         return localVarResp.getData();
     }
 
     /**
      * /experimental/marketing-solutions/audience-segments/create
      * Creates all segments with a valid configuration, and returns their IDs. For those that cannot be created, one or multiple errors are returned.
-     * @param audienceSegmentBulkCreateInputV1 Segment creation parameter (required)
-     * @return ApiResponse&lt;AudienceSegmentEntityV1ListResponse&gt;
+     * @param createAudienceSegmentV2ListRequest Segment creation parameter (required)
+     * @return ApiResponse&lt;AudienceSegmentEntityV2ListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -446,16 +446,16 @@ public class AudienceApi {
         <tr><td> 200 </td><td> Success or partial success </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AudienceSegmentEntityV1ListResponse> createAudienceSegmentsWithHttpInfo(AudienceSegmentBulkCreateInputV1 audienceSegmentBulkCreateInputV1) throws ApiException {
-        okhttp3.Call localVarCall = createAudienceSegmentsValidateBeforeCall(audienceSegmentBulkCreateInputV1, null);
-        Type localVarReturnType = new TypeToken<AudienceSegmentEntityV1ListResponse>(){}.getType();
+    public ApiResponse<AudienceSegmentEntityV2ListResponse> createAudienceSegmentsWithHttpInfo(CreateAudienceSegmentV2ListRequest createAudienceSegmentV2ListRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAudienceSegmentsValidateBeforeCall(createAudienceSegmentV2ListRequest, null);
+        Type localVarReturnType = new TypeToken<AudienceSegmentEntityV2ListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * /experimental/marketing-solutions/audience-segments/create (asynchronously)
      * Creates all segments with a valid configuration, and returns their IDs. For those that cannot be created, one or multiple errors are returned.
-     * @param audienceSegmentBulkCreateInputV1 Segment creation parameter (required)
+     * @param createAudienceSegmentV2ListRequest Segment creation parameter (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -465,10 +465,10 @@ public class AudienceApi {
         <tr><td> 200 </td><td> Success or partial success </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAudienceSegmentsAsync(AudienceSegmentBulkCreateInputV1 audienceSegmentBulkCreateInputV1, final ApiCallback<AudienceSegmentEntityV1ListResponse> _callback) throws ApiException {
+    public okhttp3.Call createAudienceSegmentsAsync(CreateAudienceSegmentV2ListRequest createAudienceSegmentV2ListRequest, final ApiCallback<AudienceSegmentEntityV2ListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAudienceSegmentsValidateBeforeCall(audienceSegmentBulkCreateInputV1, _callback);
-        Type localVarReturnType = new TypeToken<AudienceSegmentEntityV1ListResponse>(){}.getType();
+        okhttp3.Call localVarCall = createAudienceSegmentsValidateBeforeCall(createAudienceSegmentV2ListRequest, _callback);
+        Type localVarReturnType = new TypeToken<AudienceSegmentEntityV2ListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1873,9 +1873,9 @@ public class AudienceApi {
     }
     /**
      * Build call for searchAudienceSegments
-     * @param audienceSegmentSearchInputV1 Segment search filters. (required)
-     * @param limit The number of elements to be returned. The default is 50 and the maximum is 100. (optional, default to 50)
-     * @param offset The (zero-based) offset into the collection. The default is 0. (optional, default to 0)
+     * @param searchAudienceSegmentV2Request Segment search filters. (required)
+     * @param limit The number of elements to be returned. The default is 50 and the maximum is 100. (optional)
+     * @param offset The (zero-based) offset into the collection. The default is 0. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1885,7 +1885,7 @@ public class AudienceApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call searchAudienceSegmentsCall(AudienceSegmentSearchInputV1 audienceSegmentSearchInputV1, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call searchAudienceSegmentsCall(SearchAudienceSegmentV2Request searchAudienceSegmentV2Request, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1899,7 +1899,7 @@ public class AudienceApi {
             basePath = null;
         }
 
-        Object localVarPostBody = audienceSegmentSearchInputV1;
+        Object localVarPostBody = searchAudienceSegmentV2Request;
 
         // create path and map variables
         String localVarPath = "/experimental/marketing-solutions/audience-segments/search";
@@ -1939,23 +1939,23 @@ public class AudienceApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call searchAudienceSegmentsValidateBeforeCall(AudienceSegmentSearchInputV1 audienceSegmentSearchInputV1, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'audienceSegmentSearchInputV1' is set
-        if (audienceSegmentSearchInputV1 == null) {
-            throw new ApiException("Missing the required parameter 'audienceSegmentSearchInputV1' when calling searchAudienceSegments(Async)");
+    private okhttp3.Call searchAudienceSegmentsValidateBeforeCall(SearchAudienceSegmentV2Request searchAudienceSegmentV2Request, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'searchAudienceSegmentV2Request' is set
+        if (searchAudienceSegmentV2Request == null) {
+            throw new ApiException("Missing the required parameter 'searchAudienceSegmentV2Request' when calling searchAudienceSegments(Async)");
         }
 
-        return searchAudienceSegmentsCall(audienceSegmentSearchInputV1, limit, offset, _callback);
+        return searchAudienceSegmentsCall(searchAudienceSegmentV2Request, limit, offset, _callback);
 
     }
 
     /**
      * /experimental/marketing-solutions/audience-segments/search
      * Returns a list of segments that match the provided filters. If present, the filters are AND&#39;ed together when applied.
-     * @param audienceSegmentSearchInputV1 Segment search filters. (required)
-     * @param limit The number of elements to be returned. The default is 50 and the maximum is 100. (optional, default to 50)
-     * @param offset The (zero-based) offset into the collection. The default is 0. (optional, default to 0)
-     * @return AudienceSegmentEntityV1AudienceSegmentSearchMetadataV1ListResponse
+     * @param searchAudienceSegmentV2Request Segment search filters. (required)
+     * @param limit The number of elements to be returned. The default is 50 and the maximum is 100. (optional)
+     * @param offset The (zero-based) offset into the collection. The default is 0. (optional)
+     * @return AudienceSegmentEntityV2AudienceSegmentSearchMetadataV1ListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -1963,18 +1963,18 @@ public class AudienceApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public AudienceSegmentEntityV1AudienceSegmentSearchMetadataV1ListResponse searchAudienceSegments(AudienceSegmentSearchInputV1 audienceSegmentSearchInputV1, Integer limit, Integer offset) throws ApiException {
-        ApiResponse<AudienceSegmentEntityV1AudienceSegmentSearchMetadataV1ListResponse> localVarResp = searchAudienceSegmentsWithHttpInfo(audienceSegmentSearchInputV1, limit, offset);
+    public AudienceSegmentEntityV2AudienceSegmentSearchMetadataV1ListResponse searchAudienceSegments(SearchAudienceSegmentV2Request searchAudienceSegmentV2Request, Integer limit, Integer offset) throws ApiException {
+        ApiResponse<AudienceSegmentEntityV2AudienceSegmentSearchMetadataV1ListResponse> localVarResp = searchAudienceSegmentsWithHttpInfo(searchAudienceSegmentV2Request, limit, offset);
         return localVarResp.getData();
     }
 
     /**
      * /experimental/marketing-solutions/audience-segments/search
      * Returns a list of segments that match the provided filters. If present, the filters are AND&#39;ed together when applied.
-     * @param audienceSegmentSearchInputV1 Segment search filters. (required)
-     * @param limit The number of elements to be returned. The default is 50 and the maximum is 100. (optional, default to 50)
-     * @param offset The (zero-based) offset into the collection. The default is 0. (optional, default to 0)
-     * @return ApiResponse&lt;AudienceSegmentEntityV1AudienceSegmentSearchMetadataV1ListResponse&gt;
+     * @param searchAudienceSegmentV2Request Segment search filters. (required)
+     * @param limit The number of elements to be returned. The default is 50 and the maximum is 100. (optional)
+     * @param offset The (zero-based) offset into the collection. The default is 0. (optional)
+     * @return ApiResponse&lt;AudienceSegmentEntityV2AudienceSegmentSearchMetadataV1ListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -1982,18 +1982,18 @@ public class AudienceApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AudienceSegmentEntityV1AudienceSegmentSearchMetadataV1ListResponse> searchAudienceSegmentsWithHttpInfo(AudienceSegmentSearchInputV1 audienceSegmentSearchInputV1, Integer limit, Integer offset) throws ApiException {
-        okhttp3.Call localVarCall = searchAudienceSegmentsValidateBeforeCall(audienceSegmentSearchInputV1, limit, offset, null);
-        Type localVarReturnType = new TypeToken<AudienceSegmentEntityV1AudienceSegmentSearchMetadataV1ListResponse>(){}.getType();
+    public ApiResponse<AudienceSegmentEntityV2AudienceSegmentSearchMetadataV1ListResponse> searchAudienceSegmentsWithHttpInfo(SearchAudienceSegmentV2Request searchAudienceSegmentV2Request, Integer limit, Integer offset) throws ApiException {
+        okhttp3.Call localVarCall = searchAudienceSegmentsValidateBeforeCall(searchAudienceSegmentV2Request, limit, offset, null);
+        Type localVarReturnType = new TypeToken<AudienceSegmentEntityV2AudienceSegmentSearchMetadataV1ListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * /experimental/marketing-solutions/audience-segments/search (asynchronously)
      * Returns a list of segments that match the provided filters. If present, the filters are AND&#39;ed together when applied.
-     * @param audienceSegmentSearchInputV1 Segment search filters. (required)
-     * @param limit The number of elements to be returned. The default is 50 and the maximum is 100. (optional, default to 50)
-     * @param offset The (zero-based) offset into the collection. The default is 0. (optional, default to 0)
+     * @param searchAudienceSegmentV2Request Segment search filters. (required)
+     * @param limit The number of elements to be returned. The default is 50 and the maximum is 100. (optional)
+     * @param offset The (zero-based) offset into the collection. The default is 0. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2003,10 +2003,10 @@ public class AudienceApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call searchAudienceSegmentsAsync(AudienceSegmentSearchInputV1 audienceSegmentSearchInputV1, Integer limit, Integer offset, final ApiCallback<AudienceSegmentEntityV1AudienceSegmentSearchMetadataV1ListResponse> _callback) throws ApiException {
+    public okhttp3.Call searchAudienceSegmentsAsync(SearchAudienceSegmentV2Request searchAudienceSegmentV2Request, Integer limit, Integer offset, final ApiCallback<AudienceSegmentEntityV2AudienceSegmentSearchMetadataV1ListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = searchAudienceSegmentsValidateBeforeCall(audienceSegmentSearchInputV1, limit, offset, _callback);
-        Type localVarReturnType = new TypeToken<AudienceSegmentEntityV1AudienceSegmentSearchMetadataV1ListResponse>(){}.getType();
+        okhttp3.Call localVarCall = searchAudienceSegmentsValidateBeforeCall(searchAudienceSegmentV2Request, limit, offset, _callback);
+        Type localVarReturnType = new TypeToken<AudienceSegmentEntityV2AudienceSegmentSearchMetadataV1ListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2151,7 +2151,7 @@ public class AudienceApi {
     }
     /**
      * Build call for updateAudienceSegments
-     * @param audienceSegmentBulkUpdateInputV1 Segment Update request (required)
+     * @param updateAudienceSegmentV2ListRequest Segment update request. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2161,7 +2161,7 @@ public class AudienceApi {
         <tr><td> 200 </td><td> Success or partial success </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateAudienceSegmentsCall(AudienceSegmentBulkUpdateInputV1 audienceSegmentBulkUpdateInputV1, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call updateAudienceSegmentsCall(UpdateAudienceSegmentV2ListRequest updateAudienceSegmentV2ListRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2175,7 +2175,7 @@ public class AudienceApi {
             basePath = null;
         }
 
-        Object localVarPostBody = audienceSegmentBulkUpdateInputV1;
+        Object localVarPostBody = updateAudienceSegmentV2ListRequest;
 
         // create path and map variables
         String localVarPath = "/experimental/marketing-solutions/audience-segments";
@@ -2207,21 +2207,21 @@ public class AudienceApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateAudienceSegmentsValidateBeforeCall(AudienceSegmentBulkUpdateInputV1 audienceSegmentBulkUpdateInputV1, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'audienceSegmentBulkUpdateInputV1' is set
-        if (audienceSegmentBulkUpdateInputV1 == null) {
-            throw new ApiException("Missing the required parameter 'audienceSegmentBulkUpdateInputV1' when calling updateAudienceSegments(Async)");
+    private okhttp3.Call updateAudienceSegmentsValidateBeforeCall(UpdateAudienceSegmentV2ListRequest updateAudienceSegmentV2ListRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'updateAudienceSegmentV2ListRequest' is set
+        if (updateAudienceSegmentV2ListRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateAudienceSegmentV2ListRequest' when calling updateAudienceSegments(Async)");
         }
 
-        return updateAudienceSegmentsCall(audienceSegmentBulkUpdateInputV1, _callback);
+        return updateAudienceSegmentsCall(updateAudienceSegmentV2ListRequest, _callback);
 
     }
 
     /**
      * /experimental/marketing-solutions/audience-segments
      * Updates the properties of all segments with a valid configuration, and returns their IDs. For those that cannot be updated, one or multiple errors are returned.
-     * @param audienceSegmentBulkUpdateInputV1 Segment Update request (required)
-     * @return AudienceSegmentEntityV1ListResponse
+     * @param updateAudienceSegmentV2ListRequest Segment update request. (required)
+     * @return AudienceSegmentEntityV2ListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -2229,16 +2229,16 @@ public class AudienceApi {
         <tr><td> 200 </td><td> Success or partial success </td><td>  -  </td></tr>
      </table>
      */
-    public AudienceSegmentEntityV1ListResponse updateAudienceSegments(AudienceSegmentBulkUpdateInputV1 audienceSegmentBulkUpdateInputV1) throws ApiException {
-        ApiResponse<AudienceSegmentEntityV1ListResponse> localVarResp = updateAudienceSegmentsWithHttpInfo(audienceSegmentBulkUpdateInputV1);
+    public AudienceSegmentEntityV2ListResponse updateAudienceSegments(UpdateAudienceSegmentV2ListRequest updateAudienceSegmentV2ListRequest) throws ApiException {
+        ApiResponse<AudienceSegmentEntityV2ListResponse> localVarResp = updateAudienceSegmentsWithHttpInfo(updateAudienceSegmentV2ListRequest);
         return localVarResp.getData();
     }
 
     /**
      * /experimental/marketing-solutions/audience-segments
      * Updates the properties of all segments with a valid configuration, and returns their IDs. For those that cannot be updated, one or multiple errors are returned.
-     * @param audienceSegmentBulkUpdateInputV1 Segment Update request (required)
-     * @return ApiResponse&lt;AudienceSegmentEntityV1ListResponse&gt;
+     * @param updateAudienceSegmentV2ListRequest Segment update request. (required)
+     * @return ApiResponse&lt;AudienceSegmentEntityV2ListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -2246,16 +2246,16 @@ public class AudienceApi {
         <tr><td> 200 </td><td> Success or partial success </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AudienceSegmentEntityV1ListResponse> updateAudienceSegmentsWithHttpInfo(AudienceSegmentBulkUpdateInputV1 audienceSegmentBulkUpdateInputV1) throws ApiException {
-        okhttp3.Call localVarCall = updateAudienceSegmentsValidateBeforeCall(audienceSegmentBulkUpdateInputV1, null);
-        Type localVarReturnType = new TypeToken<AudienceSegmentEntityV1ListResponse>(){}.getType();
+    public ApiResponse<AudienceSegmentEntityV2ListResponse> updateAudienceSegmentsWithHttpInfo(UpdateAudienceSegmentV2ListRequest updateAudienceSegmentV2ListRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateAudienceSegmentsValidateBeforeCall(updateAudienceSegmentV2ListRequest, null);
+        Type localVarReturnType = new TypeToken<AudienceSegmentEntityV2ListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * /experimental/marketing-solutions/audience-segments (asynchronously)
      * Updates the properties of all segments with a valid configuration, and returns their IDs. For those that cannot be updated, one or multiple errors are returned.
-     * @param audienceSegmentBulkUpdateInputV1 Segment Update request (required)
+     * @param updateAudienceSegmentV2ListRequest Segment update request. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2265,10 +2265,10 @@ public class AudienceApi {
         <tr><td> 200 </td><td> Success or partial success </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateAudienceSegmentsAsync(AudienceSegmentBulkUpdateInputV1 audienceSegmentBulkUpdateInputV1, final ApiCallback<AudienceSegmentEntityV1ListResponse> _callback) throws ApiException {
+    public okhttp3.Call updateAudienceSegmentsAsync(UpdateAudienceSegmentV2ListRequest updateAudienceSegmentV2ListRequest, final ApiCallback<AudienceSegmentEntityV2ListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateAudienceSegmentsValidateBeforeCall(audienceSegmentBulkUpdateInputV1, _callback);
-        Type localVarReturnType = new TypeToken<AudienceSegmentEntityV1ListResponse>(){}.getType();
+        okhttp3.Call localVarCall = updateAudienceSegmentsValidateBeforeCall(updateAudienceSegmentV2ListRequest, _callback);
+        Type localVarReturnType = new TypeToken<AudienceSegmentEntityV2ListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

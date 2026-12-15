@@ -23,6 +23,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -46,7 +47,7 @@ import java.util.Set;
 import com.criteo.api.marketingsolutions.experimental.JSON;
 
 /**
- * Video positioning targeting writing model
+ * Video positioning targeting to set on an ad set.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class SetAdSetTargetingVideoPositioning {
@@ -63,7 +64,7 @@ public class SetAdSetTargetingVideoPositioning {
   private Boolean includeUnknownRewarded;
 
   /**
-   * Gets or Sets playbackMethod
+   * Playback method of a video.
    */
   @JsonAdapter(PlaybackMethodEnum.Adapter.class)
   public enum PlaybackMethodEnum {
@@ -122,7 +123,7 @@ public class SetAdSetTargetingVideoPositioning {
   private List<PlaybackMethodEnum> playbackMethod = null;
 
   /**
-   * Gets or Sets skippable
+   * Whether skippable videos are required or blocked.
    */
   @JsonAdapter(SkippableEnum.Adapter.class)
   public enum SkippableEnum {
@@ -151,7 +152,7 @@ public class SetAdSetTargetingVideoPositioning {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return null;
     }
 
     public static class Adapter extends TypeAdapter<SkippableEnum> {
@@ -173,7 +174,7 @@ public class SetAdSetTargetingVideoPositioning {
   private SkippableEnum skippable;
 
   /**
-   * Gets or Sets videoAspectRatio
+   * Aspect ratio of a video.
    */
   @JsonAdapter(VideoAspectRatioEnum.Adapter.class)
   public enum VideoAspectRatioEnum {
@@ -226,7 +227,7 @@ public class SetAdSetTargetingVideoPositioning {
   private List<VideoAspectRatioEnum> videoAspectRatio = null;
 
   /**
-   * Gets or Sets videoInStreamPosition
+   * In-stream position of a video.
    */
   @JsonAdapter(VideoInStreamPositionEnum.Adapter.class)
   public enum VideoInStreamPositionEnum {
@@ -279,7 +280,7 @@ public class SetAdSetTargetingVideoPositioning {
   private List<VideoInStreamPositionEnum> videoInStreamPosition = null;
 
   /**
-   * Gets or Sets videoPlayerSize
+   * Player size of a video.
    */
   @JsonAdapter(VideoPlayerSizeEnum.Adapter.class)
   public enum VideoPlayerSizeEnum {
@@ -334,7 +335,7 @@ public class SetAdSetTargetingVideoPositioning {
   private List<VideoPlayerSizeEnum> videoPlayerSize = null;
 
   /**
-   * Gets or Sets videoPlcmt
+   * Placement (plcmt) of a video.
    */
   @JsonAdapter(VideoPlcmtEnum.Adapter.class)
   public enum VideoPlcmtEnum {
@@ -398,7 +399,7 @@ public class SetAdSetTargetingVideoPositioning {
   }
 
    /**
-   * Should target inventory marked as not rewarded?
+   * Whether inventory marked as not rewarded is targeted.
    * @return includeNotRewarded
   **/
   @javax.annotation.Nullable
@@ -420,7 +421,7 @@ public class SetAdSetTargetingVideoPositioning {
   }
 
    /**
-   * Should target inventory marked as rewarded?
+   * Whether inventory marked as rewarded is targeted.
    * @return includeRewarded
   **/
   @javax.annotation.Nullable
@@ -442,7 +443,7 @@ public class SetAdSetTargetingVideoPositioning {
   }
 
    /**
-   * Should target inventory which rewarded status is unknown?
+   * Whether inventory with an unknown rewarded status is targeted.
    * @return includeUnknownRewarded
   **/
   @javax.annotation.Nullable
@@ -465,14 +466,14 @@ public class SetAdSetTargetingVideoPositioning {
 
   public SetAdSetTargetingVideoPositioning addPlaybackMethodItem(PlaybackMethodEnum playbackMethodItem) {
     if (this.playbackMethod == null) {
-      this.playbackMethod = new ArrayList<>();
+      this.playbackMethod = null;
     }
     this.playbackMethod.add(playbackMethodItem);
     return this;
   }
 
    /**
-   * Get playbackMethod
+   * Playback methods of the inventory to target.
    * @return playbackMethod
   **/
   @javax.annotation.Nullable
@@ -494,7 +495,7 @@ public class SetAdSetTargetingVideoPositioning {
   }
 
    /**
-   * Get skippable
+   * Whether skippable videos are required or blocked.
    * @return skippable
   **/
   @javax.annotation.Nullable
@@ -517,14 +518,14 @@ public class SetAdSetTargetingVideoPositioning {
 
   public SetAdSetTargetingVideoPositioning addVideoAspectRatioItem(VideoAspectRatioEnum videoAspectRatioItem) {
     if (this.videoAspectRatio == null) {
-      this.videoAspectRatio = new ArrayList<>();
+      this.videoAspectRatio = null;
     }
     this.videoAspectRatio.add(videoAspectRatioItem);
     return this;
   }
 
    /**
-   * Get videoAspectRatio
+   * Aspect ratios of the inventory to target.
    * @return videoAspectRatio
   **/
   @javax.annotation.Nullable
@@ -547,14 +548,14 @@ public class SetAdSetTargetingVideoPositioning {
 
   public SetAdSetTargetingVideoPositioning addVideoInStreamPositionItem(VideoInStreamPositionEnum videoInStreamPositionItem) {
     if (this.videoInStreamPosition == null) {
-      this.videoInStreamPosition = new ArrayList<>();
+      this.videoInStreamPosition = null;
     }
     this.videoInStreamPosition.add(videoInStreamPositionItem);
     return this;
   }
 
    /**
-   * Get videoInStreamPosition
+   * In-stream positions of the inventory to target.
    * @return videoInStreamPosition
   **/
   @javax.annotation.Nullable
@@ -577,14 +578,14 @@ public class SetAdSetTargetingVideoPositioning {
 
   public SetAdSetTargetingVideoPositioning addVideoPlayerSizeItem(VideoPlayerSizeEnum videoPlayerSizeItem) {
     if (this.videoPlayerSize == null) {
-      this.videoPlayerSize = new ArrayList<>();
+      this.videoPlayerSize = null;
     }
     this.videoPlayerSize.add(videoPlayerSizeItem);
     return this;
   }
 
    /**
-   * Get videoPlayerSize
+   * Player sizes of the inventory to target.
    * @return videoPlayerSize
   **/
   @javax.annotation.Nullable
@@ -607,14 +608,14 @@ public class SetAdSetTargetingVideoPositioning {
 
   public SetAdSetTargetingVideoPositioning addVideoPlcmtItem(VideoPlcmtEnum videoPlcmtItem) {
     if (this.videoPlcmt == null) {
-      this.videoPlcmt = new ArrayList<>();
+      this.videoPlcmt = null;
     }
     this.videoPlcmt.add(videoPlcmtItem);
     return this;
   }
 
    /**
-   * Get videoPlcmt
+   * Placements (plcmt) of the inventory to target.
    * @return videoPlcmt
   **/
   @javax.annotation.Nullable
@@ -628,50 +629,6 @@ public class SetAdSetTargetingVideoPositioning {
     this.videoPlcmt = videoPlcmt;
   }
 
-  /**
-   * A container for additional, undeclared properties.
-   * This is a holder for any undeclared properties as specified with
-   * the 'additionalProperties' keyword in the OAS document.
-   */
-  private Map<String, Object> additionalProperties;
-
-  /**
-   * Set the additional (undeclared) property with the specified name and value.
-   * If the property does not already exist, create it otherwise replace it.
-   *
-   * @param key name of the property
-   * @param value value of the property
-   * @return the SetAdSetTargetingVideoPositioning instance itself
-   */
-  public SetAdSetTargetingVideoPositioning putAdditionalProperty(String key, Object value) {
-    if (this.additionalProperties == null) {
-        this.additionalProperties = new HashMap<String, Object>();
-    }
-    this.additionalProperties.put(key, value);
-    return this;
-  }
-
-  /**
-   * Return the additional (undeclared) property.
-   *
-   * @return a map of objects
-   */
-  public Map<String, Object> getAdditionalProperties() {
-    return additionalProperties;
-  }
-
-  /**
-   * Return the additional (undeclared) property with the specified name.
-   *
-   * @param key name of the property
-   * @return an object
-   */
-  public Object getAdditionalProperty(String key) {
-    if (this.additionalProperties == null) {
-        return null;
-    }
-    return this.additionalProperties.get(key);
-  }
 
 
   @Override
@@ -691,13 +648,23 @@ public class SetAdSetTargetingVideoPositioning {
         Objects.equals(this.videoAspectRatio, setAdSetTargetingVideoPositioning.videoAspectRatio) &&
         Objects.equals(this.videoInStreamPosition, setAdSetTargetingVideoPositioning.videoInStreamPosition) &&
         Objects.equals(this.videoPlayerSize, setAdSetTargetingVideoPositioning.videoPlayerSize) &&
-        Objects.equals(this.videoPlcmt, setAdSetTargetingVideoPositioning.videoPlcmt)&&
-        Objects.equals(this.additionalProperties, setAdSetTargetingVideoPositioning.additionalProperties);
+        Objects.equals(this.videoPlcmt, setAdSetTargetingVideoPositioning.videoPlcmt);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(includeNotRewarded, includeRewarded, includeUnknownRewarded, playbackMethod, skippable, videoAspectRatio, videoInStreamPosition, videoPlayerSize, videoPlcmt, additionalProperties);
+    return Objects.hash(includeNotRewarded, includeRewarded, includeUnknownRewarded, playbackMethod, skippable, videoAspectRatio, videoInStreamPosition, videoPlayerSize, videoPlcmt);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -713,7 +680,6 @@ public class SetAdSetTargetingVideoPositioning {
     sb.append("    videoInStreamPosition: ").append(toIndentedString(videoInStreamPosition)).append("\n");
     sb.append("    videoPlayerSize: ").append(toIndentedString(videoPlayerSize)).append("\n");
     sb.append("    videoPlcmt: ").append(toIndentedString(videoPlcmt)).append("\n");
-    sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -762,6 +728,14 @@ public class SetAdSetTargetingVideoPositioning {
           throw new IllegalArgumentException(String.format("The required field(s) %s in SetAdSetTargetingVideoPositioning is not found in the empty JSON string", SetAdSetTargetingVideoPositioning.openapiRequiredFields.toString()));
         }
       }
+
+      Set<Entry<String, JsonElement>> entries = jsonObj.entrySet();
+      // check to see if the JSON string contains additional fields
+      for (Entry<String, JsonElement> entry : entries) {
+        if (!SetAdSetTargetingVideoPositioning.openapiFields.contains(entry.getKey())) {
+          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `SetAdSetTargetingVideoPositioning` properties. JSON: %s", entry.getKey(), jsonObj.toString()));
+        }
+      }
       // ensure the optional json data is an array if present
       if (jsonObj.get("playbackMethod") != null && !jsonObj.get("playbackMethod").isJsonNull() && !jsonObj.get("playbackMethod").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `playbackMethod` to be an array in the JSON string but got `%s`", jsonObj.get("playbackMethod").toString()));
@@ -802,23 +776,6 @@ public class SetAdSetTargetingVideoPositioning {
            @Override
            public void write(JsonWriter out, SetAdSetTargetingVideoPositioning value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
-             obj.remove("additionalProperties");
-             // serialize additional properties
-             if (value.getAdditionalProperties() != null) {
-               for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
-                 if (entry.getValue() instanceof String)
-                   obj.addProperty(entry.getKey(), (String) entry.getValue());
-                 else if (entry.getValue() instanceof Number)
-                   obj.addProperty(entry.getKey(), (Number) entry.getValue());
-                 else if (entry.getValue() instanceof Boolean)
-                   obj.addProperty(entry.getKey(), (Boolean) entry.getValue());
-                 else if (entry.getValue() instanceof Character)
-                   obj.addProperty(entry.getKey(), (Character) entry.getValue());
-                 else {
-                   obj.add(entry.getKey(), gson.toJsonTree(entry.getValue()).getAsJsonObject());
-                 }
-               }
-             }
              elementAdapter.write(out, obj);
            }
 
@@ -826,27 +783,7 @@ public class SetAdSetTargetingVideoPositioning {
            public SetAdSetTargetingVideoPositioning read(JsonReader in) throws IOException {
              JsonObject jsonObj = elementAdapter.read(in).getAsJsonObject();
              validateJsonObject(jsonObj);
-             // store additional fields in the deserialized instance
-             SetAdSetTargetingVideoPositioning instance = thisAdapter.fromJsonTree(jsonObj);
-             for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
-               if (!openapiFields.contains(entry.getKey())) {
-                 if (entry.getValue().isJsonPrimitive()) { // primitive type
-                   if (entry.getValue().getAsJsonPrimitive().isString())
-                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsString());
-                   else if (entry.getValue().getAsJsonPrimitive().isNumber())
-                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsNumber());
-                   else if (entry.getValue().getAsJsonPrimitive().isBoolean())
-                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsBoolean());
-                   else
-                     throw new IllegalArgumentException(String.format("The field `%s` has unknown primitive type. Value: %s", entry.getKey(), entry.getValue().toString()));
-                 } else if (entry.getValue().isJsonArray()) {
-                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), List.class));
-                 } else { // JSON object
-                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
-                 }
-               }
-             }
-             return instance;
+             return thisAdapter.fromJsonTree(jsonObj);
            }
 
        }.nullSafe();

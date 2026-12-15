@@ -2,21 +2,21 @@
 
 # AdSetTargetingVideoPositioning
 
-Video positioning targeting model
+Video positioning targeting of an ad set.
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**includeNotRewarded** | **Boolean** | Should target inventory marked as not rewarded? |  [optional] |
-|**includeRewarded** | **Boolean** | Should target inventory marked as rewarded? |  [optional] |
-|**includeUnknownRewarded** | **Boolean** | Should target inventory which rewarded status is unknown? |  [optional] |
-|**playbackMethod** | [**List&lt;PlaybackMethodEnum&gt;**](#List&lt;PlaybackMethodEnum&gt;) |  |  [optional] |
-|**skippable** | [**SkippableEnum**](#SkippableEnum) |  |  [optional] |
-|**videoAspectRatio** | [**List&lt;VideoAspectRatioEnum&gt;**](#List&lt;VideoAspectRatioEnum&gt;) |  |  [optional] |
-|**videoInStreamPosition** | [**List&lt;VideoInStreamPositionEnum&gt;**](#List&lt;VideoInStreamPositionEnum&gt;) |  |  [optional] |
-|**videoPlayerSize** | [**List&lt;VideoPlayerSizeEnum&gt;**](#List&lt;VideoPlayerSizeEnum&gt;) |  |  [optional] |
-|**videoPlcmt** | [**List&lt;VideoPlcmtEnum&gt;**](#List&lt;VideoPlcmtEnum&gt;) |  |  [optional] |
+|**includeNotRewarded** | **Boolean** | Whether inventory marked as not rewarded is targeted. |  [optional] |
+|**includeRewarded** | **Boolean** | Whether inventory marked as rewarded is targeted. |  [optional] |
+|**includeUnknownRewarded** | **Boolean** | Whether inventory with an unknown rewarded status is targeted. |  [optional] |
+|**playbackMethod** | [**List&lt;PlaybackMethodEnum&gt;**](#List&lt;PlaybackMethodEnum&gt;) | Playback methods of the inventory to target. |  [optional] |
+|**skippable** | [**SkippableEnum**](#SkippableEnum) | Whether skippable videos are required or blocked. |  [optional] |
+|**videoAspectRatio** | [**List&lt;VideoAspectRatioEnum&gt;**](#List&lt;VideoAspectRatioEnum&gt;) | Aspect ratios of the inventory to target. |  [optional] |
+|**videoInStreamPosition** | [**List&lt;VideoInStreamPositionEnum&gt;**](#List&lt;VideoInStreamPositionEnum&gt;) | In-stream positions of the inventory to target. |  [optional] |
+|**videoPlayerSize** | [**List&lt;VideoPlayerSizeEnum&gt;**](#List&lt;VideoPlayerSizeEnum&gt;) | Player sizes of the inventory to target. |  [optional] |
+|**videoPlcmt** | [**List&lt;VideoPlcmtEnum&gt;**](#List&lt;VideoPlcmtEnum&gt;) | Placements (plcmt) of the inventory to target. |  [optional] |
 
 
 

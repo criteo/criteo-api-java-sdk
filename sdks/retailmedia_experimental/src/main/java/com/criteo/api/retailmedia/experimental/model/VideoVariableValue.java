@@ -44,114 +44,36 @@ import java.util.Set;
 import com.criteo.api.retailmedia.experimental.JSON;
 
 /**
- * A value of a template video variable
+ * The value of a video variable: an uploaded video asset.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class VideoVariableValue {
-  public static final String SERIALIZED_NAME_DURATION = "duration";
-  @SerializedName(SERIALIZED_NAME_DURATION)
-  private String duration;
-
-  public static final String SERIALIZED_NAME_HEIGHT = "height";
-  @SerializedName(SERIALIZED_NAME_HEIGHT)
-  private Integer height;
-
-  public static final String SERIALIZED_NAME_URL = "url";
-  @SerializedName(SERIALIZED_NAME_URL)
-  private String url;
-
-  public static final String SERIALIZED_NAME_WIDTH = "width";
-  @SerializedName(SERIALIZED_NAME_WIDTH)
-  private Integer width;
+  public static final String SERIALIZED_NAME_ASSET_ID = "assetId";
+  @SerializedName(SERIALIZED_NAME_ASSET_ID)
+  private String assetId;
 
   public VideoVariableValue() {
   }
 
-  public VideoVariableValue duration(String duration) {
+  public VideoVariableValue assetId(String assetId) {
     
-    this.duration = duration;
+    this.assetId = assetId;
     return this;
   }
 
    /**
-   * The video&#39;s duration
-   * @return duration
+   * The id of the uploaded video asset, which must belong to the account.
+   * @return assetId
   **/
   @javax.annotation.Nonnull
 
-  public String getDuration() {
-    return duration;
+  public String getAssetId() {
+    return assetId;
   }
 
 
-  public void setDuration(String duration) {
-    this.duration = duration;
-  }
-
-
-  public VideoVariableValue height(Integer height) {
-    
-    this.height = height;
-    return this;
-  }
-
-   /**
-   * The video&#39;s height
-   * @return height
-  **/
-  @javax.annotation.Nonnull
-
-  public Integer getHeight() {
-    return height;
-  }
-
-
-  public void setHeight(Integer height) {
-    this.height = height;
-  }
-
-
-  public VideoVariableValue url(String url) {
-    
-    this.url = url;
-    return this;
-  }
-
-   /**
-   * The vast video url
-   * @return url
-  **/
-  @javax.annotation.Nonnull
-
-  public String getUrl() {
-    return url;
-  }
-
-
-  public void setUrl(String url) {
-    this.url = url;
-  }
-
-
-  public VideoVariableValue width(Integer width) {
-    
-    this.width = width;
-    return this;
-  }
-
-   /**
-   * The video&#39;s width
-   * @return width
-  **/
-  @javax.annotation.Nonnull
-
-  public Integer getWidth() {
-    return width;
-  }
-
-
-  public void setWidth(Integer width) {
-    this.width = width;
+  public void setAssetId(String assetId) {
+    this.assetId = assetId;
   }
 
 
@@ -165,25 +87,19 @@ public class VideoVariableValue {
       return false;
     }
     VideoVariableValue videoVariableValue = (VideoVariableValue) o;
-    return Objects.equals(this.duration, videoVariableValue.duration) &&
-        Objects.equals(this.height, videoVariableValue.height) &&
-        Objects.equals(this.url, videoVariableValue.url) &&
-        Objects.equals(this.width, videoVariableValue.width);
+    return Objects.equals(this.assetId, videoVariableValue.assetId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(duration, height, url, width);
+    return Objects.hash(assetId);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class VideoVariableValue {\n");
-    sb.append("    duration: ").append(toIndentedString(duration)).append("\n");
-    sb.append("    height: ").append(toIndentedString(height)).append("\n");
-    sb.append("    url: ").append(toIndentedString(url)).append("\n");
-    sb.append("    width: ").append(toIndentedString(width)).append("\n");
+    sb.append("    assetId: ").append(toIndentedString(assetId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -206,17 +122,11 @@ public class VideoVariableValue {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
-    openapiFields.add("duration");
-    openapiFields.add("height");
-    openapiFields.add("url");
-    openapiFields.add("width");
+    openapiFields.add("assetId");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
-    openapiRequiredFields.add("duration");
-    openapiRequiredFields.add("height");
-    openapiRequiredFields.add("url");
-    openapiRequiredFields.add("width");
+    openapiRequiredFields.add("assetId");
   }
 
  /**
@@ -246,11 +156,8 @@ public class VideoVariableValue {
           throw new IllegalArgumentException(String.format("The required field `%s` is not found in the JSON string: %s", requiredField, jsonObj.toString()));
         }
       }
-      if (!jsonObj.get("duration").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `duration` to be a primitive type in the JSON string but got `%s`", jsonObj.get("duration").toString()));
-      }
-      if (!jsonObj.get("url").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("url").toString()));
+      if (!jsonObj.get("assetId").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `assetId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("assetId").toString()));
       }
   }
 

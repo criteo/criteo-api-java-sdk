@@ -152,7 +152,7 @@ public class PageSetting {
   }
 
    /**
-   * Keywords to filter inventory by, up to 100. Required when &#x60;pageType&#x60; is  &#x60;search&#x60; or &#x60;searchBar&#x60;. Recommended  keywords come from &#x60;POST /retail-media/retailers/{retailerId}/recommend-keywords&#x60;.
+   * Keywords to filter inventory by, up to 100. Required when &#x60;pageType&#x60; is  &#x60;search&#x60; or &#x60;searchBar&#x60;. Recommended  keywords come from &#x60;POST /retail-media/retailers/{retailerId}/recommend-keywords&#x60;.  Empty or whitespace-only entries are ignored, with a &#x60;blank-keyword-ignored&#x60; warning.
    * @return keywords
   **/
   @javax.annotation.Nullable

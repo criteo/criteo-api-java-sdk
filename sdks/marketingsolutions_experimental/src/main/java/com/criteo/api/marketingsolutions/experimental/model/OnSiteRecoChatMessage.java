@@ -21,6 +21,8 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -52,6 +54,10 @@ public class OnSiteRecoChatMessage {
   @SerializedName(SERIALIZED_NAME_CONTENT)
   private String content;
 
+  public static final String SERIALIZED_NAME_METADATA = "metadata";
+  @SerializedName(SERIALIZED_NAME_METADATA)
+  private Map<String, Object> metadata = null;
+
   public static final String SERIALIZED_NAME_ROLE = "role";
   @SerializedName(SERIALIZED_NAME_ROLE)
   private String role;
@@ -78,6 +84,36 @@ public class OnSiteRecoChatMessage {
 
   public void setContent(String content) {
     this.content = content;
+  }
+
+
+  public OnSiteRecoChatMessage metadata(Map<String, Object> metadata) {
+    
+    this.metadata = metadata;
+    return this;
+  }
+
+  public OnSiteRecoChatMessage putMetadataItem(String key, Object metadataItem) {
+    if (this.metadata == null) {
+      this.metadata = new HashMap<>();
+    }
+    this.metadata.put(key, metadataItem);
+    return this;
+  }
+
+   /**
+   * Optional hints about this turn, given by the partner.
+   * @return metadata
+  **/
+  @javax.annotation.Nullable
+
+  public Map<String, Object> getMetadata() {
+    return metadata;
+  }
+
+
+  public void setMetadata(Map<String, Object> metadata) {
+    this.metadata = metadata;
   }
 
 
@@ -158,13 +194,14 @@ public class OnSiteRecoChatMessage {
     }
     OnSiteRecoChatMessage onSiteRecoChatMessage = (OnSiteRecoChatMessage) o;
     return Objects.equals(this.content, onSiteRecoChatMessage.content) &&
+        Objects.equals(this.metadata, onSiteRecoChatMessage.metadata) &&
         Objects.equals(this.role, onSiteRecoChatMessage.role)&&
         Objects.equals(this.additionalProperties, onSiteRecoChatMessage.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(content, role, additionalProperties);
+    return Objects.hash(content, metadata, role, additionalProperties);
   }
 
   @Override
@@ -172,6 +209,7 @@ public class OnSiteRecoChatMessage {
     StringBuilder sb = new StringBuilder();
     sb.append("class OnSiteRecoChatMessage {\n");
     sb.append("    content: ").append(toIndentedString(content)).append("\n");
+    sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
     sb.append("    role: ").append(toIndentedString(role)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -197,6 +235,7 @@ public class OnSiteRecoChatMessage {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
     openapiFields.add("content");
+    openapiFields.add("metadata");
     openapiFields.add("role");
 
     // a set of required properties/fields (JSON key names)

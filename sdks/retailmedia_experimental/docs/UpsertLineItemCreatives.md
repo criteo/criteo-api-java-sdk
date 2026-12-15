@@ -8,9 +8,8 @@ Creatives associated with a line item.
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**auctionCreativeDetails** | [**AuctionCreativeDetails**](AuctionCreativeDetails.md) |  |  [optional] |
+|**lineItemCreatives** | [**List&lt;LineItemCreative&gt;**](LineItemCreative.md) |  |  |
 |**mediaType** | [**MediaTypeEnum**](#MediaTypeEnum) |  |  |
-|**preferredDealsCreativeDetails** | [**PreferredDealsCreativeDetails**](PreferredDealsCreativeDetails.md) |  |  [optional] |
 
 
 

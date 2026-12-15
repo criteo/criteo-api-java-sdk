@@ -15,8 +15,8 @@ package com.criteo.api.retailmedia.experimental.model;
 
 import java.util.Objects;
 import java.util.Arrays;
-import com.criteo.api.retailmedia.experimental.model.CreativeInput;
 import com.criteo.api.retailmedia.experimental.model.CreativeProductCollectionInput;
+import com.criteo.api.retailmedia.experimental.model.LineItemCreativeReferenceInput;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -54,7 +54,7 @@ import com.criteo.api.retailmedia.experimental.JSON;
 public class LineItemCreativeInput {
   public static final String SERIALIZED_NAME_CREATIVE = "creative";
   @SerializedName(SERIALIZED_NAME_CREATIVE)
-  private CreativeInput creative;
+  private LineItemCreativeReferenceInput creative;
 
   public static final String SERIALIZED_NAME_CREATIVE_PRODUCT_COLLECTIONS = "creativeProductCollections";
   @SerializedName(SERIALIZED_NAME_CREATIVE_PRODUCT_COLLECTIONS)
@@ -63,7 +63,7 @@ public class LineItemCreativeInput {
   public LineItemCreativeInput() {
   }
 
-  public LineItemCreativeInput creative(CreativeInput creative) {
+  public LineItemCreativeInput creative(LineItemCreativeReferenceInput creative) {
     
     this.creative = creative;
     return this;
@@ -75,12 +75,12 @@ public class LineItemCreativeInput {
   **/
   @javax.annotation.Nonnull
 
-  public CreativeInput getCreative() {
+  public LineItemCreativeReferenceInput getCreative() {
     return creative;
   }
 
 
-  public void setCreative(CreativeInput creative) {
+  public void setCreative(LineItemCreativeReferenceInput creative) {
     this.creative = creative;
   }
 
@@ -196,7 +196,7 @@ public class LineItemCreativeInput {
         }
       }
       // validate the required field `creative`
-      CreativeInput.validateJsonObject(jsonObj.getAsJsonObject("creative"));
+      LineItemCreativeReferenceInput.validateJsonObject(jsonObj.getAsJsonObject("creative"));
       // ensure the json data is an array
       if (!jsonObj.get("creativeProductCollections").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `creativeProductCollections` to be an array in the JSON string but got `%s`", jsonObj.get("creativeProductCollections").toString()));

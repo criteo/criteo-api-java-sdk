@@ -44,7 +44,7 @@ import java.util.Set;
 import com.criteo.api.retailmedia.experimental.JSON;
 
 /**
- * Bid CPM override for this page type, as a price per 1,000 impressions.
+ * Bid CPM for this page type, per 1,000 impressions. Required when &#x60;buyType&#x60; is &#x60;auction&#x60;.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class PageSettingPageCpm {

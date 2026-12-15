@@ -4,6 +4,7 @@ All URIs are relative to *https://api.criteo.com*. Please check the detailed ins
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**createMarketplaceStatsReport**](AnalyticsApi.md#createMarketplaceStatsReport) | **POST** /experimental/marketing-solutions/marketplace-performance-outcomes/stats/report | /experimental/marketing-solutions/marketplace-performance-outcomes/stats/report |
 | [**createMpoProductsExport**](AnalyticsApi.md#createMpoProductsExport) | **POST** /experimental/marketing-solutions/marketplace-performance-outcomes/stats/product-reports/export | /experimental/marketing-solutions/marketplace-performance-outcomes/stats/product-reports/export |
 | [**createRealtimeProductReport**](AnalyticsApi.md#createRealtimeProductReport) | **POST** /experimental/marketing-solutions/marketplace-performance-outcomes/stats/realtime-reports/export | /experimental/marketing-solutions/marketplace-performance-outcomes/stats/realtime-reports/export |
 | [**downloadMpoProductsExport**](AnalyticsApi.md#downloadMpoProductsExport) | **GET** /experimental/marketing-solutions/marketplace-performance-outcomes/stats/product-reports/{reportId} | /experimental/marketing-solutions/marketplace-performance-outcomes/stats/product-reports/{reportId} |
@@ -22,6 +23,95 @@ All URIs are relative to *https://api.criteo.com*. Please check the detailed ins
 | [**getTransactionsReport**](AnalyticsApi.md#getTransactionsReport) | **POST** /experimental/transactions/report | /experimental/transactions/report |
 | [**getTransparencyReport**](AnalyticsApi.md#getTransparencyReport) | **POST** /experimental/log-level/advertisers/{advertiser-id}/report | /experimental/log-level/advertisers/{advertiser-id}/report |
 
+
+
+## createMarketplaceStatsReport
+
+> SellerReportDataResponse createMarketplaceStatsReport(sellerReportRequestRequest)
+
+/experimental/marketing-solutions/marketplace-performance-outcomes/stats/report
+
+Generates a seller performance report synchronously and returns the report data directly in the response payload.
+
+### Example
+
+```java
+package com.criteo.api.marketingsolutions.experimental;
+
+import com.criteo.api.marketingsolutions.experimental.ApiClient;
+import com.criteo.api.marketingsolutions.experimental.ApiClientBuilder;
+import com.criteo.api.marketingsolutions.experimental.ApiException;
+import com.criteo.api.marketingsolutions.experimental.Configuration;
+import com.criteo.api.marketingsolutions.experimental.auth.*;
+import com.criteo.api.marketingsolutions.experimental.model.*;
+import com.criteo.api.marketingsolutions.experimental.api.AnalyticsApi;
+
+public class Example {
+    public static void main(String[] args) {
+
+        // Configure OAuth2, two options:
+        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
+        String clientId = "YOUR CLIENT ID";
+        String clientSecret = "YOUR CLIENT SECRET";
+        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
+        
+        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
+        // ApiClient defaultClient = Configuration.getDefaultApiClient();
+        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
+        // oauth.setAccessToken("YOUR ACCESS TOKEN");
+
+        // Configure OAuth2, two options:
+        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
+        String clientId = "YOUR CLIENT ID";
+        String clientSecret = "YOUR CLIENT SECRET";
+        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
+        
+        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
+        // ApiClient defaultClient = Configuration.getDefaultApiClient();
+        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
+        // oauth.setAccessToken("YOUR ACCESS TOKEN");
+
+        AnalyticsApi apiInstance = new AnalyticsApi(defaultClient);
+        SellerReportRequestRequest sellerReportRequestRequest = new SellerReportRequestRequest(); // SellerReportRequestRequest | The seller report filters, dimensions, metrics, and output format.
+        try {
+            SellerReportDataResponse result = apiInstance.createMarketplaceStatsReport(sellerReportRequestRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AnalyticsApi#createMarketplaceStatsReport");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **sellerReportRequestRequest** | [**SellerReportRequestRequest**](SellerReportRequestRequest.md)| The seller report filters, dimensions, metrics, and output format. | |
+
+### Return type
+
+[**SellerReportDataResponse**](SellerReportDataResponse.md)
+
+### Authorization
+
+[oauth](../README.md#oauth), [oauth](../README.md#oauth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json, text/csv
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success |  -  |
 
 
 ## createMpoProductsExport

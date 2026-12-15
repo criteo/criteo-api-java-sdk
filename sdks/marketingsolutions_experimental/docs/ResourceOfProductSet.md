@@ -2,14 +2,14 @@
 
 # ResourceOfProductSet
 
-A class that represents an entity in a guild compliant way
+A class that represents a domain entity exposed by an API.
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**attributes** | [**ProductSet**](ProductSet.md) |  |  [optional] |
-|**id** | **String** |  |  [optional] |
+|**id** | **String** | Unique identifier of this resource. |  [optional] |
 |**type** | **String** |  |  [optional] |
 
 

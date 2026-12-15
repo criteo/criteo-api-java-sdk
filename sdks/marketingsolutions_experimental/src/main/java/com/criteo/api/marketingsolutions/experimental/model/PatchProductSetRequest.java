@@ -122,7 +122,7 @@ public class PatchProductSetRequest {
   }
 
    /**
-   * [optional]  New name that will be associated to the product set
+   * [optional] New Name of the product set to be patched
    * @return name
   **/
   @javax.annotation.Nullable
@@ -152,7 +152,7 @@ public class PatchProductSetRequest {
   }
 
    /**
-   * [optional] New rules that will be associated to the product set
+   * [optional] New rules of the product set to be patched. They need to pass the product set preview to be patched!
    * @return rules
   **/
   @javax.annotation.Nullable

@@ -26,6 +26,7 @@ Ad set bidding read configuration.
 | CPV | &quot;CPV&quot; |
 | DAILYBUDGET | &quot;dailyBudget&quot; |
 | TARGETCPM | &quot;targetCPM&quot; |
+| CPA | &quot;CPA&quot; |
 
 
 

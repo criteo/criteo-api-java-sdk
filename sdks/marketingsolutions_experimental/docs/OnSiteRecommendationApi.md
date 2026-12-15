@@ -15,7 +15,7 @@ All URIs are relative to *https://api.criteo.com*. Please check the detailed ins
 
 /experimental/recommendation/search
 
-Retrieves a list of products recommended for the given user. This end point can either rely on a Criteo UserId, or a list of user events to perform the recommendation
+Get product recommendations for a user &lt;br /&gt; Retrieves a list of products recommended for the given user based on a Criteo UserId or equivalent identification.
 
 ### Example
 
@@ -104,7 +104,7 @@ public class Example {
 
 /experimental/recommendation/search-conversational
 
-Retrieves a list of products recommended for the given user based on a conversation between a user and a partner&#39;s agent
+Get product recommendations from a conversation &lt;br /&gt; Retrieves a list of products recommended for the given user based on a conversation between a user and a partner&#39;s agent
 
 ### Example
 

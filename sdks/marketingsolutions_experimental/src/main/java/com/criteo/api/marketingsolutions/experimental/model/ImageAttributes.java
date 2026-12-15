@@ -15,6 +15,7 @@ package com.criteo.api.marketingsolutions.experimental.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.criteo.api.marketingsolutions.experimental.model.StaticImageItem;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -51,6 +52,10 @@ import com.criteo.api.marketingsolutions.experimental.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ImageAttributes {
+  public static final String SERIALIZED_NAME_IMAGES = "images";
+  @SerializedName(SERIALIZED_NAME_IMAGES)
+  private List<StaticImageItem> images = null;
+
   public static final String SERIALIZED_NAME_LANDING_PAGE_URL = "landingPageUrl";
   @SerializedName(SERIALIZED_NAME_LANDING_PAGE_URL)
   private String landingPageUrl;
@@ -61,6 +66,36 @@ public class ImageAttributes {
 
   public ImageAttributes() {
   }
+
+  public ImageAttributes images(List<StaticImageItem> images) {
+    
+    this.images = images;
+    return this;
+  }
+
+  public ImageAttributes addImagesItem(StaticImageItem imagesItem) {
+    if (this.images == null) {
+      this.images = new ArrayList<>();
+    }
+    this.images.add(imagesItem);
+    return this;
+  }
+
+   /**
+   * The images with their generation method. The same images as in urls. Both arrays are sorted by  image size, not by request order: pair each generationMethod with its image by url.
+   * @return images
+  **/
+  @javax.annotation.Nullable
+
+  public List<StaticImageItem> getImages() {
+    return images;
+  }
+
+
+  public void setImages(List<StaticImageItem> images) {
+    this.images = images;
+  }
+
 
   public ImageAttributes landingPageUrl(String landingPageUrl) {
     
@@ -168,7 +203,8 @@ public class ImageAttributes {
       return false;
     }
     ImageAttributes imageAttributes = (ImageAttributes) o;
-    return Objects.equals(this.landingPageUrl, imageAttributes.landingPageUrl) &&
+    return Objects.equals(this.images, imageAttributes.images) &&
+        Objects.equals(this.landingPageUrl, imageAttributes.landingPageUrl) &&
         Objects.equals(this.urls, imageAttributes.urls)&&
         Objects.equals(this.additionalProperties, imageAttributes.additionalProperties);
   }
@@ -179,7 +215,7 @@ public class ImageAttributes {
 
   @Override
   public int hashCode() {
-    return Objects.hash(landingPageUrl, urls, additionalProperties);
+    return Objects.hash(images, landingPageUrl, urls, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -193,6 +229,7 @@ public class ImageAttributes {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ImageAttributes {\n");
+    sb.append("    images: ").append(toIndentedString(images)).append("\n");
     sb.append("    landingPageUrl: ").append(toIndentedString(landingPageUrl)).append("\n");
     sb.append("    urls: ").append(toIndentedString(urls)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -218,6 +255,7 @@ public class ImageAttributes {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
+    openapiFields.add("images");
     openapiFields.add("landingPageUrl");
     openapiFields.add("urls");
 
@@ -235,6 +273,20 @@ public class ImageAttributes {
       if (jsonObj == null) {
         if (!ImageAttributes.openapiRequiredFields.isEmpty()) { // has required fields but JSON object is null
           throw new IllegalArgumentException(String.format("The required field(s) %s in ImageAttributes is not found in the empty JSON string", ImageAttributes.openapiRequiredFields.toString()));
+        }
+      }
+      if (jsonObj.get("images") != null && !jsonObj.get("images").isJsonNull()) {
+        JsonArray jsonArrayimages = jsonObj.getAsJsonArray("images");
+        if (jsonArrayimages != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("images").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `images` to be an array in the JSON string but got `%s`", jsonObj.get("images").toString()));
+          }
+
+          // validate the optional field `images` (array)
+          for (int i = 0; i < jsonArrayimages.size(); i++) {
+            StaticImageItem.validateJsonObject(jsonArrayimages.get(i).getAsJsonObject());
+          };
         }
       }
       if ((jsonObj.get("landingPageUrl") != null && !jsonObj.get("landingPageUrl").isJsonNull()) && !jsonObj.get("landingPageUrl").isJsonPrimitive()) {

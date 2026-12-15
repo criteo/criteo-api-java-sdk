@@ -13,12 +13,12 @@ A Retail Media Campaign used to represent an advertiser's marketing objective
 |**billByRetailerId** | **String** |  |  [optional] |
 |**budgetDetails** | [**CampaignBudgetModel**](CampaignBudgetModel.md) |  |  [optional] |
 |**buyType** | [**BuyTypeEnum**](#BuyTypeEnum) | Buy type of campaign, set only on creation. |  |
+|**campaignId** | **String** |  |  [optional] |
+|**campaignName** | **String** |  |  |
 |**campaignType** | [**CampaignTypeEnum**](#CampaignTypeEnum) | Type of campaign, set only on creation. |  |
 |**companyName** | **String** |  |  [optional] |
 |**createdAt** | **OffsetDateTime** |  |  |
 |**drawableBalanceIds** | **List&lt;String&gt;** |  |  |
-|**id** | **String** |  |  [optional] |
-|**name** | **String** |  |  |
 |**objective** | [**ObjectiveEnum**](#ObjectiveEnum) | Objective of a campaign. |  |
 |**onBehalfCompanyName** | **String** |  |  [optional] |
 |**regulatedCategory** | [**RegulatedCategoryEnum**](#RegulatedCategoryEnum) | Regulated category the campaign advertises in, set only on creation. |  |

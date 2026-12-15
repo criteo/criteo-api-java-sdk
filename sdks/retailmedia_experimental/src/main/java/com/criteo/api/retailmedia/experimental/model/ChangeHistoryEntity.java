@@ -57,6 +57,10 @@ public class ChangeHistoryEntity {
   @SerializedName(SERIALIZED_NAME_ID)
   private String id;
 
+  public static final String SERIALIZED_NAME_NAME = "name";
+  @SerializedName(SERIALIZED_NAME_NAME)
+  private String name;
+
   public static final String SERIALIZED_NAME_TYPE = "type";
   @SerializedName(SERIALIZED_NAME_TYPE)
   private String type;
@@ -108,6 +112,28 @@ public class ChangeHistoryEntity {
   }
 
 
+  public ChangeHistoryEntity name(String name) {
+    
+    this.name = name;
+    return this;
+  }
+
+   /**
+   * Current display name of the entity that changed, such as the campaign or line-item name. Omitted when the entity has no name or the name cannot be resolved; omission and &#x60;null&#x60; have the same meaning. 
+   * @return name
+  **/
+  @javax.annotation.Nullable
+
+  public String getName() {
+    return name;
+  }
+
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+
   public ChangeHistoryEntity type(String type) {
     
     this.type = type;
@@ -115,7 +141,7 @@ public class ChangeHistoryEntity {
   }
 
    /**
-   * Type of entity that changed, such as &#x60;campaign&#x60;, &#x60;lineItem&#x60;, &#x60;balance&#x60;, &#x60;audience&#x60;, &#x60;audienceSegment&#x60;, &#x60;creative&#x60;, or &#x60;targetingList&#x60;. Additional values may be returned. 
+   * Type of entity that changed, such as &#x60;campaign&#x60;, &#x60;lineItem&#x60;, &#x60;creative&#x60;, &#x60;audience&#x60; or &#x60;audienceSegment&#x60;. Additional values may be returned. 
    * @return type
   **/
   @javax.annotation.Nonnull
@@ -142,6 +168,7 @@ public class ChangeHistoryEntity {
     ChangeHistoryEntity changeHistoryEntity = (ChangeHistoryEntity) o;
     return Objects.equals(this.campaignId, changeHistoryEntity.campaignId) &&
         Objects.equals(this.id, changeHistoryEntity.id) &&
+        Objects.equals(this.name, changeHistoryEntity.name) &&
         Objects.equals(this.type, changeHistoryEntity.type);
   }
 
@@ -151,7 +178,7 @@ public class ChangeHistoryEntity {
 
   @Override
   public int hashCode() {
-    return Objects.hash(campaignId, id, type);
+    return Objects.hash(campaignId, id, name, type);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -167,6 +194,7 @@ public class ChangeHistoryEntity {
     sb.append("class ChangeHistoryEntity {\n");
     sb.append("    campaignId: ").append(toIndentedString(campaignId)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -192,6 +220,7 @@ public class ChangeHistoryEntity {
     openapiFields = new HashSet<String>();
     openapiFields.add("campaignId");
     openapiFields.add("id");
+    openapiFields.add("name");
     openapiFields.add("type");
 
     // a set of required properties/fields (JSON key names)
@@ -232,6 +261,9 @@ public class ChangeHistoryEntity {
       }
       if (!jsonObj.get("id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+      }
+      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
       if (!jsonObj.get("type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));

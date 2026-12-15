@@ -28,6 +28,8 @@ import java.io.IOException;
 
 
 import com.criteo.api.retailmedia.experimental.model.AsyncAccountsReportRequest;
+import com.criteo.api.retailmedia.experimental.model.AsyncCampaignPacingReportRequest;
+import com.criteo.api.retailmedia.experimental.model.AsyncCampaignPacingReportResponse;
 import com.criteo.api.retailmedia.experimental.model.AsyncCampaignsReportRequest;
 import com.criteo.api.retailmedia.experimental.model.AsyncFillRateReportRequest;
 import com.criteo.api.retailmedia.experimental.model.AsyncInsightResponse;
@@ -84,6 +86,129 @@ public class AnalyticsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for createAsyncCampaignPacingReport
+     * @param asyncCampaignPacingReportRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createAsyncCampaignPacingReportCall(AsyncCampaignPacingReportRequest asyncCampaignPacingReportRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = asyncCampaignPacingReportRequest;
+
+        // create path and map variables
+        String localVarPath = "/experimental/retail-media/reports/campaign-pacing";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth", "oauth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createAsyncCampaignPacingReportValidateBeforeCall(AsyncCampaignPacingReportRequest asyncCampaignPacingReportRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'asyncCampaignPacingReportRequest' is set
+        if (asyncCampaignPacingReportRequest == null) {
+            throw new ApiException("Missing the required parameter 'asyncCampaignPacingReportRequest' when calling createAsyncCampaignPacingReport(Async)");
+        }
+
+        return createAsyncCampaignPacingReportCall(asyncCampaignPacingReportRequest, _callback);
+
+    }
+
+    /**
+     * /experimental/retail-media/reports/campaign-pacing
+     * Returns an asynchronous Campaign Pacing Report Returns 403 for access issues, such as when access to a requested account is refused.  &lt;br /&gt; This endpoint is subject to specific rate limits.
+     * @param asyncCampaignPacingReportRequest  (required)
+     * @return AsyncCampaignPacingReportResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public AsyncCampaignPacingReportResponse createAsyncCampaignPacingReport(AsyncCampaignPacingReportRequest asyncCampaignPacingReportRequest) throws ApiException {
+        ApiResponse<AsyncCampaignPacingReportResponse> localVarResp = createAsyncCampaignPacingReportWithHttpInfo(asyncCampaignPacingReportRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * /experimental/retail-media/reports/campaign-pacing
+     * Returns an asynchronous Campaign Pacing Report Returns 403 for access issues, such as when access to a requested account is refused.  &lt;br /&gt; This endpoint is subject to specific rate limits.
+     * @param asyncCampaignPacingReportRequest  (required)
+     * @return ApiResponse&lt;AsyncCampaignPacingReportResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AsyncCampaignPacingReportResponse> createAsyncCampaignPacingReportWithHttpInfo(AsyncCampaignPacingReportRequest asyncCampaignPacingReportRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAsyncCampaignPacingReportValidateBeforeCall(asyncCampaignPacingReportRequest, null);
+        Type localVarReturnType = new TypeToken<AsyncCampaignPacingReportResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * /experimental/retail-media/reports/campaign-pacing (asynchronously)
+     * Returns an asynchronous Campaign Pacing Report Returns 403 for access issues, such as when access to a requested account is refused.  &lt;br /&gt; This endpoint is subject to specific rate limits.
+     * @param asyncCampaignPacingReportRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createAsyncCampaignPacingReportAsync(AsyncCampaignPacingReportRequest asyncCampaignPacingReportRequest, final ApiCallback<AsyncCampaignPacingReportResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createAsyncCampaignPacingReportValidateBeforeCall(asyncCampaignPacingReportRequest, _callback);
+        Type localVarReturnType = new TypeToken<AsyncCampaignPacingReportResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for generateAsyncAccountsReportV2
      * @param asyncAccountsReportRequest  (required)
@@ -1065,6 +1190,129 @@ public class AnalyticsApi {
 
         okhttp3.Call localVarCall = generateSyncRealTimePerformanceReportValidateBeforeCall(syncRealTimePerformanceReportRequest, _callback);
         Type localVarReturnType = new TypeToken<ReportResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getAsyncExportOutput
+     * @param reportId The ID of the report to retrieve (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getAsyncExportOutputCall(String reportId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/experimental/retail-media/reports/{reportId}/output"
+            .replace("{" + "reportId" + "}", localVarApiClient.escapeString(reportId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth", "oauth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAsyncExportOutputValidateBeforeCall(String reportId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'reportId' is set
+        if (reportId == null) {
+            throw new ApiException("Missing the required parameter 'reportId' when calling getAsyncExportOutput(Async)");
+        }
+
+        return getAsyncExportOutputCall(reportId, _callback);
+
+    }
+
+    /**
+     * /experimental/retail-media/reports/{reportId}/output
+     * Returns the output of an async report
+     * @param reportId The ID of the report to retrieve (required)
+     * @return File
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public File getAsyncExportOutput(String reportId) throws ApiException {
+        ApiResponse<File> localVarResp = getAsyncExportOutputWithHttpInfo(reportId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * /experimental/retail-media/reports/{reportId}/output
+     * Returns the output of an async report
+     * @param reportId The ID of the report to retrieve (required)
+     * @return ApiResponse&lt;File&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<File> getAsyncExportOutputWithHttpInfo(String reportId) throws ApiException {
+        okhttp3.Call localVarCall = getAsyncExportOutputValidateBeforeCall(reportId, null);
+        Type localVarReturnType = new TypeToken<File>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * /experimental/retail-media/reports/{reportId}/output (asynchronously)
+     * Returns the output of an async report
+     * @param reportId The ID of the report to retrieve (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getAsyncExportOutputAsync(String reportId, final ApiCallback<File> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAsyncExportOutputValidateBeforeCall(reportId, _callback);
+        Type localVarReturnType = new TypeToken<File>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

@@ -9,7 +9,7 @@ Represents a recommended product.
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**alternativeClickUrl** | **String** | Url leading to product details page and also used to track user click. It&#39;s relying on a custom product URL field in the catalog. |  [optional] |
-|**brand** | **String** | Product brand. |  [optional] |
+|**brand** | **String** | Product brand |  [optional] |
 |**clickUrl** | **String** | Url leading to product details page and also used to track user click |  [optional] |
 |**description** | **String** | Product description. |  [optional] |
 |**googleCategory** | **String** | Product google category. |  [optional] |
@@ -18,8 +18,8 @@ Represents a recommended product.
 |**name** | **String** | Product name |  [optional] |
 |**price** | **Double** | Product price. |  [optional] |
 |**productExternalId** | **String** | Product external id. Same id than what is used in user events |  [optional] |
-|**relevanceLabel** | [**RelevanceLabelEnum**](#RelevanceLabelEnum) | Product Relevance label |  [optional] |
-|**relevancyScore** | **Double** | Product Relevancy score |  [optional] |
+|**relevanceLabel** | [**RelevanceLabelEnum**](#RelevanceLabelEnum) | Product Relevance label. This field will be set to Similar by default when the label is not available. |  [optional] |
+|**relevancyScore** | **Double** | Product Relevancy score. This field will be set to 0 by default when the scores are not available. |  [optional] |
 |**retailPrice** | **Double** | Product retail price. |  [optional] |
 
 

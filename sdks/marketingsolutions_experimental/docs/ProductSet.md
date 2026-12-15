@@ -9,14 +9,14 @@ Encapsulate a group of product
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**clientType** | [**ClientTypeEnum**](#ClientTypeEnum) | The client type of the product set |  |
-|**creationDate** | **String** | The creation date of the product set (UTC time in ISO8601 format). Example: \&quot;02/25/2022 14:51:26\&quot;.  Can be null if the value isn&#39;t available. |  |
+|**creationDate** | **String** | The creation date of the product set (UTC time in ISO8601 format). Example: \&quot;02/25/2022 14:51:26\&quot;. |  |
 |**datasetId** | **String** | The dataset to which the product set belong |  |
 |**id** | **String** |  |  [optional] |
 |**isFallbackAllowed** | **Boolean** |  |  [optional] |
-|**keepVariantProducts** | **Boolean** |  |  |
+|**keepVariantProducts** | **Boolean** | Deprecated. Always false. Kept for backward compatibility with clients that require this property. |  |
 |**minimumNumberOfProducts** | **Integer** | Minimum amount of products that should match the product set to consider it valid.  Greater or equal than one. |  |
 |**name** | **String** | The name of the product set |  |
-|**numberOfProducts** | **Integer** | The number of products matching the product set.  Can be null for newly created product set. |  |
+|**numberOfProducts** | **Integer** | The number of products matching the product set.  Always included, null when unavailable including for newly created product sets. |  |
 |**rules** | [**List&lt;ProductSetRule&gt;**](ProductSetRule.md) | The rules identifying the product belonging to the set |  |
 |**status** | [**StatusEnum**](#StatusEnum) | The status of the product set |  |
 

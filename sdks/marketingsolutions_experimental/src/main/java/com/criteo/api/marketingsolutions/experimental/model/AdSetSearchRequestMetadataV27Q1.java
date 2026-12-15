@@ -52,7 +52,7 @@ import com.criteo.api.marketingsolutions.experimental.JSON;
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class AdSetSearchRequestMetadataV27Q1 {
   /**
-   * Fields that can be projected when searching ad sets.                Possible values:  - Name  - AdvertiserId  - DatasetId  - CampaignId  - DestinationEnvironment  - Objective  - Schedule  - Bidding  - Targeting  - Budget  - MediaType  - VideoChannel  - AttributionConfiguration
+   * Fields that can be projected when searching ad sets.                Possible values:  - Name  - AdvertiserId  - DatasetId  - CampaignId  - DestinationEnvironment  - Objective  - Schedule  - Bidding  - Targeting  - Budget  - MediaType  - VideoChannel  - AttributionConfiguration  - AdSetType
    */
   @JsonAdapter(FieldsEnum.Adapter.class)
   public enum FieldsEnum {
@@ -80,7 +80,9 @@ public class AdSetSearchRequestMetadataV27Q1 {
     
     VIDEOCHANNEL("VideoChannel"),
     
-    ATTRIBUTIONCONFIGURATION("AttributionConfiguration");
+    ATTRIBUTIONCONFIGURATION("AttributionConfiguration"),
+    
+    ADSETTYPE("AdSetType");
 
     private String value;
 

@@ -15,6 +15,8 @@ package com.criteo.api.retailmedia.experimental.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.criteo.api.retailmedia.experimental.model.PageTypeEnvironment;
+import com.criteo.api.retailmedia.experimental.model.TemplateVariableValue;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -22,6 +24,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -45,62 +49,570 @@ import java.util.Set;
 import com.criteo.api.retailmedia.experimental.JSON;
 
 /**
- * A reference to a creative associated with a line item.
+ * A creative, in its latest version.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class Creative {
-  public static final String SERIALIZED_NAME_ID = "id";
-  @SerializedName(SERIALIZED_NAME_ID)
-  private String id;
+  public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
+  @SerializedName(SERIALIZED_NAME_CREATED_AT)
+  private OffsetDateTime createdAt;
 
-  public static final String SERIALIZED_NAME_MODIFIED_AT = "modifiedAt";
-  @SerializedName(SERIALIZED_NAME_MODIFIED_AT)
-  private OffsetDateTime modifiedAt;
+  public static final String SERIALIZED_NAME_CREATED_BY = "createdBy";
+  @SerializedName(SERIALIZED_NAME_CREATED_BY)
+  private String createdBy;
+
+  /**
+   * The kind of creative, given by its template. {unknown} when it is not known, including a format added after this version of the API.
+   */
+  @JsonAdapter(CreativeFormatTypeEnum.Adapter.class)
+  public enum CreativeFormatTypeEnum {
+    UNKNOWN("unknown"),
+    
+    FLAGSHIP("flagShip"),
+    
+    SHOWCASE("showcase"),
+    
+    SPONSOREDPRODUCTS("sponsoredProducts"),
+    
+    BUTTERFLY("butterfly"),
+    
+    BUNDLEBOOST("bundleBoost"),
+    
+    IAB("iab"),
+    
+    CUSTOM("custom"),
+    
+    DISPLAYPANEL("displayPanel"),
+    
+    DIGITALSHELFTALKER("digitalShelfTalker"),
+    
+    COMMERCEVIDEOSPOTLIGHT("commerceVideoSpotlight"),
+    
+    BRANDINGVIDEOSTANDOUT("brandingVideoStandout"),
+    
+    COMMERCEDISPLAYSPOTLIGHT("commerceDisplaySpotlight"),
+    
+    BRANDINGDISPLAYSPOTLIGHTSOLO("brandingDisplaySpotlightSolo"),
+    
+    COMMERCEDISPLAYGRIDSHELF("commerceDisplayGridShelf"),
+    
+    COMMERCEDISPLAYGRIDDUET("commerceDisplayGridDuet"),
+    
+    BRANDINGDISPLAYGRIDSOLO("brandingDisplayGridSolo"),
+    
+    COMMERCEVIDEOGRIDDUET("commerceVideoGridDuet");
+
+    private String value;
+
+    CreativeFormatTypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static CreativeFormatTypeEnum fromValue(String value) {
+      for (CreativeFormatTypeEnum b : CreativeFormatTypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<CreativeFormatTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final CreativeFormatTypeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public CreativeFormatTypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return CreativeFormatTypeEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_CREATIVE_FORMAT_TYPE = "creativeFormatType";
+  @SerializedName(SERIALIZED_NAME_CREATIVE_FORMAT_TYPE)
+  private CreativeFormatTypeEnum creativeFormatType;
+
+  /**
+   * The type of the creative. {unknown} when it is not known, including a type added after this version of the API.
+   */
+  @JsonAdapter(CreativeTypeEnum.Adapter.class)
+  public enum CreativeTypeEnum {
+    UNKNOWN("unknown"),
+    
+    COMMERCEDISPLAY("commerceDisplay"),
+    
+    COMMERCEVIDEO("commerceVideo"),
+    
+    STANDARDVIDEO("standardVideo"),
+    
+    STANDARDDISPLAY("standardDisplay");
+
+    private String value;
+
+    CreativeTypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static CreativeTypeEnum fromValue(String value) {
+      for (CreativeTypeEnum b : CreativeTypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<CreativeTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final CreativeTypeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public CreativeTypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return CreativeTypeEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_CREATIVE_TYPE = "creativeType";
+  @SerializedName(SERIALIZED_NAME_CREATIVE_TYPE)
+  private CreativeTypeEnum creativeType;
+
+  public static final String SERIALIZED_NAME_ENVIRONMENTS = "environments";
+  @SerializedName(SERIALIZED_NAME_ENVIRONMENTS)
+  private List<PageTypeEnvironment> environments = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_LINE_ITEM_IDS = "lineItemIds";
+  @SerializedName(SERIALIZED_NAME_LINE_ITEM_IDS)
+  private List<String> lineItemIds = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_NAME = "name";
+  @SerializedName(SERIALIZED_NAME_NAME)
+  private String name;
+
+  public static final String SERIALIZED_NAME_RETAILER_ID = "retailerId";
+  @SerializedName(SERIALIZED_NAME_RETAILER_ID)
+  private String retailerId;
+
+  /**
+   * The status of the creative.
+   */
+  @JsonAdapter(StatusEnum.Adapter.class)
+  public enum StatusEnum {
+    READY("ready"),
+    
+    INUSE("inUse"),
+    
+    ARCHIVED("archived");
+
+    private String value;
+
+    StatusEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static StatusEnum fromValue(String value) {
+      for (StatusEnum b : StatusEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<StatusEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final StatusEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public StatusEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return StatusEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_STATUS = "status";
+  @SerializedName(SERIALIZED_NAME_STATUS)
+  private StatusEnum status;
+
+  public static final String SERIALIZED_NAME_TEMPLATE_ID = "templateId";
+  @SerializedName(SERIALIZED_NAME_TEMPLATE_ID)
+  private String templateId;
+
+  public static final String SERIALIZED_NAME_TEMPLATE_NAME = "templateName";
+  @SerializedName(SERIALIZED_NAME_TEMPLATE_NAME)
+  private String templateName;
+
+  public static final String SERIALIZED_NAME_TEMPLATE_VARIABLE_VALUES = "templateVariableValues";
+  @SerializedName(SERIALIZED_NAME_TEMPLATE_VARIABLE_VALUES)
+  private List<TemplateVariableValue> templateVariableValues = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_UPDATED_AT = "updatedAt";
+  @SerializedName(SERIALIZED_NAME_UPDATED_AT)
+  private OffsetDateTime updatedAt;
+
+  public static final String SERIALIZED_NAME_UPDATED_BY = "updatedBy";
+  @SerializedName(SERIALIZED_NAME_UPDATED_BY)
+  private String updatedBy;
 
   public Creative() {
   }
 
-  public Creative id(String id) {
+  public Creative createdAt(OffsetDateTime createdAt) {
     
-    this.id = id;
+    this.createdAt = createdAt;
     return this;
   }
 
    /**
-   * Get id
-   * @return id
+   * When the creative was first created.
+   * @return createdAt
   **/
   @javax.annotation.Nonnull
 
-  public String getId() {
-    return id;
+  public OffsetDateTime getCreatedAt() {
+    return createdAt;
   }
 
 
-  public void setId(String id) {
-    this.id = id;
+  public void setCreatedAt(OffsetDateTime createdAt) {
+    this.createdAt = createdAt;
   }
 
 
-  public Creative modifiedAt(OffsetDateTime modifiedAt) {
+  public Creative createdBy(String createdBy) {
     
-    this.modifiedAt = modifiedAt;
+    this.createdBy = createdBy;
     return this;
   }
 
    /**
-   * Get modifiedAt
-   * @return modifiedAt
+   * The full name of the user who created the creative, or null when an API app created it.
+   * @return createdBy
   **/
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
 
-  public OffsetDateTime getModifiedAt() {
-    return modifiedAt;
+  public String getCreatedBy() {
+    return createdBy;
   }
 
 
-  public void setModifiedAt(OffsetDateTime modifiedAt) {
-    this.modifiedAt = modifiedAt;
+  public void setCreatedBy(String createdBy) {
+    this.createdBy = createdBy;
+  }
+
+
+  public Creative creativeFormatType(CreativeFormatTypeEnum creativeFormatType) {
+    
+    this.creativeFormatType = creativeFormatType;
+    return this;
+  }
+
+   /**
+   * The kind of creative, given by its template. {unknown} when it is not known, including a format added after this version of the API.
+   * @return creativeFormatType
+  **/
+  @javax.annotation.Nonnull
+
+  public CreativeFormatTypeEnum getCreativeFormatType() {
+    return creativeFormatType;
+  }
+
+
+  public void setCreativeFormatType(CreativeFormatTypeEnum creativeFormatType) {
+    this.creativeFormatType = creativeFormatType;
+  }
+
+
+  public Creative creativeType(CreativeTypeEnum creativeType) {
+    
+    this.creativeType = creativeType;
+    return this;
+  }
+
+   /**
+   * The type of the creative. {unknown} when it is not known, including a type added after this version of the API.
+   * @return creativeType
+  **/
+  @javax.annotation.Nonnull
+
+  public CreativeTypeEnum getCreativeType() {
+    return creativeType;
+  }
+
+
+  public void setCreativeType(CreativeTypeEnum creativeType) {
+    this.creativeType = creativeType;
+  }
+
+
+  public Creative environments(List<PageTypeEnvironment> environments) {
+    
+    this.environments = environments;
+    return this;
+  }
+
+  public Creative addEnvironmentsItem(PageTypeEnvironment environmentsItem) {
+    this.environments.add(environmentsItem);
+    return this;
+  }
+
+   /**
+   * The pages, and the environments on each page, where the creative can serve.
+   * @return environments
+  **/
+  @javax.annotation.Nonnull
+
+  public List<PageTypeEnvironment> getEnvironments() {
+    return environments;
+  }
+
+
+  public void setEnvironments(List<PageTypeEnvironment> environments) {
+    this.environments = environments;
+  }
+
+
+  public Creative lineItemIds(List<String> lineItemIds) {
+    
+    this.lineItemIds = lineItemIds;
+    return this;
+  }
+
+  public Creative addLineItemIdsItem(String lineItemIdsItem) {
+    this.lineItemIds.add(lineItemIdsItem);
+    return this;
+  }
+
+   /**
+   * The line items serving this creative. A line item appears once the creative&#39;s latest version is approved to serve on it.
+   * @return lineItemIds
+  **/
+  @javax.annotation.Nonnull
+
+  public List<String> getLineItemIds() {
+    return lineItemIds;
+  }
+
+
+  public void setLineItemIds(List<String> lineItemIds) {
+    this.lineItemIds = lineItemIds;
+  }
+
+
+  public Creative name(String name) {
+    
+    this.name = name;
+    return this;
+  }
+
+   /**
+   * The name of the creative, unique within the account.
+   * @return name
+  **/
+  @javax.annotation.Nonnull
+
+  public String getName() {
+    return name;
+  }
+
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+
+  public Creative retailerId(String retailerId) {
+    
+    this.retailerId = retailerId;
+    return this;
+  }
+
+   /**
+   * The retailer whose site the creative is built for.
+   * @return retailerId
+  **/
+  @javax.annotation.Nonnull
+
+  public String getRetailerId() {
+    return retailerId;
+  }
+
+
+  public void setRetailerId(String retailerId) {
+    this.retailerId = retailerId;
+  }
+
+
+  public Creative status(StatusEnum status) {
+    
+    this.status = status;
+    return this;
+  }
+
+   /**
+   * The status of the creative.
+   * @return status
+  **/
+  @javax.annotation.Nonnull
+
+  public StatusEnum getStatus() {
+    return status;
+  }
+
+
+  public void setStatus(StatusEnum status) {
+    this.status = status;
+  }
+
+
+  public Creative templateId(String templateId) {
+    
+    this.templateId = templateId;
+    return this;
+  }
+
+   /**
+   * The retailer template the creative is built on.
+   * @return templateId
+  **/
+  @javax.annotation.Nonnull
+
+  public String getTemplateId() {
+    return templateId;
+  }
+
+
+  public void setTemplateId(String templateId) {
+    this.templateId = templateId;
+  }
+
+
+  public Creative templateName(String templateName) {
+    
+    this.templateName = templateName;
+    return this;
+  }
+
+   /**
+   * The name of the template.
+   * @return templateName
+  **/
+  @javax.annotation.Nonnull
+
+  public String getTemplateName() {
+    return templateName;
+  }
+
+
+  public void setTemplateName(String templateName) {
+    this.templateName = templateName;
+  }
+
+
+  public Creative templateVariableValues(List<TemplateVariableValue> templateVariableValues) {
+    
+    this.templateVariableValues = templateVariableValues;
+    return this;
+  }
+
+  public Creative addTemplateVariableValuesItem(TemplateVariableValue templateVariableValuesItem) {
+    this.templateVariableValues.add(templateVariableValuesItem);
+    return this;
+  }
+
+   /**
+   * The value of each template variable the creative fills.
+   * @return templateVariableValues
+  **/
+  @javax.annotation.Nonnull
+
+  public List<TemplateVariableValue> getTemplateVariableValues() {
+    return templateVariableValues;
+  }
+
+
+  public void setTemplateVariableValues(List<TemplateVariableValue> templateVariableValues) {
+    this.templateVariableValues = templateVariableValues;
+  }
+
+
+  public Creative updatedAt(OffsetDateTime updatedAt) {
+    
+    this.updatedAt = updatedAt;
+    return this;
+  }
+
+   /**
+   * When the latest version was saved.
+   * @return updatedAt
+  **/
+  @javax.annotation.Nonnull
+
+  public OffsetDateTime getUpdatedAt() {
+    return updatedAt;
+  }
+
+
+  public void setUpdatedAt(OffsetDateTime updatedAt) {
+    this.updatedAt = updatedAt;
+  }
+
+
+  public Creative updatedBy(String updatedBy) {
+    
+    this.updatedBy = updatedBy;
+    return this;
+  }
+
+   /**
+   * The full name of the user who saved the latest version, or null when an API app saved it.
+   * @return updatedBy
+  **/
+  @javax.annotation.Nullable
+
+  public String getUpdatedBy() {
+    return updatedBy;
+  }
+
+
+  public void setUpdatedBy(String updatedBy) {
+    this.updatedBy = updatedBy;
   }
 
 
@@ -114,21 +626,45 @@ public class Creative {
       return false;
     }
     Creative creative = (Creative) o;
-    return Objects.equals(this.id, creative.id) &&
-        Objects.equals(this.modifiedAt, creative.modifiedAt);
+    return Objects.equals(this.createdAt, creative.createdAt) &&
+        Objects.equals(this.createdBy, creative.createdBy) &&
+        Objects.equals(this.creativeFormatType, creative.creativeFormatType) &&
+        Objects.equals(this.creativeType, creative.creativeType) &&
+        Objects.equals(this.environments, creative.environments) &&
+        Objects.equals(this.lineItemIds, creative.lineItemIds) &&
+        Objects.equals(this.name, creative.name) &&
+        Objects.equals(this.retailerId, creative.retailerId) &&
+        Objects.equals(this.status, creative.status) &&
+        Objects.equals(this.templateId, creative.templateId) &&
+        Objects.equals(this.templateName, creative.templateName) &&
+        Objects.equals(this.templateVariableValues, creative.templateVariableValues) &&
+        Objects.equals(this.updatedAt, creative.updatedAt) &&
+        Objects.equals(this.updatedBy, creative.updatedBy);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, modifiedAt);
+    return Objects.hash(createdAt, createdBy, creativeFormatType, creativeType, environments, lineItemIds, name, retailerId, status, templateId, templateName, templateVariableValues, updatedAt, updatedBy);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Creative {\n");
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    modifiedAt: ").append(toIndentedString(modifiedAt)).append("\n");
+    sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
+    sb.append("    createdBy: ").append(toIndentedString(createdBy)).append("\n");
+    sb.append("    creativeFormatType: ").append(toIndentedString(creativeFormatType)).append("\n");
+    sb.append("    creativeType: ").append(toIndentedString(creativeType)).append("\n");
+    sb.append("    environments: ").append(toIndentedString(environments)).append("\n");
+    sb.append("    lineItemIds: ").append(toIndentedString(lineItemIds)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    retailerId: ").append(toIndentedString(retailerId)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    templateId: ").append(toIndentedString(templateId)).append("\n");
+    sb.append("    templateName: ").append(toIndentedString(templateName)).append("\n");
+    sb.append("    templateVariableValues: ").append(toIndentedString(templateVariableValues)).append("\n");
+    sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+    sb.append("    updatedBy: ").append(toIndentedString(updatedBy)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -151,13 +687,37 @@ public class Creative {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
-    openapiFields.add("id");
-    openapiFields.add("modifiedAt");
+    openapiFields.add("createdAt");
+    openapiFields.add("createdBy");
+    openapiFields.add("creativeFormatType");
+    openapiFields.add("creativeType");
+    openapiFields.add("environments");
+    openapiFields.add("lineItemIds");
+    openapiFields.add("name");
+    openapiFields.add("retailerId");
+    openapiFields.add("status");
+    openapiFields.add("templateId");
+    openapiFields.add("templateName");
+    openapiFields.add("templateVariableValues");
+    openapiFields.add("updatedAt");
+    openapiFields.add("updatedBy");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
-    openapiRequiredFields.add("id");
-    openapiRequiredFields.add("modifiedAt");
+    openapiRequiredFields.add("createdAt");
+    openapiRequiredFields.add("createdBy");
+    openapiRequiredFields.add("creativeFormatType");
+    openapiRequiredFields.add("creativeType");
+    openapiRequiredFields.add("environments");
+    openapiRequiredFields.add("lineItemIds");
+    openapiRequiredFields.add("name");
+    openapiRequiredFields.add("retailerId");
+    openapiRequiredFields.add("status");
+    openapiRequiredFields.add("templateId");
+    openapiRequiredFields.add("templateName");
+    openapiRequiredFields.add("templateVariableValues");
+    openapiRequiredFields.add("updatedAt");
+    openapiRequiredFields.add("updatedBy");
   }
 
  /**
@@ -187,8 +747,58 @@ public class Creative {
           throw new IllegalArgumentException(String.format("The required field `%s` is not found in the JSON string: %s", requiredField, jsonObj.toString()));
         }
       }
-      if (!jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+      if (!jsonObj.get("createdBy").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `createdBy` to be a primitive type in the JSON string but got `%s`", jsonObj.get("createdBy").toString()));
+      }
+      if (!jsonObj.get("creativeFormatType").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `creativeFormatType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("creativeFormatType").toString()));
+      }
+      if (!jsonObj.get("creativeType").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `creativeType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("creativeType").toString()));
+      }
+      // ensure the json data is an array
+      if (!jsonObj.get("environments").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `environments` to be an array in the JSON string but got `%s`", jsonObj.get("environments").toString()));
+      }
+
+      JsonArray jsonArrayenvironments = jsonObj.getAsJsonArray("environments");
+      // validate the required field `environments` (array)
+      for (int i = 0; i < jsonArrayenvironments.size(); i++) {
+        PageTypeEnvironment.validateJsonObject(jsonArrayenvironments.get(i).getAsJsonObject());
+      };
+      // ensure the required json array is present
+      if (jsonObj.get("lineItemIds") == null) {
+        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+      } else if (!jsonObj.get("lineItemIds").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `lineItemIds` to be an array in the JSON string but got `%s`", jsonObj.get("lineItemIds").toString()));
+      }
+      if (!jsonObj.get("name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
+      if (!jsonObj.get("retailerId").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `retailerId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("retailerId").toString()));
+      }
+      if (!jsonObj.get("status").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
+      }
+      if (!jsonObj.get("templateId").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `templateId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("templateId").toString()));
+      }
+      if (!jsonObj.get("templateName").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `templateName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("templateName").toString()));
+      }
+      // ensure the json data is an array
+      if (!jsonObj.get("templateVariableValues").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `templateVariableValues` to be an array in the JSON string but got `%s`", jsonObj.get("templateVariableValues").toString()));
+      }
+
+      JsonArray jsonArraytemplateVariableValues = jsonObj.getAsJsonArray("templateVariableValues");
+      // validate the required field `templateVariableValues` (array)
+      for (int i = 0; i < jsonArraytemplateVariableValues.size(); i++) {
+        TemplateVariableValue.validateJsonObject(jsonArraytemplateVariableValues.get(i).getAsJsonObject());
+      };
+      if (!jsonObj.get("updatedBy").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `updatedBy` to be a primitive type in the JSON string but got `%s`", jsonObj.get("updatedBy").toString()));
       }
   }
 

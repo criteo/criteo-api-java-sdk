@@ -45,7 +45,7 @@ import java.util.Set;
 import com.criteo.api.marketingsolutions.experimental.JSON;
 
 /**
- * Represents an API request message containing the usual valueResource data field,  i.e. data is not an entity (no id). This can be used for association objects.
+ * A top-level object that encapsulates a Criteo API request for a single value.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ValueResourceInputOfCreateProductSetRequest {

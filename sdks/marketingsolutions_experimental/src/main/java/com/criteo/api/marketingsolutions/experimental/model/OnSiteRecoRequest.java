@@ -56,6 +56,10 @@ public class OnSiteRecoRequest {
   @SerializedName(SERIALIZED_NAME_AD_SET_ID)
   private Integer adSetId;
 
+  public static final String SERIALIZED_NAME_GUM_CALLER_ID = "gumCallerId";
+  @SerializedName(SERIALIZED_NAME_GUM_CALLER_ID)
+  private Integer gumCallerId;
+
   /**
    * Type of the user identifier (CtoBundle, Idfa, Gaid...) Optional if its type is CtoBundle
    */
@@ -167,6 +171,28 @@ public class OnSiteRecoRequest {
 
   public void setAdSetId(Integer adSetId) {
     this.adSetId = adSetId;
+  }
+
+
+  public OnSiteRecoRequest gumCallerId(Integer gumCallerId) {
+    
+    this.gumCallerId = gumCallerId;
+    return this;
+  }
+
+   /**
+   * Gum callerId in case the userId is a GumId
+   * @return gumCallerId
+  **/
+  @javax.annotation.Nullable
+
+  public Integer getGumCallerId() {
+    return gumCallerId;
+  }
+
+
+  public void setGumCallerId(Integer gumCallerId) {
+    this.gumCallerId = gumCallerId;
   }
 
 
@@ -314,6 +340,7 @@ public class OnSiteRecoRequest {
     OnSiteRecoRequest onSiteRecoRequest = (OnSiteRecoRequest) o;
     return Objects.equals(this.adId, onSiteRecoRequest.adId) &&
         Objects.equals(this.adSetId, onSiteRecoRequest.adSetId) &&
+        Objects.equals(this.gumCallerId, onSiteRecoRequest.gumCallerId) &&
         Objects.equals(this.identityType, onSiteRecoRequest.identityType) &&
         Objects.equals(this.nbRequestedProducts, onSiteRecoRequest.nbRequestedProducts) &&
         Objects.equals(this.partnerId, onSiteRecoRequest.partnerId) &&
@@ -323,7 +350,7 @@ public class OnSiteRecoRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(adId, adSetId, identityType, nbRequestedProducts, partnerId, userId, additionalProperties);
+    return Objects.hash(adId, adSetId, gumCallerId, identityType, nbRequestedProducts, partnerId, userId, additionalProperties);
   }
 
   @Override
@@ -332,6 +359,7 @@ public class OnSiteRecoRequest {
     sb.append("class OnSiteRecoRequest {\n");
     sb.append("    adId: ").append(toIndentedString(adId)).append("\n");
     sb.append("    adSetId: ").append(toIndentedString(adSetId)).append("\n");
+    sb.append("    gumCallerId: ").append(toIndentedString(gumCallerId)).append("\n");
     sb.append("    identityType: ").append(toIndentedString(identityType)).append("\n");
     sb.append("    nbRequestedProducts: ").append(toIndentedString(nbRequestedProducts)).append("\n");
     sb.append("    partnerId: ").append(toIndentedString(partnerId)).append("\n");
@@ -361,6 +389,7 @@ public class OnSiteRecoRequest {
     openapiFields = new HashSet<String>();
     openapiFields.add("adId");
     openapiFields.add("adSetId");
+    openapiFields.add("gumCallerId");
     openapiFields.add("identityType");
     openapiFields.add("nbRequestedProducts");
     openapiFields.add("partnerId");

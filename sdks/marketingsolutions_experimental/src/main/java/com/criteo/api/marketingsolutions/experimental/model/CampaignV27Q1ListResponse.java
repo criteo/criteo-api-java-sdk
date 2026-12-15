@@ -15,7 +15,7 @@ package com.criteo.api.marketingsolutions.experimental.model;
 
 import java.util.Objects;
 import java.util.Arrays;
-import com.criteo.api.marketingsolutions.experimental.model.CampaignV27Q1Resource;
+import com.criteo.api.marketingsolutions.experimental.model.CampaignV27Q1ReadResource;
 import com.criteo.api.marketingsolutions.experimental.model.CommonProblem;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -49,13 +49,13 @@ import java.util.Set;
 import com.criteo.api.marketingsolutions.experimental.JSON;
 
 /**
- * Data model for a list of response resources
+ * List of output resources
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class CampaignV27Q1ListResponse {
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
-  private List<CampaignV27Q1Resource> data = null;
+  private List<CampaignV27Q1ReadResource> data = null;
 
   public static final String SERIALIZED_NAME_ERRORS = "errors";
   @SerializedName(SERIALIZED_NAME_ERRORS)
@@ -70,26 +70,14 @@ public class CampaignV27Q1ListResponse {
 
   
   public CampaignV27Q1ListResponse(
+     List<CampaignV27Q1ReadResource> data, 
      List<CommonProblem> errors, 
      List<CommonProblem> warnings
   ) {
     this();
+    this.data = data;
     this.errors = errors;
     this.warnings = warnings;
-  }
-
-  public CampaignV27Q1ListResponse data(List<CampaignV27Q1Resource> data) {
-    
-    this.data = data;
-    return this;
-  }
-
-  public CampaignV27Q1ListResponse addDataItem(CampaignV27Q1Resource dataItem) {
-    if (this.data == null) {
-      this.data = null;
-    }
-    this.data.add(dataItem);
-    return this;
   }
 
    /**
@@ -98,14 +86,11 @@ public class CampaignV27Q1ListResponse {
   **/
   @javax.annotation.Nullable
 
-  public List<CampaignV27Q1Resource> getData() {
+  public List<CampaignV27Q1ReadResource> getData() {
     return data;
   }
 
 
-  public void setData(List<CampaignV27Q1Resource> data) {
-    this.data = data;
-  }
 
 
    /**
@@ -270,7 +255,7 @@ public class CampaignV27Q1ListResponse {
 
           // validate the optional field `data` (array)
           for (int i = 0; i < jsonArraydata.size(); i++) {
-            CampaignV27Q1Resource.validateJsonObject(jsonArraydata.get(i).getAsJsonObject());
+            CampaignV27Q1ReadResource.validateJsonObject(jsonArraydata.get(i).getAsJsonObject());
           };
         }
       }

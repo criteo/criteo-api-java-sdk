@@ -2,13 +2,14 @@
 
 # DemandSearchRequest
 
-A top-level object that encapsulates a Criteo API request for a single value object.
+Demand search criteria with optional pagination metadata.
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**data** | [**DemandSearchResource**](DemandSearchResource.md) |  |  [optional] |
+|**meta** | [**PaginationRequest**](PaginationRequest.md) |  |  [optional] |
 
 
 

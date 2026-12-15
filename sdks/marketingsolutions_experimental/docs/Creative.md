@@ -10,6 +10,7 @@ A creative is a project with the necessary information to display a creative
 |------------ | ------------- | ------------- | -------------|
 |**adaptiveAttributes** | [**AdaptiveAttributes**](AdaptiveAttributes.md) |  |  [optional] |
 |**advertiserId** | **String** | Advertiser linked to the Creative |  |
+|**aggregateGenerationMethod** | [**AggregateGenerationMethod**](AggregateGenerationMethod.md) |  |  [optional] |
 |**author** | **String** | The login of the person who created this creative ( |  |
 |**datasetId** | **String** | Data set id linked to the Creative |  [optional] |
 |**description** | **String** | The description of the creative |  [optional] |

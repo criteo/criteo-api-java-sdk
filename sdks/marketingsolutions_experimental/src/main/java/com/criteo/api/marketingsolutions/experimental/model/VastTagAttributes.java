@@ -15,6 +15,7 @@ package com.criteo.api.marketingsolutions.experimental.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.criteo.api.marketingsolutions.experimental.model.GenerationMethod;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -51,6 +52,10 @@ import com.criteo.api.marketingsolutions.experimental.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class VastTagAttributes {
+  public static final String SERIALIZED_NAME_GENERATION_METHOD = "generationMethod";
+  @SerializedName(SERIALIZED_NAME_GENERATION_METHOD)
+  private GenerationMethod generationMethod;
+
   public static final String SERIALIZED_NAME_HAS_VPAID = "hasVpaid";
   @SerializedName(SERIALIZED_NAME_HAS_VPAID)
   private Boolean hasVpaid;
@@ -77,6 +82,28 @@ public class VastTagAttributes {
 
   public VastTagAttributes() {
   }
+
+  public VastTagAttributes generationMethod(GenerationMethod generationMethod) {
+    
+    this.generationMethod = generationMethod;
+    return this;
+  }
+
+   /**
+   * Get generationMethod
+   * @return generationMethod
+  **/
+  @javax.annotation.Nullable
+
+  public GenerationMethod getGenerationMethod() {
+    return generationMethod;
+  }
+
+
+  public void setGenerationMethod(GenerationMethod generationMethod) {
+    this.generationMethod = generationMethod;
+  }
+
 
   public VastTagAttributes hasVpaid(Boolean hasVpaid) {
     
@@ -272,7 +299,8 @@ public class VastTagAttributes {
       return false;
     }
     VastTagAttributes vastTagAttributes = (VastTagAttributes) o;
-    return Objects.equals(this.hasVpaid, vastTagAttributes.hasVpaid) &&
+    return Objects.equals(this.generationMethod, vastTagAttributes.generationMethod) &&
+        Objects.equals(this.hasVpaid, vastTagAttributes.hasVpaid) &&
         Objects.equals(this.isSkippable, vastTagAttributes.isSkippable) &&
         Objects.equals(this.mimeTypes, vastTagAttributes.mimeTypes) &&
         Objects.equals(this.vastTagUrl, vastTagAttributes.vastTagUrl) &&
@@ -287,7 +315,7 @@ public class VastTagAttributes {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hasVpaid, isSkippable, mimeTypes, vastTagUrl, vastVersion, videoDurationMs, additionalProperties);
+    return Objects.hash(generationMethod, hasVpaid, isSkippable, mimeTypes, vastTagUrl, vastVersion, videoDurationMs, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -301,6 +329,7 @@ public class VastTagAttributes {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class VastTagAttributes {\n");
+    sb.append("    generationMethod: ").append(toIndentedString(generationMethod)).append("\n");
     sb.append("    hasVpaid: ").append(toIndentedString(hasVpaid)).append("\n");
     sb.append("    isSkippable: ").append(toIndentedString(isSkippable)).append("\n");
     sb.append("    mimeTypes: ").append(toIndentedString(mimeTypes)).append("\n");
@@ -330,6 +359,7 @@ public class VastTagAttributes {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
+    openapiFields.add("generationMethod");
     openapiFields.add("hasVpaid");
     openapiFields.add("isSkippable");
     openapiFields.add("mimeTypes");
@@ -352,6 +382,10 @@ public class VastTagAttributes {
         if (!VastTagAttributes.openapiRequiredFields.isEmpty()) { // has required fields but JSON object is null
           throw new IllegalArgumentException(String.format("The required field(s) %s in VastTagAttributes is not found in the empty JSON string", VastTagAttributes.openapiRequiredFields.toString()));
         }
+      }
+      // validate the optional field `generationMethod`
+      if (jsonObj.get("generationMethod") != null && !jsonObj.get("generationMethod").isJsonNull()) {
+        GenerationMethod.validateJsonObject(jsonObj.getAsJsonObject("generationMethod"));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("mimeTypes") != null && !jsonObj.get("mimeTypes").isJsonNull() && !jsonObj.get("mimeTypes").isJsonArray()) {

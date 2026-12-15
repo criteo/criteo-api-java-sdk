@@ -161,6 +161,10 @@ public class ShareOfVoiceFilters {
   @SerializedName(SERIALIZED_NAME_BUDGET_MODELS)
   private List<BudgetModelsEnum> budgetModels = null;
 
+  public static final String SERIALIZED_NAME_CAMPAIGN_IDS = "campaignIds";
+  @SerializedName(SERIALIZED_NAME_CAMPAIGN_IDS)
+  private List<String> campaignIds = null;
+
   /**
    * Campaign type to filter on. Allowed values: &#x60;all&#x60;, &#x60;onsiteSponsoredProducts&#x60;, &#x60;onsiteDisplay&#x60;. Defaults to &#x60;all&#x60;.
    */
@@ -272,6 +276,10 @@ public class ShareOfVoiceFilters {
   public static final String SERIALIZED_NAME_KEYWORD_TYPES = "keywordTypes";
   @SerializedName(SERIALIZED_NAME_KEYWORD_TYPES)
   private List<KeywordTypesEnum> keywordTypes = null;
+
+  public static final String SERIALIZED_NAME_LINE_ITEM_IDS = "lineItemIds";
+  @SerializedName(SERIALIZED_NAME_LINE_ITEM_IDS)
+  private List<String> lineItemIds = null;
 
   public static final String SERIALIZED_NAME_RETAILER_IDS = "retailerIds";
   @SerializedName(SERIALIZED_NAME_RETAILER_IDS)
@@ -404,6 +412,36 @@ public class ShareOfVoiceFilters {
   }
 
 
+  public ShareOfVoiceFilters campaignIds(List<String> campaignIds) {
+    
+    this.campaignIds = campaignIds;
+    return this;
+  }
+
+  public ShareOfVoiceFilters addCampaignIdsItem(String campaignIdsItem) {
+    if (this.campaignIds == null) {
+      this.campaignIds = null;
+    }
+    this.campaignIds.add(campaignIdsItem);
+    return this;
+  }
+
+   /**
+   * Campaigns to filter on.
+   * @return campaignIds
+  **/
+  @javax.annotation.Nullable
+
+  public List<String> getCampaignIds() {
+    return campaignIds;
+  }
+
+
+  public void setCampaignIds(List<String> campaignIds) {
+    this.campaignIds = campaignIds;
+  }
+
+
   public ShareOfVoiceFilters campaignType(CampaignTypeEnum campaignType) {
     
     this.campaignType = campaignType;
@@ -486,6 +524,36 @@ public class ShareOfVoiceFilters {
   }
 
 
+  public ShareOfVoiceFilters lineItemIds(List<String> lineItemIds) {
+    
+    this.lineItemIds = lineItemIds;
+    return this;
+  }
+
+  public ShareOfVoiceFilters addLineItemIdsItem(String lineItemIdsItem) {
+    if (this.lineItemIds == null) {
+      this.lineItemIds = null;
+    }
+    this.lineItemIds.add(lineItemIdsItem);
+    return this;
+  }
+
+   /**
+   * Line items to filter on.
+   * @return lineItemIds
+  **/
+  @javax.annotation.Nullable
+
+  public List<String> getLineItemIds() {
+    return lineItemIds;
+  }
+
+
+  public void setLineItemIds(List<String> lineItemIds) {
+    this.lineItemIds = lineItemIds;
+  }
+
+
   public ShareOfVoiceFilters retailerIds(List<String> retailerIds) {
     
     this.retailerIds = retailerIds;
@@ -560,9 +628,11 @@ public class ShareOfVoiceFilters {
         Objects.equals(this.activationPlatforms, shareOfVoiceFilters.activationPlatforms) &&
         Objects.equals(this.brandIds, shareOfVoiceFilters.brandIds) &&
         Objects.equals(this.budgetModels, shareOfVoiceFilters.budgetModels) &&
+        Objects.equals(this.campaignIds, shareOfVoiceFilters.campaignIds) &&
         Objects.equals(this.campaignType, shareOfVoiceFilters.campaignType) &&
         Objects.equals(this.keywords, shareOfVoiceFilters.keywords) &&
         Objects.equals(this.keywordTypes, shareOfVoiceFilters.keywordTypes) &&
+        Objects.equals(this.lineItemIds, shareOfVoiceFilters.lineItemIds) &&
         Objects.equals(this.retailerIds, shareOfVoiceFilters.retailerIds) &&
         Objects.equals(this.servedCategories, shareOfVoiceFilters.servedCategories);
   }
@@ -573,7 +643,7 @@ public class ShareOfVoiceFilters {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountIds, activationPlatforms, brandIds, budgetModels, campaignType, keywords, keywordTypes, retailerIds, servedCategories);
+    return Objects.hash(accountIds, activationPlatforms, brandIds, budgetModels, campaignIds, campaignType, keywords, keywordTypes, lineItemIds, retailerIds, servedCategories);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -591,9 +661,11 @@ public class ShareOfVoiceFilters {
     sb.append("    activationPlatforms: ").append(toIndentedString(activationPlatforms)).append("\n");
     sb.append("    brandIds: ").append(toIndentedString(brandIds)).append("\n");
     sb.append("    budgetModels: ").append(toIndentedString(budgetModels)).append("\n");
+    sb.append("    campaignIds: ").append(toIndentedString(campaignIds)).append("\n");
     sb.append("    campaignType: ").append(toIndentedString(campaignType)).append("\n");
     sb.append("    keywords: ").append(toIndentedString(keywords)).append("\n");
     sb.append("    keywordTypes: ").append(toIndentedString(keywordTypes)).append("\n");
+    sb.append("    lineItemIds: ").append(toIndentedString(lineItemIds)).append("\n");
     sb.append("    retailerIds: ").append(toIndentedString(retailerIds)).append("\n");
     sb.append("    servedCategories: ").append(toIndentedString(servedCategories)).append("\n");
     sb.append("}");
@@ -622,9 +694,11 @@ public class ShareOfVoiceFilters {
     openapiFields.add("activationPlatforms");
     openapiFields.add("brandIds");
     openapiFields.add("budgetModels");
+    openapiFields.add("campaignIds");
     openapiFields.add("campaignType");
     openapiFields.add("keywords");
     openapiFields.add("keywordTypes");
+    openapiFields.add("lineItemIds");
     openapiFields.add("retailerIds");
     openapiFields.add("servedCategories");
 
@@ -668,6 +742,10 @@ public class ShareOfVoiceFilters {
       if (jsonObj.get("budgetModels") != null && !jsonObj.get("budgetModels").isJsonNull() && !jsonObj.get("budgetModels").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `budgetModels` to be an array in the JSON string but got `%s`", jsonObj.get("budgetModels").toString()));
       }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("campaignIds") != null && !jsonObj.get("campaignIds").isJsonNull() && !jsonObj.get("campaignIds").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `campaignIds` to be an array in the JSON string but got `%s`", jsonObj.get("campaignIds").toString()));
+      }
       if ((jsonObj.get("campaignType") != null && !jsonObj.get("campaignType").isJsonNull()) && !jsonObj.get("campaignType").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `campaignType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("campaignType").toString()));
       }
@@ -678,6 +756,10 @@ public class ShareOfVoiceFilters {
       // ensure the optional json data is an array if present
       if (jsonObj.get("keywordTypes") != null && !jsonObj.get("keywordTypes").isJsonNull() && !jsonObj.get("keywordTypes").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `keywordTypes` to be an array in the JSON string but got `%s`", jsonObj.get("keywordTypes").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("lineItemIds") != null && !jsonObj.get("lineItemIds").isJsonNull() && !jsonObj.get("lineItemIds").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `lineItemIds` to be an array in the JSON string but got `%s`", jsonObj.get("lineItemIds").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("retailerIds") != null && !jsonObj.get("retailerIds").isJsonNull() && !jsonObj.get("retailerIds").isJsonArray()) {

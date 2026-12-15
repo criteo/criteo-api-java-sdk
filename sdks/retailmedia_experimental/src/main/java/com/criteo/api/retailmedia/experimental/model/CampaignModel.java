@@ -124,6 +124,14 @@ public class CampaignModel {
   @SerializedName(SERIALIZED_NAME_BUY_TYPE)
   private BuyTypeEnum buyType;
 
+  public static final String SERIALIZED_NAME_CAMPAIGN_ID = "campaignId";
+  @SerializedName(SERIALIZED_NAME_CAMPAIGN_ID)
+  private String campaignId;
+
+  public static final String SERIALIZED_NAME_CAMPAIGN_NAME = "campaignName";
+  @SerializedName(SERIALIZED_NAME_CAMPAIGN_NAME)
+  private String campaignName;
+
   /**
    * Type of campaign, set only on creation.
    */
@@ -184,14 +192,6 @@ public class CampaignModel {
   public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
   private OffsetDateTime createdAt;
-
-  public static final String SERIALIZED_NAME_ID = "id";
-  @SerializedName(SERIALIZED_NAME_ID)
-  private String id;
-
-  public static final String SERIALIZED_NAME_NAME = "name";
-  @SerializedName(SERIALIZED_NAME_NAME)
-  private String name;
 
   /**
    * Objective of a campaign.
@@ -483,6 +483,50 @@ public class CampaignModel {
   }
 
 
+  public CampaignModel campaignId(String campaignId) {
+    
+    this.campaignId = campaignId;
+    return this;
+  }
+
+   /**
+   * Campaign ID, generated internally by Criteo.
+   * @return campaignId
+  **/
+  @javax.annotation.Nullable
+
+  public String getCampaignId() {
+    return campaignId;
+  }
+
+
+  public void setCampaignId(String campaignId) {
+    this.campaignId = campaignId;
+  }
+
+
+  public CampaignModel campaignName(String campaignName) {
+    
+    this.campaignName = campaignName;
+    return this;
+  }
+
+   /**
+   * Campaign name; must be unique within an Account.
+   * @return campaignName
+  **/
+  @javax.annotation.Nullable
+
+  public String getCampaignName() {
+    return campaignName;
+  }
+
+
+  public void setCampaignName(String campaignName) {
+    this.campaignName = campaignName;
+  }
+
+
   public CampaignModel campaignType(CampaignTypeEnum campaignType) {
     
     this.campaignType = campaignType;
@@ -546,50 +590,6 @@ public class CampaignModel {
 
   public void setCreatedAt(OffsetDateTime createdAt) {
     this.createdAt = createdAt;
-  }
-
-
-  public CampaignModel id(String id) {
-    
-    this.id = id;
-    return this;
-  }
-
-   /**
-   * Campaign ID, generated internally by Criteo.
-   * @return id
-  **/
-  @javax.annotation.Nullable
-
-  public String getId() {
-    return id;
-  }
-
-
-  public void setId(String id) {
-    this.id = id;
-  }
-
-
-  public CampaignModel name(String name) {
-    
-    this.name = name;
-    return this;
-  }
-
-   /**
-   * Campaign name; must be unique within an Account.
-   * @return name
-  **/
-  @javax.annotation.Nullable
-
-  public String getName() {
-    return name;
-  }
-
-
-  public void setName(String name) {
-    this.name = name;
   }
 
 
@@ -740,11 +740,11 @@ public class CampaignModel {
         Objects.equals(this.billByRetailerId, campaignModel.billByRetailerId) &&
         Objects.equals(this.budgetDetails, campaignModel.budgetDetails) &&
         Objects.equals(this.buyType, campaignModel.buyType) &&
+        Objects.equals(this.campaignId, campaignModel.campaignId) &&
+        Objects.equals(this.campaignName, campaignModel.campaignName) &&
         Objects.equals(this.campaignType, campaignModel.campaignType) &&
         Objects.equals(this.companyName, campaignModel.companyName) &&
         Objects.equals(this.createdAt, campaignModel.createdAt) &&
-        Objects.equals(this.id, campaignModel.id) &&
-        Objects.equals(this.name, campaignModel.name) &&
         Objects.equals(this.objective, campaignModel.objective) &&
         Objects.equals(this.onBehalfCompanyName, campaignModel.onBehalfCompanyName) &&
         Objects.equals(this.regulatedCategory, campaignModel.regulatedCategory) &&
@@ -759,7 +759,7 @@ public class CampaignModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, attributionSettings, billByRetailerId, budgetDetails, buyType, campaignType, companyName, createdAt, id, name, objective, onBehalfCompanyName, regulatedCategory, scheduleDetails, status, updatedAt);
+    return Objects.hash(accountId, attributionSettings, billByRetailerId, budgetDetails, buyType, campaignId, campaignName, campaignType, companyName, createdAt, objective, onBehalfCompanyName, regulatedCategory, scheduleDetails, status, updatedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -778,11 +778,11 @@ public class CampaignModel {
     sb.append("    billByRetailerId: ").append(toIndentedString(billByRetailerId)).append("\n");
     sb.append("    budgetDetails: ").append(toIndentedString(budgetDetails)).append("\n");
     sb.append("    buyType: ").append(toIndentedString(buyType)).append("\n");
+    sb.append("    campaignId: ").append(toIndentedString(campaignId)).append("\n");
+    sb.append("    campaignName: ").append(toIndentedString(campaignName)).append("\n");
     sb.append("    campaignType: ").append(toIndentedString(campaignType)).append("\n");
     sb.append("    companyName: ").append(toIndentedString(companyName)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    objective: ").append(toIndentedString(objective)).append("\n");
     sb.append("    onBehalfCompanyName: ").append(toIndentedString(onBehalfCompanyName)).append("\n");
     sb.append("    regulatedCategory: ").append(toIndentedString(regulatedCategory)).append("\n");
@@ -816,11 +816,11 @@ public class CampaignModel {
     openapiFields.add("billByRetailerId");
     openapiFields.add("budgetDetails");
     openapiFields.add("buyType");
+    openapiFields.add("campaignId");
+    openapiFields.add("campaignName");
     openapiFields.add("campaignType");
     openapiFields.add("companyName");
     openapiFields.add("createdAt");
-    openapiFields.add("id");
-    openapiFields.add("name");
     openapiFields.add("objective");
     openapiFields.add("onBehalfCompanyName");
     openapiFields.add("regulatedCategory");
@@ -869,17 +869,17 @@ public class CampaignModel {
       if ((jsonObj.get("buyType") != null && !jsonObj.get("buyType").isJsonNull()) && !jsonObj.get("buyType").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `buyType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("buyType").toString()));
       }
+      if ((jsonObj.get("campaignId") != null && !jsonObj.get("campaignId").isJsonNull()) && !jsonObj.get("campaignId").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `campaignId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("campaignId").toString()));
+      }
+      if ((jsonObj.get("campaignName") != null && !jsonObj.get("campaignName").isJsonNull()) && !jsonObj.get("campaignName").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `campaignName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("campaignName").toString()));
+      }
       if ((jsonObj.get("campaignType") != null && !jsonObj.get("campaignType").isJsonNull()) && !jsonObj.get("campaignType").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `campaignType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("campaignType").toString()));
       }
       if ((jsonObj.get("companyName") != null && !jsonObj.get("companyName").isJsonNull()) && !jsonObj.get("companyName").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `companyName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("companyName").toString()));
-      }
-      if ((jsonObj.get("id") != null && !jsonObj.get("id").isJsonNull()) && !jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
-      }
-      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
       if ((jsonObj.get("objective") != null && !jsonObj.get("objective").isJsonNull()) && !jsonObj.get("objective").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `objective` to be a primitive type in the JSON string but got `%s`", jsonObj.get("objective").toString()));

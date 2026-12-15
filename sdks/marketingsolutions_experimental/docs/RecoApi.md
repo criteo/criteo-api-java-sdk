@@ -27,7 +27,7 @@ All URIs are relative to *https://api.criteo.com*. Please check the detailed ins
 
 /experimental/marketing-solutions/ads/{ad-id}/product-boost/{product-set-id}
 
-Create or update product boosting configuration
+Create or update a product boost for an ad &lt;br /&gt; Create or update product boosting configuration
 
 ### Example
 
@@ -121,7 +121,7 @@ public class Example {
 
 /experimental/product-sets
 
-Create a new product set
+Create a product set &lt;br /&gt; Create a new product set
 
 ### Example
 
@@ -210,7 +210,7 @@ public class Example {
 
 /experimental/marketing-solutions/ads/{ad-id}/product-boost/{product-set-id}
 
-Delete association and configuration.
+Delete a product boost for an ad &lt;br /&gt; Delete association and configuration.
 
 ### Example
 
@@ -301,7 +301,7 @@ public class Example {
 
 /experimental/ads/{ad-id}/product-filter
 
-Disable product filtering for a given ad
+Disable product filtering for an ad &lt;br /&gt; Disable product filtering for a given ad
 
 ### Example
 
@@ -390,7 +390,7 @@ public class Example {
 
 /experimental/ads/{ad-id}/product-filter
 
-Enable product filtering for a given ad
+Enable product filtering for an ad &lt;br /&gt; Enable product filtering for a given ad
 
 ### Example
 
@@ -481,7 +481,7 @@ public class Example {
 
 /experimental/marketing-solutions/ads/{ad-id}/product-boost/{product-set-id}
 
-Fetch boosting association and configuration
+Get a product boost for an ad &lt;br /&gt; Fetch boosting association and configuration
 
 ### Example
 
@@ -572,7 +572,7 @@ public class Example {
 
 /experimental/marketing-solutions/dataset/{dataset-id}/product-boost
 
-Fetch boosting association and configuration for a given partner
+List product boosts for a dataset &lt;br /&gt; Fetch boosting association and configuration for a given partner
 
 ### Example
 
@@ -663,7 +663,7 @@ public class Example {
 
 /experimental/marketing-solutions/ads/{ad-id}/product-boost
 
-Fetch all boosting associations and configurations
+List product boosts for an ad &lt;br /&gt; Fetch all boosting associations and configurations
 
 ### Example
 
@@ -752,7 +752,7 @@ public class Example {
 
 /experimental/ads/{ad-id}/product-filter
 
-Fetch product filtering configuration for a given ad
+Get product filtering for an ad &lt;br /&gt; Fetch product filtering configuration for a given ad
 
 ### Example
 
@@ -841,7 +841,7 @@ public class Example {
 
 /experimental/product-sets/{product-set-id}/product-filters
 
-Fetch product filtering usages for a given product set
+List ads filtered by a product set &lt;br /&gt; Fetch product filtering usages for a given product set
 
 ### Example
 
@@ -930,7 +930,7 @@ public class Example {
 
 /experimental/product-sets/{product-set-id}
 
-Fetch an existing product set
+Get a product set &lt;br /&gt; Fetch an existing product set
 
 ### Example
 
@@ -1019,7 +1019,7 @@ public class Example {
 
 /experimental/product-sets/dataset/{dataset-id}
 
-Fetch product sets of a given dataset
+List product sets for a dataset &lt;br /&gt; Fetch product sets of a given dataset
 
 ### Example
 
@@ -1108,7 +1108,7 @@ public class Example {
 
 /experimental/product-sets/{product-set-id}
 
-Patch an existing product set
+Update a product set &lt;br /&gt; Patch an existing product set
 
 ### Example
 
@@ -1199,7 +1199,7 @@ public class Example {
 
 /experimental/product-sets/{product-set-id}
 
-Remove a product set
+Delete a product set &lt;br /&gt; Remove a product set
 
 ### Example
 

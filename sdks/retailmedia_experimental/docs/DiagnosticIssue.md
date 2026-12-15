@@ -2,7 +2,7 @@
 
 # DiagnosticIssue
 
-A rule-based issue that affects line item servability.
+An issue found in the line item's configuration.
 
 ## Properties
 

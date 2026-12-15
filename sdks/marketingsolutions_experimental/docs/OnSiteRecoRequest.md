@@ -10,6 +10,7 @@ Recommendation request parameters
 |------------ | ------------- | ------------- | -------------|
 |**adId** | **Integer** | Id of the Ad. This field is optional, it allows to setup Reco controls at Ad level. |  [optional] |
 |**adSetId** | **Integer** | Id of the AdSet. This field is optional and is resolved automatically for adsets previously configured. |  [optional] |
+|**gumCallerId** | **Integer** | Gum callerId in case the userId is a GumId |  [optional] |
 |**identityType** | [**IdentityTypeEnum**](#IdentityTypeEnum) | Type of the user identifier (CtoBundle, Idfa, Gaid...) Optional if its type is CtoBundle |  [optional] |
 |**nbRequestedProducts** | **Integer** | Amount of products to recommend. |  |
 |**partnerId** | **Integer** | Id of the partner. |  |

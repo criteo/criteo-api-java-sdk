@@ -46,7 +46,7 @@ import java.util.Set;
 import com.criteo.api.retailmedia.experimental.JSON;
 
 /**
- * A value of a template file variable (one or several files), like images in a creative
+ * The value of a files variable, such as the images of a creative.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class FilesVariableValue {
@@ -69,7 +69,7 @@ public class FilesVariableValue {
   }
 
    /**
-   * The assets representing the images to be displayed
+   * The ids of the uploaded assets displayed, between the variable&#39;s {minFiles} and {maxFiles}. Each image must have the variable&#39;s {width} and {height}.
    * @return assetIds
   **/
   @javax.annotation.Nonnull

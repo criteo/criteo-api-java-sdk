@@ -74,7 +74,9 @@ public class ReadAdSetBiddingV27Q1 {
     
     DAILYBUDGET("dailyBudget"),
     
-    TARGETCPM("targetCPM");
+    TARGETCPM("targetCPM"),
+    
+    CPA("CPA");
 
     private String value;
 

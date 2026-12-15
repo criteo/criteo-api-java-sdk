@@ -35,43 +35,46 @@ import com.criteo.api.retailmedia.experimental.model.CampaignResponseModelListRe
 import com.criteo.api.retailmedia.experimental.model.CampaignResponseModelResponse;
 import com.criteo.api.retailmedia.experimental.model.CampaignSearchModelRequest;
 import com.criteo.api.retailmedia.experimental.model.CampaignUpdateModelRequest;
+import com.criteo.api.retailmedia.experimental.model.CreateCreativeRequest;
+import com.criteo.api.retailmedia.experimental.model.CreateLineItemModelRequest;
 import com.criteo.api.retailmedia.experimental.model.CreateTargetRequestModelListRequest;
-import com.criteo.api.retailmedia.experimental.model.Creative2Response;
-import com.criteo.api.retailmedia.experimental.model.CreativeCreateModel2;
-import com.criteo.api.retailmedia.experimental.model.CreativeUpdateModel2;
+import com.criteo.api.retailmedia.experimental.model.CreativeListResponse;
+import com.criteo.api.retailmedia.experimental.model.CreativePreviewResponse;
+import com.criteo.api.retailmedia.experimental.model.CreativeResponse;
+import com.criteo.api.retailmedia.experimental.model.CreativeSummaryListResponse;
 import com.criteo.api.retailmedia.experimental.model.DeleteLineItemCreativesRequest;
 import com.criteo.api.retailmedia.experimental.model.DeleteLineItemProductsListRequest;
 import com.criteo.api.retailmedia.experimental.model.DeleteLineItemProductsListResponse;
+import com.criteo.api.retailmedia.experimental.model.DemandAccountLineItemsListResponse;
 import com.criteo.api.retailmedia.experimental.model.DemandSearchRequest;
-import com.criteo.api.retailmedia.experimental.model.EntityResourceCollectionOutcomeCreativeSearchEnrichedResponseAndMetadata;
-import com.criteo.api.retailmedia.experimental.model.EntityResourceCollectionOutcomeCreativeSearchResponseAndMetadata;
 import com.criteo.api.retailmedia.experimental.model.EntityResourceCollectionOutcomeOfRetailerResultV2AndMetadata;
 import com.criteo.api.retailmedia.experimental.model.EntityResourceCollectionOutcomeV2OfChangeHistoryEntryResponseAndSdkPageMetadata;
-import com.criteo.api.retailmedia.experimental.model.EntityResourceInputCreativeSearchEnrichedRequest;
-import com.criteo.api.retailmedia.experimental.model.EntityResourceInputCreativeSearchRequest;
 import com.criteo.api.retailmedia.experimental.model.EntityResourceOutcomeOfCatalogStatusV2;
 import com.criteo.api.retailmedia.experimental.model.EntityResourceOutcomeOfSponsoredProductsLineItem;
-import com.criteo.api.retailmedia.experimental.model.ExternalCreateLineItemModelRequest;
-import com.criteo.api.retailmedia.experimental.model.ExternalPatchLineItemModelRequest;
-import com.criteo.api.retailmedia.experimental.model.LineItemBiddingRequestRequest;
-import com.criteo.api.retailmedia.experimental.model.LineItemBiddingResponseResponse;
-import com.criteo.api.retailmedia.experimental.model.LineItemCheckCollectionResponse;
+import com.criteo.api.retailmedia.experimental.model.GetLineItemCheckListResponse;
 import com.criteo.api.retailmedia.experimental.model.LineItemCreativesResponse;
 import com.criteo.api.retailmedia.experimental.model.LineItemDetailsResponse;
-import com.criteo.api.retailmedia.experimental.model.LineItemListResponseWithPagination;
 import com.criteo.api.retailmedia.experimental.model.LineItemMinBidResponseResponse;
 import com.criteo.api.retailmedia.experimental.model.LineItemProductListResponseV2WithPaginationMeta;
-import com.criteo.api.retailmedia.experimental.model.LineItemResponseV2;
+import com.criteo.api.retailmedia.experimental.model.LineItemResponse;
 import java.time.OffsetDateTime;
 import com.criteo.api.retailmedia.experimental.model.Outcome;
+import com.criteo.api.retailmedia.experimental.model.PatchLineItemModelRequest;
+import com.criteo.api.retailmedia.experimental.model.PatchTargetingConfigurationRequest;
 import com.criteo.api.retailmedia.experimental.model.PreferredLineItemCreateModelV2Request;
 import com.criteo.api.retailmedia.experimental.model.PreferredLineItemUpdateModelV2Request;
 import com.criteo.api.retailmedia.experimental.model.PreferredLineItemV2Response;
+import com.criteo.api.retailmedia.experimental.model.SearchCreativeRequest;
 import com.criteo.api.retailmedia.experimental.model.SubmitLineItemRequestModelRequest;
+import com.criteo.api.retailmedia.experimental.model.SupplyAccountLineItemsListResponse;
 import com.criteo.api.retailmedia.experimental.model.SupplySearchRequest;
 import com.criteo.api.retailmedia.experimental.model.TargetListRequest;
 import com.criteo.api.retailmedia.experimental.model.TargetListResponse;
 import com.criteo.api.retailmedia.experimental.model.TargetListResponseWithPageMetadata;
+import com.criteo.api.retailmedia.experimental.model.TargetingConfigurationResponse;
+import com.criteo.api.retailmedia.experimental.model.TemplateListResponse;
+import com.criteo.api.retailmedia.experimental.model.TemplateResponse;
+import com.criteo.api.retailmedia.experimental.model.UpdateCreativeRequest;
 import com.criteo.api.retailmedia.experimental.model.UpsertLineItemCreativesRequest;
 import com.criteo.api.retailmedia.experimental.model.UpsertLineItemCreativesResponse;
 import com.criteo.api.retailmedia.experimental.model.ValueResourceInputLineItemBudgetCapOutHistoryRequest;
@@ -124,6 +127,129 @@ public class CampaignApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for activateLineItem
+     * @param lineItemId The external id of the line item to activate. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Activation completed. The outcome lists any warnings raised during activation. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call activateLineItemCall(String lineItemId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/experimental/retail-media/line-items/{line-item-id}/activate"
+            .replace("{" + "line-item-id" + "}", localVarApiClient.escapeString(lineItemId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth", "oauth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call activateLineItemValidateBeforeCall(String lineItemId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'lineItemId' is set
+        if (lineItemId == null) {
+            throw new ApiException("Missing the required parameter 'lineItemId' when calling activateLineItem(Async)");
+        }
+
+        return activateLineItemCall(lineItemId, _callback);
+
+    }
+
+    /**
+     * /experimental/retail-media/line-items/{line-item-id}/activate
+     * Activates a Commerce Display line item by writing approvals, then merging the approved configuration before returning a response. Approval and merge are not transactional. If the merge fails, the endpoint returns HTTP 500: approvals are retained and the active line item remains unchanged. Retrying leaves already-approved items unchanged and retries the merge. Repeating activation of an already activated line item succeeds with no additional effect. A successful activation responds with 200 OK and an outcome listing any warnings raised during activation (empty when there are none).
+     * @param lineItemId The external id of the line item to activate. (required)
+     * @return Outcome
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Activation completed. The outcome lists any warnings raised during activation. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Outcome activateLineItem(String lineItemId) throws ApiException {
+        ApiResponse<Outcome> localVarResp = activateLineItemWithHttpInfo(lineItemId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * /experimental/retail-media/line-items/{line-item-id}/activate
+     * Activates a Commerce Display line item by writing approvals, then merging the approved configuration before returning a response. Approval and merge are not transactional. If the merge fails, the endpoint returns HTTP 500: approvals are retained and the active line item remains unchanged. Retrying leaves already-approved items unchanged and retries the merge. Repeating activation of an already activated line item succeeds with no additional effect. A successful activation responds with 200 OK and an outcome listing any warnings raised during activation (empty when there are none).
+     * @param lineItemId The external id of the line item to activate. (required)
+     * @return ApiResponse&lt;Outcome&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Activation completed. The outcome lists any warnings raised during activation. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<Outcome> activateLineItemWithHttpInfo(String lineItemId) throws ApiException {
+        okhttp3.Call localVarCall = activateLineItemValidateBeforeCall(lineItemId, null);
+        Type localVarReturnType = new TypeToken<Outcome>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * /experimental/retail-media/line-items/{line-item-id}/activate (asynchronously)
+     * Activates a Commerce Display line item by writing approvals, then merging the approved configuration before returning a response. Approval and merge are not transactional. If the merge fails, the endpoint returns HTTP 500: approvals are retained and the active line item remains unchanged. Retrying leaves already-approved items unchanged and retries the merge. Repeating activation of an already activated line item succeeds with no additional effect. A successful activation responds with 200 OK and an outcome listing any warnings raised during activation (empty when there are none).
+     * @param lineItemId The external id of the line item to activate. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Activation completed. The outcome lists any warnings raised during activation. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call activateLineItemAsync(String lineItemId, final ApiCallback<Outcome> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = activateLineItemValidateBeforeCall(lineItemId, _callback);
+        Type localVarReturnType = new TypeToken<Outcome>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for addProducts
      * @param lineItemId The line item id. (required)
@@ -525,18 +651,18 @@ public class CampaignApi {
     }
     /**
      * Build call for createCreative
-     * @param accountId External account id to create a creative for (required)
-     * @param creativeCreateModel2 The creative to create (required)
+     * @param accountId The account that will own the creative. (required)
+     * @param createCreativeRequest The creative to create. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 201 </td><td> Creatives created </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  * Location - The address of the created creative, relative to the request URL: &#x60;creatives/{creative-id}&#x60;. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreativeCall(String accountId, CreativeCreateModel2 creativeCreateModel2, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call createCreativeCall(String accountId, CreateCreativeRequest createCreativeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -550,7 +676,7 @@ public class CampaignApi {
             basePath = null;
         }
 
-        Object localVarPostBody = creativeCreateModel2;
+        Object localVarPostBody = createCreativeRequest;
 
         // create path and map variables
         String localVarPath = "/experimental/retail-media/accounts/{account-id}/creatives"
@@ -583,82 +709,82 @@ public class CampaignApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCreativeValidateBeforeCall(String accountId, CreativeCreateModel2 creativeCreateModel2, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createCreativeValidateBeforeCall(String accountId, CreateCreativeRequest createCreativeRequest, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'accountId' is set
         if (accountId == null) {
             throw new ApiException("Missing the required parameter 'accountId' when calling createCreative(Async)");
         }
 
-        // verify the required parameter 'creativeCreateModel2' is set
-        if (creativeCreateModel2 == null) {
-            throw new ApiException("Missing the required parameter 'creativeCreateModel2' when calling createCreative(Async)");
+        // verify the required parameter 'createCreativeRequest' is set
+        if (createCreativeRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCreativeRequest' when calling createCreative(Async)");
         }
 
-        return createCreativeCall(accountId, creativeCreateModel2, _callback);
+        return createCreativeCall(accountId, createCreativeRequest, _callback);
 
     }
 
     /**
      * /experimental/retail-media/accounts/{account-id}/creatives
-     * Create a creative for an account
-     * @param accountId External account id to create a creative for (required)
-     * @param creativeCreateModel2 The creative to create (required)
-     * @return Creative2Response
+     * Creates a creative in an account and returns it, identified by its stable id.
+     * @param accountId The account that will own the creative. (required)
+     * @param createCreativeRequest The creative to create. (required)
+     * @return CreativeResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 201 </td><td> Creatives created </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  * Location - The address of the created creative, relative to the request URL: &#x60;creatives/{creative-id}&#x60;. <br>  </td></tr>
      </table>
      */
-    public Creative2Response createCreative(String accountId, CreativeCreateModel2 creativeCreateModel2) throws ApiException {
-        ApiResponse<Creative2Response> localVarResp = createCreativeWithHttpInfo(accountId, creativeCreateModel2);
+    public CreativeResponse createCreative(String accountId, CreateCreativeRequest createCreativeRequest) throws ApiException {
+        ApiResponse<CreativeResponse> localVarResp = createCreativeWithHttpInfo(accountId, createCreativeRequest);
         return localVarResp.getData();
     }
 
     /**
      * /experimental/retail-media/accounts/{account-id}/creatives
-     * Create a creative for an account
-     * @param accountId External account id to create a creative for (required)
-     * @param creativeCreateModel2 The creative to create (required)
-     * @return ApiResponse&lt;Creative2Response&gt;
+     * Creates a creative in an account and returns it, identified by its stable id.
+     * @param accountId The account that will own the creative. (required)
+     * @param createCreativeRequest The creative to create. (required)
+     * @return ApiResponse&lt;CreativeResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 201 </td><td> Creatives created </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  * Location - The address of the created creative, relative to the request URL: &#x60;creatives/{creative-id}&#x60;. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<Creative2Response> createCreativeWithHttpInfo(String accountId, CreativeCreateModel2 creativeCreateModel2) throws ApiException {
-        okhttp3.Call localVarCall = createCreativeValidateBeforeCall(accountId, creativeCreateModel2, null);
-        Type localVarReturnType = new TypeToken<Creative2Response>(){}.getType();
+    public ApiResponse<CreativeResponse> createCreativeWithHttpInfo(String accountId, CreateCreativeRequest createCreativeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCreativeValidateBeforeCall(accountId, createCreativeRequest, null);
+        Type localVarReturnType = new TypeToken<CreativeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * /experimental/retail-media/accounts/{account-id}/creatives (asynchronously)
-     * Create a creative for an account
-     * @param accountId External account id to create a creative for (required)
-     * @param creativeCreateModel2 The creative to create (required)
+     * Creates a creative in an account and returns it, identified by its stable id.
+     * @param accountId The account that will own the creative. (required)
+     * @param createCreativeRequest The creative to create. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 201 </td><td> Creatives created </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  * Location - The address of the created creative, relative to the request URL: &#x60;creatives/{creative-id}&#x60;. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call createCreativeAsync(String accountId, CreativeCreateModel2 creativeCreateModel2, final ApiCallback<Creative2Response> _callback) throws ApiException {
+    public okhttp3.Call createCreativeAsync(String accountId, CreateCreativeRequest createCreativeRequest, final ApiCallback<CreativeResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createCreativeValidateBeforeCall(accountId, creativeCreateModel2, _callback);
-        Type localVarReturnType = new TypeToken<Creative2Response>(){}.getType();
+        okhttp3.Call localVarCall = createCreativeValidateBeforeCall(accountId, createCreativeRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreativeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for createLineItem
-     * @param externalCreateLineItemModelRequest Line item details (required)
+     * @param createLineItemModelRequest Line item details (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -668,7 +794,7 @@ public class CampaignApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createLineItemCall(ExternalCreateLineItemModelRequest externalCreateLineItemModelRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call createLineItemCall(CreateLineItemModelRequest createLineItemModelRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -682,7 +808,7 @@ public class CampaignApi {
             basePath = null;
         }
 
-        Object localVarPostBody = externalCreateLineItemModelRequest;
+        Object localVarPostBody = createLineItemModelRequest;
 
         // create path and map variables
         String localVarPath = "/experimental/retail-media/line-items";
@@ -714,21 +840,21 @@ public class CampaignApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createLineItemValidateBeforeCall(ExternalCreateLineItemModelRequest externalCreateLineItemModelRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'externalCreateLineItemModelRequest' is set
-        if (externalCreateLineItemModelRequest == null) {
-            throw new ApiException("Missing the required parameter 'externalCreateLineItemModelRequest' when calling createLineItem(Async)");
+    private okhttp3.Call createLineItemValidateBeforeCall(CreateLineItemModelRequest createLineItemModelRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'createLineItemModelRequest' is set
+        if (createLineItemModelRequest == null) {
+            throw new ApiException("Missing the required parameter 'createLineItemModelRequest' when calling createLineItem(Async)");
         }
 
-        return createLineItemCall(externalCreateLineItemModelRequest, _callback);
+        return createLineItemCall(createLineItemModelRequest, _callback);
 
     }
 
     /**
      * /experimental/retail-media/line-items
-     * Create a line item. &lt;br /&gt;    Creates the line item under its parent campaign, then sets up its dynamic budgets when the campaign requires  them. If setting up the dynamic budgets fails, the request fails and the line item that was created is renamed  with a [FAILED] prefix.
-     * @param externalCreateLineItemModelRequest Line item details (required)
-     * @return LineItemResponseV2
+     * Create a line item. &lt;br /&gt;    Creates the line item under its parent campaign, then sets up its dynamic budgets when the campaign requires  them and sets its bid when a default bid is supplied, whatever the campaign type. If setting up the dynamic  budgets or the bid fails, the request fails and the line item that was created is renamed with a [FAILED]  prefix.    The request is polymorphic on &#x60;lineItemType&#x60;, which must match the type of the parent campaign and selects the  settings that apply:    - &#x60;OnsiteDisplay&#x60; accepts optional &#x60;onsiteDisplayDetails&#x60;; omitted settings take their defaults. When sent, they    must declare &#x60;onsiteDisplayBuyType&#x60;, which must match the buy type of the parent campaign; only &#x60;Auction&#x60; is    supported for now.  - &#x60;SponsoredProduct&#x60; has no settings beyond the common ones.    A missing, unknown or conflicting type is rejected with HTTP 400 before anything is created.    &#x60;&#x60;&#x60;json  {    \&quot;data\&quot;: {      \&quot;type\&quot;: \&quot;LineItem\&quot;,      \&quot;attributes\&quot;: {        \&quot;lineItemType\&quot;: \&quot;OnsiteDisplay\&quot;,        \&quot;lineItemName\&quot;: \&quot;Back-to-school display\&quot;,        \&quot;retailerId\&quot;: \&quot;12345\&quot;,        \&quot;campaignId\&quot;: \&quot;987654321\&quot;,        \&quot;onsiteDisplayDetails\&quot;: {          \&quot;onsiteDisplayBuyType\&quot;: \&quot;Auction\&quot;,          \&quot;isPaused\&quot;: false        }      }    }  }  &#x60;&#x60;&#x60;
+     * @param createLineItemModelRequest Line item details (required)
+     * @return LineItemResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -736,16 +862,16 @@ public class CampaignApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public LineItemResponseV2 createLineItem(ExternalCreateLineItemModelRequest externalCreateLineItemModelRequest) throws ApiException {
-        ApiResponse<LineItemResponseV2> localVarResp = createLineItemWithHttpInfo(externalCreateLineItemModelRequest);
+    public LineItemResponse createLineItem(CreateLineItemModelRequest createLineItemModelRequest) throws ApiException {
+        ApiResponse<LineItemResponse> localVarResp = createLineItemWithHttpInfo(createLineItemModelRequest);
         return localVarResp.getData();
     }
 
     /**
      * /experimental/retail-media/line-items
-     * Create a line item. &lt;br /&gt;    Creates the line item under its parent campaign, then sets up its dynamic budgets when the campaign requires  them. If setting up the dynamic budgets fails, the request fails and the line item that was created is renamed  with a [FAILED] prefix.
-     * @param externalCreateLineItemModelRequest Line item details (required)
-     * @return ApiResponse&lt;LineItemResponseV2&gt;
+     * Create a line item. &lt;br /&gt;    Creates the line item under its parent campaign, then sets up its dynamic budgets when the campaign requires  them and sets its bid when a default bid is supplied, whatever the campaign type. If setting up the dynamic  budgets or the bid fails, the request fails and the line item that was created is renamed with a [FAILED]  prefix.    The request is polymorphic on &#x60;lineItemType&#x60;, which must match the type of the parent campaign and selects the  settings that apply:    - &#x60;OnsiteDisplay&#x60; accepts optional &#x60;onsiteDisplayDetails&#x60;; omitted settings take their defaults. When sent, they    must declare &#x60;onsiteDisplayBuyType&#x60;, which must match the buy type of the parent campaign; only &#x60;Auction&#x60; is    supported for now.  - &#x60;SponsoredProduct&#x60; has no settings beyond the common ones.    A missing, unknown or conflicting type is rejected with HTTP 400 before anything is created.    &#x60;&#x60;&#x60;json  {    \&quot;data\&quot;: {      \&quot;type\&quot;: \&quot;LineItem\&quot;,      \&quot;attributes\&quot;: {        \&quot;lineItemType\&quot;: \&quot;OnsiteDisplay\&quot;,        \&quot;lineItemName\&quot;: \&quot;Back-to-school display\&quot;,        \&quot;retailerId\&quot;: \&quot;12345\&quot;,        \&quot;campaignId\&quot;: \&quot;987654321\&quot;,        \&quot;onsiteDisplayDetails\&quot;: {          \&quot;onsiteDisplayBuyType\&quot;: \&quot;Auction\&quot;,          \&quot;isPaused\&quot;: false        }      }    }  }  &#x60;&#x60;&#x60;
+     * @param createLineItemModelRequest Line item details (required)
+     * @return ApiResponse&lt;LineItemResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -753,16 +879,16 @@ public class CampaignApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<LineItemResponseV2> createLineItemWithHttpInfo(ExternalCreateLineItemModelRequest externalCreateLineItemModelRequest) throws ApiException {
-        okhttp3.Call localVarCall = createLineItemValidateBeforeCall(externalCreateLineItemModelRequest, null);
-        Type localVarReturnType = new TypeToken<LineItemResponseV2>(){}.getType();
+    public ApiResponse<LineItemResponse> createLineItemWithHttpInfo(CreateLineItemModelRequest createLineItemModelRequest) throws ApiException {
+        okhttp3.Call localVarCall = createLineItemValidateBeforeCall(createLineItemModelRequest, null);
+        Type localVarReturnType = new TypeToken<LineItemResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * /experimental/retail-media/line-items (asynchronously)
-     * Create a line item. &lt;br /&gt;    Creates the line item under its parent campaign, then sets up its dynamic budgets when the campaign requires  them. If setting up the dynamic budgets fails, the request fails and the line item that was created is renamed  with a [FAILED] prefix.
-     * @param externalCreateLineItemModelRequest Line item details (required)
+     * Create a line item. &lt;br /&gt;    Creates the line item under its parent campaign, then sets up its dynamic budgets when the campaign requires  them and sets its bid when a default bid is supplied, whatever the campaign type. If setting up the dynamic  budgets or the bid fails, the request fails and the line item that was created is renamed with a [FAILED]  prefix.    The request is polymorphic on &#x60;lineItemType&#x60;, which must match the type of the parent campaign and selects the  settings that apply:    - &#x60;OnsiteDisplay&#x60; accepts optional &#x60;onsiteDisplayDetails&#x60;; omitted settings take their defaults. When sent, they    must declare &#x60;onsiteDisplayBuyType&#x60;, which must match the buy type of the parent campaign; only &#x60;Auction&#x60; is    supported for now.  - &#x60;SponsoredProduct&#x60; has no settings beyond the common ones.    A missing, unknown or conflicting type is rejected with HTTP 400 before anything is created.    &#x60;&#x60;&#x60;json  {    \&quot;data\&quot;: {      \&quot;type\&quot;: \&quot;LineItem\&quot;,      \&quot;attributes\&quot;: {        \&quot;lineItemType\&quot;: \&quot;OnsiteDisplay\&quot;,        \&quot;lineItemName\&quot;: \&quot;Back-to-school display\&quot;,        \&quot;retailerId\&quot;: \&quot;12345\&quot;,        \&quot;campaignId\&quot;: \&quot;987654321\&quot;,        \&quot;onsiteDisplayDetails\&quot;: {          \&quot;onsiteDisplayBuyType\&quot;: \&quot;Auction\&quot;,          \&quot;isPaused\&quot;: false        }      }    }  }  &#x60;&#x60;&#x60;
+     * @param createLineItemModelRequest Line item details (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -772,10 +898,10 @@ public class CampaignApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createLineItemAsync(ExternalCreateLineItemModelRequest externalCreateLineItemModelRequest, final ApiCallback<LineItemResponseV2> _callback) throws ApiException {
+    public okhttp3.Call createLineItemAsync(CreateLineItemModelRequest createLineItemModelRequest, final ApiCallback<LineItemResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createLineItemValidateBeforeCall(externalCreateLineItemModelRequest, _callback);
-        Type localVarReturnType = new TypeToken<LineItemResponseV2>(){}.getType();
+        okhttp3.Call localVarCall = createLineItemValidateBeforeCall(createLineItemModelRequest, _callback);
+        Type localVarReturnType = new TypeToken<LineItemResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1697,8 +1823,10 @@ public class CampaignApi {
         return localVarCall;
     }
     /**
-     * Build call for getBiddingByLineItemId
-     * @param lineItemId The identifier of the line item whose bidding is requested. (required)
+     * Build call for getAccountCreatives
+     * @param accountId The account that owns the creatives. (required)
+     * @param limit The maximum number of creatives to return, between 1 and 500. Default: 50. (optional, default to 50)
+     * @param offset The zero-based position of the first creative to return. Default: 0. (optional, default to 0)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1708,7 +1836,7 @@ public class CampaignApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBiddingByLineItemIdCall(String lineItemId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call getAccountCreativesCall(String accountId, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1725,14 +1853,22 @@ public class CampaignApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/experimental/retail-media/line-items/{line-item-id}/bidding"
-            .replace("{" + "line-item-id" + "}", localVarApiClient.escapeString(lineItemId.toString()));
+        String localVarPath = "/experimental/retail-media/accounts/{account-id}/creatives"
+            .replace("{" + "account-id" + "}", localVarApiClient.escapeString(accountId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
         Map<String, String> localVarHeaderParams = new HashMap<String, String>();
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (offset != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("offset", offset));
+        }
 
         final String[] localVarAccepts = {
             "application/json"
@@ -1754,21 +1890,23 @@ public class CampaignApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getBiddingByLineItemIdValidateBeforeCall(String lineItemId, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'lineItemId' is set
-        if (lineItemId == null) {
-            throw new ApiException("Missing the required parameter 'lineItemId' when calling getBiddingByLineItemId(Async)");
+    private okhttp3.Call getAccountCreativesValidateBeforeCall(String accountId, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'accountId' is set
+        if (accountId == null) {
+            throw new ApiException("Missing the required parameter 'accountId' when calling getAccountCreatives(Async)");
         }
 
-        return getBiddingByLineItemIdCall(lineItemId, _callback);
+        return getAccountCreativesCall(accountId, limit, offset, _callback);
 
     }
 
     /**
-     * /experimental/retail-media/line-items/{line-item-id}/bidding
-     * Returns the Adaptive bidding configuration of a line item under an adaptive budget campaign.
-     * @param lineItemId The identifier of the line item whose bidding is requested. (required)
-     * @return LineItemBiddingResponseResponse
+     * /experimental/retail-media/accounts/{account-id}/creatives
+     * Lists the creatives of an account, one page at a time. Each creative is returned in its latest  version: the one last saved, which may not be serving yet. Newest creatives come first. Archived  creatives are not returned. To filter them, use {searchAccountCreatives}.
+     * @param accountId The account that owns the creatives. (required)
+     * @param limit The maximum number of creatives to return, between 1 and 500. Default: 50. (optional, default to 50)
+     * @param offset The zero-based position of the first creative to return. Default: 0. (optional, default to 0)
+     * @return CreativeListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -1776,16 +1914,18 @@ public class CampaignApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public LineItemBiddingResponseResponse getBiddingByLineItemId(String lineItemId) throws ApiException {
-        ApiResponse<LineItemBiddingResponseResponse> localVarResp = getBiddingByLineItemIdWithHttpInfo(lineItemId);
+    public CreativeListResponse getAccountCreatives(String accountId, Integer limit, Integer offset) throws ApiException {
+        ApiResponse<CreativeListResponse> localVarResp = getAccountCreativesWithHttpInfo(accountId, limit, offset);
         return localVarResp.getData();
     }
 
     /**
-     * /experimental/retail-media/line-items/{line-item-id}/bidding
-     * Returns the Adaptive bidding configuration of a line item under an adaptive budget campaign.
-     * @param lineItemId The identifier of the line item whose bidding is requested. (required)
-     * @return ApiResponse&lt;LineItemBiddingResponseResponse&gt;
+     * /experimental/retail-media/accounts/{account-id}/creatives
+     * Lists the creatives of an account, one page at a time. Each creative is returned in its latest  version: the one last saved, which may not be serving yet. Newest creatives come first. Archived  creatives are not returned. To filter them, use {searchAccountCreatives}.
+     * @param accountId The account that owns the creatives. (required)
+     * @param limit The maximum number of creatives to return, between 1 and 500. Default: 50. (optional, default to 50)
+     * @param offset The zero-based position of the first creative to return. Default: 0. (optional, default to 0)
+     * @return ApiResponse&lt;CreativeListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -1793,16 +1933,18 @@ public class CampaignApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<LineItemBiddingResponseResponse> getBiddingByLineItemIdWithHttpInfo(String lineItemId) throws ApiException {
-        okhttp3.Call localVarCall = getBiddingByLineItemIdValidateBeforeCall(lineItemId, null);
-        Type localVarReturnType = new TypeToken<LineItemBiddingResponseResponse>(){}.getType();
+    public ApiResponse<CreativeListResponse> getAccountCreativesWithHttpInfo(String accountId, Integer limit, Integer offset) throws ApiException {
+        okhttp3.Call localVarCall = getAccountCreativesValidateBeforeCall(accountId, limit, offset, null);
+        Type localVarReturnType = new TypeToken<CreativeListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * /experimental/retail-media/line-items/{line-item-id}/bidding (asynchronously)
-     * Returns the Adaptive bidding configuration of a line item under an adaptive budget campaign.
-     * @param lineItemId The identifier of the line item whose bidding is requested. (required)
+     * /experimental/retail-media/accounts/{account-id}/creatives (asynchronously)
+     * Lists the creatives of an account, one page at a time. Each creative is returned in its latest  version: the one last saved, which may not be serving yet. Newest creatives come first. Archived  creatives are not returned. To filter them, use {searchAccountCreatives}.
+     * @param accountId The account that owns the creatives. (required)
+     * @param limit The maximum number of creatives to return, between 1 and 500. Default: 50. (optional, default to 50)
+     * @param offset The zero-based position of the first creative to return. Default: 0. (optional, default to 0)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1812,10 +1954,10 @@ public class CampaignApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getBiddingByLineItemIdAsync(String lineItemId, final ApiCallback<LineItemBiddingResponseResponse> _callback) throws ApiException {
+    public okhttp3.Call getAccountCreativesAsync(String accountId, Integer limit, Integer offset, final ApiCallback<CreativeListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getBiddingByLineItemIdValidateBeforeCall(lineItemId, _callback);
-        Type localVarReturnType = new TypeToken<LineItemBiddingResponseResponse>(){}.getType();
+        okhttp3.Call localVarCall = getAccountCreativesValidateBeforeCall(accountId, limit, offset, _callback);
+        Type localVarReturnType = new TypeToken<CreativeListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2200,15 +2342,15 @@ public class CampaignApi {
     }
     /**
      * Build call for getCreative
-     * @param accountId External account id to retrieve creatives for (required)
-     * @param creativeId Creative to get (required)
+     * @param accountId The account that owns the creative. (required)
+     * @param creativeId The stable id of the creative. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Creatives found </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call getCreativeCall(String accountId, String creativeId, final ApiCallback _callback) throws ApiException {
@@ -2275,77 +2417,354 @@ public class CampaignApi {
 
     /**
      * /experimental/retail-media/accounts/{account-id}/creatives/{creative-id}
-     * Get the specified creative
-     * @param accountId External account id to retrieve creatives for (required)
-     * @param creativeId Creative to get (required)
-     * @return Creative2Response
+     * Fetches the latest version of a creative by its stable id: the one last saved, which may not be  serving yet. Archived creatives are returned, with the {archived} status.
+     * @param accountId The account that owns the creative. (required)
+     * @param creativeId The stable id of the creative. (required)
+     * @return CreativeResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Creatives found </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public Creative2Response getCreative(String accountId, String creativeId) throws ApiException {
-        ApiResponse<Creative2Response> localVarResp = getCreativeWithHttpInfo(accountId, creativeId);
+    public CreativeResponse getCreative(String accountId, String creativeId) throws ApiException {
+        ApiResponse<CreativeResponse> localVarResp = getCreativeWithHttpInfo(accountId, creativeId);
         return localVarResp.getData();
     }
 
     /**
      * /experimental/retail-media/accounts/{account-id}/creatives/{creative-id}
-     * Get the specified creative
-     * @param accountId External account id to retrieve creatives for (required)
-     * @param creativeId Creative to get (required)
-     * @return ApiResponse&lt;Creative2Response&gt;
+     * Fetches the latest version of a creative by its stable id: the one last saved, which may not be  serving yet. Archived creatives are returned, with the {archived} status.
+     * @param accountId The account that owns the creative. (required)
+     * @param creativeId The stable id of the creative. (required)
+     * @return ApiResponse&lt;CreativeResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Creatives found </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Creative2Response> getCreativeWithHttpInfo(String accountId, String creativeId) throws ApiException {
+    public ApiResponse<CreativeResponse> getCreativeWithHttpInfo(String accountId, String creativeId) throws ApiException {
         okhttp3.Call localVarCall = getCreativeValidateBeforeCall(accountId, creativeId, null);
-        Type localVarReturnType = new TypeToken<Creative2Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<CreativeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * /experimental/retail-media/accounts/{account-id}/creatives/{creative-id} (asynchronously)
-     * Get the specified creative
-     * @param accountId External account id to retrieve creatives for (required)
-     * @param creativeId Creative to get (required)
+     * Fetches the latest version of a creative by its stable id: the one last saved, which may not be  serving yet. Archived creatives are returned, with the {archived} status.
+     * @param accountId The account that owns the creative. (required)
+     * @param creativeId The stable id of the creative. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Creatives found </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getCreativeAsync(String accountId, String creativeId, final ApiCallback<Creative2Response> _callback) throws ApiException {
+    public okhttp3.Call getCreativeAsync(String accountId, String creativeId, final ApiCallback<CreativeResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getCreativeValidateBeforeCall(accountId, creativeId, _callback);
-        Type localVarReturnType = new TypeToken<Creative2Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<CreativeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
-     * Build call for getExternalLineItemChecks
-     * @param asApproved When true, evaluates the approved Onsite Display line item when one exists. This parameter has no effect for Sponsored Products line items. (optional, default to true)
-     * @param fields A comma-separated list of optional attributes to return: context, issues, and parameters. Fixed attributes status and systemData are always returned; requesting them produces a warning. (optional)
-     * @param lineItemId The external identifier of the line item to evaluate. (optional)
+     * Build call for getCreativePreview
+     * @param accountId The account that owns the creative. (required)
+     * @param creativeId The stable id of the creative. (required)
+     * @param platform Only return the renderings for this platform. Default: every platform. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The diagnostic report for the requested line item. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getExternalLineItemChecksCall(Boolean asApproved, String fields, String lineItemId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call getCreativePreviewCall(String accountId, String creativeId, String platform, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/experimental/retail-media/accounts/{account-id}/creatives/{creative-id}/preview"
+            .replace("{" + "account-id" + "}", localVarApiClient.escapeString(accountId.toString()))
+            .replace("{" + "creative-id" + "}", localVarApiClient.escapeString(creativeId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (platform != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("platform", platform));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth", "oauth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getCreativePreviewValidateBeforeCall(String accountId, String creativeId, String platform, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'accountId' is set
+        if (accountId == null) {
+            throw new ApiException("Missing the required parameter 'accountId' when calling getCreativePreview(Async)");
+        }
+
+        // verify the required parameter 'creativeId' is set
+        if (creativeId == null) {
+            throw new ApiException("Missing the required parameter 'creativeId' when calling getCreativePreview(Async)");
+        }
+
+        return getCreativePreviewCall(accountId, creativeId, platform, _callback);
+
+    }
+
+    /**
+     * /experimental/retail-media/accounts/{account-id}/creatives/{creative-id}/preview
+     * Renders the latest version of a creative, once per platform and size its template defines. Each  rendering is a self-contained HTML document, to display in a sandboxed iframe. Products shown are  those of the creative&#39;s line item, or sample products when it has none.
+     * @param accountId The account that owns the creative. (required)
+     * @param creativeId The stable id of the creative. (required)
+     * @param platform Only return the renderings for this platform. Default: every platform. (optional)
+     * @return CreativePreviewResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public CreativePreviewResponse getCreativePreview(String accountId, String creativeId, String platform) throws ApiException {
+        ApiResponse<CreativePreviewResponse> localVarResp = getCreativePreviewWithHttpInfo(accountId, creativeId, platform);
+        return localVarResp.getData();
+    }
+
+    /**
+     * /experimental/retail-media/accounts/{account-id}/creatives/{creative-id}/preview
+     * Renders the latest version of a creative, once per platform and size its template defines. Each  rendering is a self-contained HTML document, to display in a sandboxed iframe. Products shown are  those of the creative&#39;s line item, or sample products when it has none.
+     * @param accountId The account that owns the creative. (required)
+     * @param creativeId The stable id of the creative. (required)
+     * @param platform Only return the renderings for this platform. Default: every platform. (optional)
+     * @return ApiResponse&lt;CreativePreviewResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<CreativePreviewResponse> getCreativePreviewWithHttpInfo(String accountId, String creativeId, String platform) throws ApiException {
+        okhttp3.Call localVarCall = getCreativePreviewValidateBeforeCall(accountId, creativeId, platform, null);
+        Type localVarReturnType = new TypeToken<CreativePreviewResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * /experimental/retail-media/accounts/{account-id}/creatives/{creative-id}/preview (asynchronously)
+     * Renders the latest version of a creative, once per platform and size its template defines. Each  rendering is a self-contained HTML document, to display in a sandboxed iframe. Products shown are  those of the creative&#39;s line item, or sample products when it has none.
+     * @param accountId The account that owns the creative. (required)
+     * @param creativeId The stable id of the creative. (required)
+     * @param platform Only return the renderings for this platform. Default: every platform. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getCreativePreviewAsync(String accountId, String creativeId, String platform, final ApiCallback<CreativePreviewResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getCreativePreviewValidateBeforeCall(accountId, creativeId, platform, _callback);
+        Type localVarReturnType = new TypeToken<CreativePreviewResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getCreativeTemplate
+     * @param retailerId The id of the retailer. (required)
+     * @param templateId The id of the template, unique within the retailer. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getCreativeTemplateCall(String retailerId, String templateId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/experimental/retail-media/retailers/{retailer-id}/templates/{template-id}"
+            .replace("{" + "retailer-id" + "}", localVarApiClient.escapeString(retailerId.toString()))
+            .replace("{" + "template-id" + "}", localVarApiClient.escapeString(templateId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth", "oauth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getCreativeTemplateValidateBeforeCall(String retailerId, String templateId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'retailerId' is set
+        if (retailerId == null) {
+            throw new ApiException("Missing the required parameter 'retailerId' when calling getCreativeTemplate(Async)");
+        }
+
+        // verify the required parameter 'templateId' is set
+        if (templateId == null) {
+            throw new ApiException("Missing the required parameter 'templateId' when calling getCreativeTemplate(Async)");
+        }
+
+        return getCreativeTemplateCall(retailerId, templateId, _callback);
+
+    }
+
+    /**
+     * /experimental/retail-media/retailers/{retailer-id}/templates/{template-id}
+     * Fetches one template of a retailer, with its variables and constraints as adjusted for the retailer.
+     * @param retailerId The id of the retailer. (required)
+     * @param templateId The id of the template, unique within the retailer. (required)
+     * @return TemplateResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public TemplateResponse getCreativeTemplate(String retailerId, String templateId) throws ApiException {
+        ApiResponse<TemplateResponse> localVarResp = getCreativeTemplateWithHttpInfo(retailerId, templateId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * /experimental/retail-media/retailers/{retailer-id}/templates/{template-id}
+     * Fetches one template of a retailer, with its variables and constraints as adjusted for the retailer.
+     * @param retailerId The id of the retailer. (required)
+     * @param templateId The id of the template, unique within the retailer. (required)
+     * @return ApiResponse&lt;TemplateResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<TemplateResponse> getCreativeTemplateWithHttpInfo(String retailerId, String templateId) throws ApiException {
+        okhttp3.Call localVarCall = getCreativeTemplateValidateBeforeCall(retailerId, templateId, null);
+        Type localVarReturnType = new TypeToken<TemplateResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * /experimental/retail-media/retailers/{retailer-id}/templates/{template-id} (asynchronously)
+     * Fetches one template of a retailer, with its variables and constraints as adjusted for the retailer.
+     * @param retailerId The id of the retailer. (required)
+     * @param templateId The id of the template, unique within the retailer. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getCreativeTemplateAsync(String retailerId, String templateId, final ApiCallback<TemplateResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getCreativeTemplateValidateBeforeCall(retailerId, templateId, _callback);
+        Type localVarReturnType = new TypeToken<TemplateResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getExternalLineItemChecks
+     * @param campaignId ID of the campaign whose line items to evaluate. Do not send it with &#x60;line-item-id&#x60;. (optional)
+     * @param cursor Continuation token from the previous campaign response&#39;s &#x60;meta.cursor&#x60;. Only valid with &#x60;campaign-id&#x60;. Omit it for the first page; for subsequent pages, pass the returned value unchanged without interpreting its format. (optional)
+     * @param fields Comma-separated optional attributes to return: &#x60;context&#x60;, &#x60;issues&#x60;, and &#x60;parameters&#x60;. When omitted, all three are returned. &#x60;status&#x60; and &#x60;systemData&#x60; are always returned; requesting them produces an &#x60;invalid-fields&#x60; warning. (optional)
+     * @param limit Maximum results in a campaign page. Applies only to &#x60;campaign-id&#x60; requests. Accepts values from &#x60;1&#x60; to &#x60;25&#x60; and defaults to &#x60;25&#x60;. (optional, default to 25)
+     * @param lineItemId ID of the line item to evaluate. Do not send it with &#x60;campaign-id&#x60;. (optional)
+     * @param useApprovedTargeting When &#x60;true&#x60; (default), this checks the line item&#39;s approved targeting. When &#x60;false&#x60;, it checks the targeting changes awaiting approval. (optional, default to true)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Diagnostic results for a single line item or a page of line items in a campaign. Campaign responses include pagination metadata and navigation links and may return empty data. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getExternalLineItemChecksCall(String campaignId, String cursor, String fields, Integer limit, String lineItemId, Boolean useApprovedTargeting, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2370,16 +2789,28 @@ public class CampaignApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        if (asApproved != null) {
-            localVarQueryParams.addAll(localVarApiClient.parameterToPair("as-approved", asApproved));
+        if (campaignId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("campaign-id", campaignId));
+        }
+
+        if (cursor != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("cursor", cursor));
         }
 
         if (fields != null) {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("fields", fields));
         }
 
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
         if (lineItemId != null) {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("line-item-id", lineItemId));
+        }
+
+        if (useApprovedTargeting != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("use-approved-targeting", useApprovedTargeting));
         }
 
         final String[] localVarAccepts = {
@@ -2402,69 +2833,78 @@ public class CampaignApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getExternalLineItemChecksValidateBeforeCall(Boolean asApproved, String fields, String lineItemId, final ApiCallback _callback) throws ApiException {
-        return getExternalLineItemChecksCall(asApproved, fields, lineItemId, _callback);
+    private okhttp3.Call getExternalLineItemChecksValidateBeforeCall(String campaignId, String cursor, String fields, Integer limit, String lineItemId, Boolean useApprovedTargeting, final ApiCallback _callback) throws ApiException {
+        return getExternalLineItemChecksCall(campaignId, cursor, fields, limit, lineItemId, useApprovedTargeting, _callback);
 
     }
 
     /**
      * /experimental/retail-media/diagnostics/line-item-checks
-     * Retrieve external diagnostics for a line item &lt;br /&gt; Retrieves a diagnostic report for a line item accessible to the caller.
-     * @param asApproved When true, evaluates the approved Onsite Display line item when one exists. This parameter has no effect for Sponsored Products line items. (optional, default to true)
-     * @param fields A comma-separated list of optional attributes to return: context, issues, and parameters. Fixed attributes status and systemData are always returned; requesting them produces a warning. (optional)
-     * @param lineItemId The external identifier of the line item to evaluate. (optional)
-     * @return LineItemCheckCollectionResponse
+     * Diagnose line item configuration for a single line item or campaign &lt;br /&gt; Returns diagnostic results for one line item or a page of a campaign&#39;s line items accessible to the caller. Supply exactly one of &#x60;line-item-id&#x60; or &#x60;campaign-id&#x60;.
+     * @param campaignId ID of the campaign whose line items to evaluate. Do not send it with &#x60;line-item-id&#x60;. (optional)
+     * @param cursor Continuation token from the previous campaign response&#39;s &#x60;meta.cursor&#x60;. Only valid with &#x60;campaign-id&#x60;. Omit it for the first page; for subsequent pages, pass the returned value unchanged without interpreting its format. (optional)
+     * @param fields Comma-separated optional attributes to return: &#x60;context&#x60;, &#x60;issues&#x60;, and &#x60;parameters&#x60;. When omitted, all three are returned. &#x60;status&#x60; and &#x60;systemData&#x60; are always returned; requesting them produces an &#x60;invalid-fields&#x60; warning. (optional)
+     * @param limit Maximum results in a campaign page. Applies only to &#x60;campaign-id&#x60; requests. Accepts values from &#x60;1&#x60; to &#x60;25&#x60; and defaults to &#x60;25&#x60;. (optional, default to 25)
+     * @param lineItemId ID of the line item to evaluate. Do not send it with &#x60;campaign-id&#x60;. (optional)
+     * @param useApprovedTargeting When &#x60;true&#x60; (default), this checks the line item&#39;s approved targeting. When &#x60;false&#x60;, it checks the targeting changes awaiting approval. (optional, default to true)
+     * @return GetLineItemCheckListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The diagnostic report for the requested line item. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Diagnostic results for a single line item or a page of line items in a campaign. Campaign responses include pagination metadata and navigation links and may return empty data. </td><td>  -  </td></tr>
      </table>
      */
-    public LineItemCheckCollectionResponse getExternalLineItemChecks(Boolean asApproved, String fields, String lineItemId) throws ApiException {
-        ApiResponse<LineItemCheckCollectionResponse> localVarResp = getExternalLineItemChecksWithHttpInfo(asApproved, fields, lineItemId);
+    public GetLineItemCheckListResponse getExternalLineItemChecks(String campaignId, String cursor, String fields, Integer limit, String lineItemId, Boolean useApprovedTargeting) throws ApiException {
+        ApiResponse<GetLineItemCheckListResponse> localVarResp = getExternalLineItemChecksWithHttpInfo(campaignId, cursor, fields, limit, lineItemId, useApprovedTargeting);
         return localVarResp.getData();
     }
 
     /**
      * /experimental/retail-media/diagnostics/line-item-checks
-     * Retrieve external diagnostics for a line item &lt;br /&gt; Retrieves a diagnostic report for a line item accessible to the caller.
-     * @param asApproved When true, evaluates the approved Onsite Display line item when one exists. This parameter has no effect for Sponsored Products line items. (optional, default to true)
-     * @param fields A comma-separated list of optional attributes to return: context, issues, and parameters. Fixed attributes status and systemData are always returned; requesting them produces a warning. (optional)
-     * @param lineItemId The external identifier of the line item to evaluate. (optional)
-     * @return ApiResponse&lt;LineItemCheckCollectionResponse&gt;
+     * Diagnose line item configuration for a single line item or campaign &lt;br /&gt; Returns diagnostic results for one line item or a page of a campaign&#39;s line items accessible to the caller. Supply exactly one of &#x60;line-item-id&#x60; or &#x60;campaign-id&#x60;.
+     * @param campaignId ID of the campaign whose line items to evaluate. Do not send it with &#x60;line-item-id&#x60;. (optional)
+     * @param cursor Continuation token from the previous campaign response&#39;s &#x60;meta.cursor&#x60;. Only valid with &#x60;campaign-id&#x60;. Omit it for the first page; for subsequent pages, pass the returned value unchanged without interpreting its format. (optional)
+     * @param fields Comma-separated optional attributes to return: &#x60;context&#x60;, &#x60;issues&#x60;, and &#x60;parameters&#x60;. When omitted, all three are returned. &#x60;status&#x60; and &#x60;systemData&#x60; are always returned; requesting them produces an &#x60;invalid-fields&#x60; warning. (optional)
+     * @param limit Maximum results in a campaign page. Applies only to &#x60;campaign-id&#x60; requests. Accepts values from &#x60;1&#x60; to &#x60;25&#x60; and defaults to &#x60;25&#x60;. (optional, default to 25)
+     * @param lineItemId ID of the line item to evaluate. Do not send it with &#x60;campaign-id&#x60;. (optional)
+     * @param useApprovedTargeting When &#x60;true&#x60; (default), this checks the line item&#39;s approved targeting. When &#x60;false&#x60;, it checks the targeting changes awaiting approval. (optional, default to true)
+     * @return ApiResponse&lt;GetLineItemCheckListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The diagnostic report for the requested line item. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Diagnostic results for a single line item or a page of line items in a campaign. Campaign responses include pagination metadata and navigation links and may return empty data. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<LineItemCheckCollectionResponse> getExternalLineItemChecksWithHttpInfo(Boolean asApproved, String fields, String lineItemId) throws ApiException {
-        okhttp3.Call localVarCall = getExternalLineItemChecksValidateBeforeCall(asApproved, fields, lineItemId, null);
-        Type localVarReturnType = new TypeToken<LineItemCheckCollectionResponse>(){}.getType();
+    public ApiResponse<GetLineItemCheckListResponse> getExternalLineItemChecksWithHttpInfo(String campaignId, String cursor, String fields, Integer limit, String lineItemId, Boolean useApprovedTargeting) throws ApiException {
+        okhttp3.Call localVarCall = getExternalLineItemChecksValidateBeforeCall(campaignId, cursor, fields, limit, lineItemId, useApprovedTargeting, null);
+        Type localVarReturnType = new TypeToken<GetLineItemCheckListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * /experimental/retail-media/diagnostics/line-item-checks (asynchronously)
-     * Retrieve external diagnostics for a line item &lt;br /&gt; Retrieves a diagnostic report for a line item accessible to the caller.
-     * @param asApproved When true, evaluates the approved Onsite Display line item when one exists. This parameter has no effect for Sponsored Products line items. (optional, default to true)
-     * @param fields A comma-separated list of optional attributes to return: context, issues, and parameters. Fixed attributes status and systemData are always returned; requesting them produces a warning. (optional)
-     * @param lineItemId The external identifier of the line item to evaluate. (optional)
+     * Diagnose line item configuration for a single line item or campaign &lt;br /&gt; Returns diagnostic results for one line item or a page of a campaign&#39;s line items accessible to the caller. Supply exactly one of &#x60;line-item-id&#x60; or &#x60;campaign-id&#x60;.
+     * @param campaignId ID of the campaign whose line items to evaluate. Do not send it with &#x60;line-item-id&#x60;. (optional)
+     * @param cursor Continuation token from the previous campaign response&#39;s &#x60;meta.cursor&#x60;. Only valid with &#x60;campaign-id&#x60;. Omit it for the first page; for subsequent pages, pass the returned value unchanged without interpreting its format. (optional)
+     * @param fields Comma-separated optional attributes to return: &#x60;context&#x60;, &#x60;issues&#x60;, and &#x60;parameters&#x60;. When omitted, all three are returned. &#x60;status&#x60; and &#x60;systemData&#x60; are always returned; requesting them produces an &#x60;invalid-fields&#x60; warning. (optional)
+     * @param limit Maximum results in a campaign page. Applies only to &#x60;campaign-id&#x60; requests. Accepts values from &#x60;1&#x60; to &#x60;25&#x60; and defaults to &#x60;25&#x60;. (optional, default to 25)
+     * @param lineItemId ID of the line item to evaluate. Do not send it with &#x60;campaign-id&#x60;. (optional)
+     * @param useApprovedTargeting When &#x60;true&#x60; (default), this checks the line item&#39;s approved targeting. When &#x60;false&#x60;, it checks the targeting changes awaiting approval. (optional, default to true)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The diagnostic report for the requested line item. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Diagnostic results for a single line item or a page of line items in a campaign. Campaign responses include pagination metadata and navigation links and may return empty data. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getExternalLineItemChecksAsync(Boolean asApproved, String fields, String lineItemId, final ApiCallback<LineItemCheckCollectionResponse> _callback) throws ApiException {
+    public okhttp3.Call getExternalLineItemChecksAsync(String campaignId, String cursor, String fields, Integer limit, String lineItemId, Boolean useApprovedTargeting, final ApiCallback<GetLineItemCheckListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getExternalLineItemChecksValidateBeforeCall(asApproved, fields, lineItemId, _callback);
-        Type localVarReturnType = new TypeToken<LineItemCheckCollectionResponse>(){}.getType();
+        okhttp3.Call localVarCall = getExternalLineItemChecksValidateBeforeCall(campaignId, cursor, fields, limit, lineItemId, useApprovedTargeting, _callback);
+        Type localVarReturnType = new TypeToken<GetLineItemCheckListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2715,6 +3155,268 @@ public class CampaignApi {
         return localVarCall;
     }
     /**
+     * Build call for getRetailerCreativeTemplates
+     * @param retailerId The id of the retailer. (required)
+     * @param limit The maximum number of templates to return, between 1 and 500. Default: 50. (optional, default to 50)
+     * @param offset The zero-based position of the first template to return. Default: 0. (optional, default to 0)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getRetailerCreativeTemplatesCall(String retailerId, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/experimental/retail-media/retailers/{retailer-id}/templates"
+            .replace("{" + "retailer-id" + "}", localVarApiClient.escapeString(retailerId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (offset != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("offset", offset));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth", "oauth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getRetailerCreativeTemplatesValidateBeforeCall(String retailerId, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'retailerId' is set
+        if (retailerId == null) {
+            throw new ApiException("Missing the required parameter 'retailerId' when calling getRetailerCreativeTemplates(Async)");
+        }
+
+        return getRetailerCreativeTemplatesCall(retailerId, limit, offset, _callback);
+
+    }
+
+    /**
+     * /experimental/retail-media/retailers/{retailer-id}/templates
+     * Lists the templates a retailer offers, ordered by id, with their variables and constraints as adjusted for the retailer, one page at a time.
+     * @param retailerId The id of the retailer. (required)
+     * @param limit The maximum number of templates to return, between 1 and 500. Default: 50. (optional, default to 50)
+     * @param offset The zero-based position of the first template to return. Default: 0. (optional, default to 0)
+     * @return TemplateListResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public TemplateListResponse getRetailerCreativeTemplates(String retailerId, Integer limit, Integer offset) throws ApiException {
+        ApiResponse<TemplateListResponse> localVarResp = getRetailerCreativeTemplatesWithHttpInfo(retailerId, limit, offset);
+        return localVarResp.getData();
+    }
+
+    /**
+     * /experimental/retail-media/retailers/{retailer-id}/templates
+     * Lists the templates a retailer offers, ordered by id, with their variables and constraints as adjusted for the retailer, one page at a time.
+     * @param retailerId The id of the retailer. (required)
+     * @param limit The maximum number of templates to return, between 1 and 500. Default: 50. (optional, default to 50)
+     * @param offset The zero-based position of the first template to return. Default: 0. (optional, default to 0)
+     * @return ApiResponse&lt;TemplateListResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<TemplateListResponse> getRetailerCreativeTemplatesWithHttpInfo(String retailerId, Integer limit, Integer offset) throws ApiException {
+        okhttp3.Call localVarCall = getRetailerCreativeTemplatesValidateBeforeCall(retailerId, limit, offset, null);
+        Type localVarReturnType = new TypeToken<TemplateListResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * /experimental/retail-media/retailers/{retailer-id}/templates (asynchronously)
+     * Lists the templates a retailer offers, ordered by id, with their variables and constraints as adjusted for the retailer, one page at a time.
+     * @param retailerId The id of the retailer. (required)
+     * @param limit The maximum number of templates to return, between 1 and 500. Default: 50. (optional, default to 50)
+     * @param offset The zero-based position of the first template to return. Default: 0. (optional, default to 0)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getRetailerCreativeTemplatesAsync(String retailerId, Integer limit, Integer offset, final ApiCallback<TemplateListResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getRetailerCreativeTemplatesValidateBeforeCall(retailerId, limit, offset, _callback);
+        Type localVarReturnType = new TypeToken<TemplateListResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getTargetingConfigurationByLineItemId
+     * @param lineItemId The external ID of the line item. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getTargetingConfigurationByLineItemIdCall(String lineItemId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/experimental/retail-media/line-items/{line-item-id}/targeting-configuration"
+            .replace("{" + "line-item-id" + "}", localVarApiClient.escapeString(lineItemId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth", "oauth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getTargetingConfigurationByLineItemIdValidateBeforeCall(String lineItemId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'lineItemId' is set
+        if (lineItemId == null) {
+            throw new ApiException("Missing the required parameter 'lineItemId' when calling getTargetingConfigurationByLineItemId(Async)");
+        }
+
+        return getTargetingConfigurationByLineItemIdCall(lineItemId, _callback);
+
+    }
+
+    /**
+     * /experimental/retail-media/line-items/{line-item-id}/targeting-configuration
+     * Retrieves a line item&#39;s targeting configuration. &lt;br /&gt; Returns the line item&#39;s targeting configuration.
+     * @param lineItemId The external ID of the line item. (required)
+     * @return TargetingConfigurationResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public TargetingConfigurationResponse getTargetingConfigurationByLineItemId(String lineItemId) throws ApiException {
+        ApiResponse<TargetingConfigurationResponse> localVarResp = getTargetingConfigurationByLineItemIdWithHttpInfo(lineItemId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * /experimental/retail-media/line-items/{line-item-id}/targeting-configuration
+     * Retrieves a line item&#39;s targeting configuration. &lt;br /&gt; Returns the line item&#39;s targeting configuration.
+     * @param lineItemId The external ID of the line item. (required)
+     * @return ApiResponse&lt;TargetingConfigurationResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<TargetingConfigurationResponse> getTargetingConfigurationByLineItemIdWithHttpInfo(String lineItemId) throws ApiException {
+        okhttp3.Call localVarCall = getTargetingConfigurationByLineItemIdValidateBeforeCall(lineItemId, null);
+        Type localVarReturnType = new TypeToken<TargetingConfigurationResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * /experimental/retail-media/line-items/{line-item-id}/targeting-configuration (asynchronously)
+     * Retrieves a line item&#39;s targeting configuration. &lt;br /&gt; Returns the line item&#39;s targeting configuration.
+     * @param lineItemId The external ID of the line item. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getTargetingConfigurationByLineItemIdAsync(String lineItemId, final ApiCallback<TargetingConfigurationResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getTargetingConfigurationByLineItemIdValidateBeforeCall(lineItemId, _callback);
+        Type localVarReturnType = new TypeToken<TargetingConfigurationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for getTargetsByLineItemId
      * @param lineItemId Unique identifier of the Line Item for which targets will be fetched (required)
      * @param limit The number of elements to be returned. Defaults to 500. (optional, default to 500)
@@ -2923,9 +3625,9 @@ public class CampaignApi {
 
     /**
      * /experimental/retail-media/line-items/demand-search
-     * Search line items of demand accounts. &lt;br /&gt;    Search line items accessible from demand accounts.
+     * Search line items of demand accounts. &lt;br /&gt;    Search line items accessible from demand accounts.    IDs that cannot be matched contribute no results. If you supply campaign or line item IDs, a result must match at least one ID from either list.
      * @param demandSearchRequest Search criteria and pagination. (required)
-     * @return LineItemListResponseWithPagination
+     * @return DemandAccountLineItemsListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -2933,16 +3635,16 @@ public class CampaignApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public LineItemListResponseWithPagination lineItemsDemandSearch(DemandSearchRequest demandSearchRequest) throws ApiException {
-        ApiResponse<LineItemListResponseWithPagination> localVarResp = lineItemsDemandSearchWithHttpInfo(demandSearchRequest);
+    public DemandAccountLineItemsListResponse lineItemsDemandSearch(DemandSearchRequest demandSearchRequest) throws ApiException {
+        ApiResponse<DemandAccountLineItemsListResponse> localVarResp = lineItemsDemandSearchWithHttpInfo(demandSearchRequest);
         return localVarResp.getData();
     }
 
     /**
      * /experimental/retail-media/line-items/demand-search
-     * Search line items of demand accounts. &lt;br /&gt;    Search line items accessible from demand accounts.
+     * Search line items of demand accounts. &lt;br /&gt;    Search line items accessible from demand accounts.    IDs that cannot be matched contribute no results. If you supply campaign or line item IDs, a result must match at least one ID from either list.
      * @param demandSearchRequest Search criteria and pagination. (required)
-     * @return ApiResponse&lt;LineItemListResponseWithPagination&gt;
+     * @return ApiResponse&lt;DemandAccountLineItemsListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -2950,15 +3652,15 @@ public class CampaignApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<LineItemListResponseWithPagination> lineItemsDemandSearchWithHttpInfo(DemandSearchRequest demandSearchRequest) throws ApiException {
+    public ApiResponse<DemandAccountLineItemsListResponse> lineItemsDemandSearchWithHttpInfo(DemandSearchRequest demandSearchRequest) throws ApiException {
         okhttp3.Call localVarCall = lineItemsDemandSearchValidateBeforeCall(demandSearchRequest, null);
-        Type localVarReturnType = new TypeToken<LineItemListResponseWithPagination>(){}.getType();
+        Type localVarReturnType = new TypeToken<DemandAccountLineItemsListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * /experimental/retail-media/line-items/demand-search (asynchronously)
-     * Search line items of demand accounts. &lt;br /&gt;    Search line items accessible from demand accounts.
+     * Search line items of demand accounts. &lt;br /&gt;    Search line items accessible from demand accounts.    IDs that cannot be matched contribute no results. If you supply campaign or line item IDs, a result must match at least one ID from either list.
      * @param demandSearchRequest Search criteria and pagination. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2969,10 +3671,10 @@ public class CampaignApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call lineItemsDemandSearchAsync(DemandSearchRequest demandSearchRequest, final ApiCallback<LineItemListResponseWithPagination> _callback) throws ApiException {
+    public okhttp3.Call lineItemsDemandSearchAsync(DemandSearchRequest demandSearchRequest, final ApiCallback<DemandAccountLineItemsListResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = lineItemsDemandSearchValidateBeforeCall(demandSearchRequest, _callback);
-        Type localVarReturnType = new TypeToken<LineItemListResponseWithPagination>(){}.getType();
+        Type localVarReturnType = new TypeToken<DemandAccountLineItemsListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -3046,9 +3748,9 @@ public class CampaignApi {
 
     /**
      * /experimental/retail-media/line-items/supply-search
-     * Search line items of a supply account. &lt;br /&gt;    Search line items accessible from a supply account and its retailers.
+     * Search line items of a supply account. &lt;br /&gt;    Search line items accessible from a supply account and its retailers.    IDs that cannot be matched contribute no results. If you supply campaign or line item IDs, a result must match at least one ID from either list.
      * @param supplySearchRequest Search criteria and pagination. (required)
-     * @return LineItemListResponseWithPagination
+     * @return SupplyAccountLineItemsListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -3056,16 +3758,16 @@ public class CampaignApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public LineItemListResponseWithPagination lineItemsSupplySearch(SupplySearchRequest supplySearchRequest) throws ApiException {
-        ApiResponse<LineItemListResponseWithPagination> localVarResp = lineItemsSupplySearchWithHttpInfo(supplySearchRequest);
+    public SupplyAccountLineItemsListResponse lineItemsSupplySearch(SupplySearchRequest supplySearchRequest) throws ApiException {
+        ApiResponse<SupplyAccountLineItemsListResponse> localVarResp = lineItemsSupplySearchWithHttpInfo(supplySearchRequest);
         return localVarResp.getData();
     }
 
     /**
      * /experimental/retail-media/line-items/supply-search
-     * Search line items of a supply account. &lt;br /&gt;    Search line items accessible from a supply account and its retailers.
+     * Search line items of a supply account. &lt;br /&gt;    Search line items accessible from a supply account and its retailers.    IDs that cannot be matched contribute no results. If you supply campaign or line item IDs, a result must match at least one ID from either list.
      * @param supplySearchRequest Search criteria and pagination. (required)
-     * @return ApiResponse&lt;LineItemListResponseWithPagination&gt;
+     * @return ApiResponse&lt;SupplyAccountLineItemsListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -3073,15 +3775,15 @@ public class CampaignApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<LineItemListResponseWithPagination> lineItemsSupplySearchWithHttpInfo(SupplySearchRequest supplySearchRequest) throws ApiException {
+    public ApiResponse<SupplyAccountLineItemsListResponse> lineItemsSupplySearchWithHttpInfo(SupplySearchRequest supplySearchRequest) throws ApiException {
         okhttp3.Call localVarCall = lineItemsSupplySearchValidateBeforeCall(supplySearchRequest, null);
-        Type localVarReturnType = new TypeToken<LineItemListResponseWithPagination>(){}.getType();
+        Type localVarReturnType = new TypeToken<SupplyAccountLineItemsListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * /experimental/retail-media/line-items/supply-search (asynchronously)
-     * Search line items of a supply account. &lt;br /&gt;    Search line items accessible from a supply account and its retailers.
+     * Search line items of a supply account. &lt;br /&gt;    Search line items accessible from a supply account and its retailers.    IDs that cannot be matched contribute no results. If you supply campaign or line item IDs, a result must match at least one ID from either list.
      * @param supplySearchRequest Search criteria and pagination. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -3092,10 +3794,10 @@ public class CampaignApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call lineItemsSupplySearchAsync(SupplySearchRequest supplySearchRequest, final ApiCallback<LineItemListResponseWithPagination> _callback) throws ApiException {
+    public okhttp3.Call lineItemsSupplySearchAsync(SupplySearchRequest supplySearchRequest, final ApiCallback<SupplyAccountLineItemsListResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = lineItemsSupplySearchValidateBeforeCall(supplySearchRequest, _callback);
-        Type localVarReturnType = new TypeToken<LineItemListResponseWithPagination>(){}.getType();
+        Type localVarReturnType = new TypeToken<SupplyAccountLineItemsListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -3104,8 +3806,8 @@ public class CampaignApi {
      * @param accountId External opaque identifier of the advertiser account whose change history is requested. (required)
      * @param campaignIds When provided, only changes for these external opaque campaign identifiers are returned. Entries for campaigns outside the caller&#39;s account access are excluded without revealing whether the campaign exists. Omission is equivalent to an empty array.  (optional)
      * @param endTime Inclusive upper bound on change time, in UTC (ISO-8601 date-time). Defaults to the request time when omitted. (optional)
-     * @param entityTypes Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  (optional)
-     * @param eventTypes Restrict results to specific change-event types (see &#x60;eventType&#x60;). When omitted, all supported event types may be returned. Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  (optional)
+     * @param entityTypes Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Matching is case-insensitive. Common values include &#x60;campaign&#x60;, &#x60;lineItem&#x60;, &#x60;creative&#x60;, &#x60;audience&#x60; and &#x60;audienceSegment&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. Omission is equivalent to an empty array.  (optional)
+     * @param eventTypes Restrict results to specific change-event types (see &#x60;eventType&#x60;). Values have the form &#x60;&lt;entityType&gt;&lt;Action&gt;&#x60;; matching is case-insensitive. Common values include &#x60;campaignCreated&#x60;, &#x60;campaignUpdated&#x60;, &#x60;campaignDeleted&#x60;, &#x60;lineItemCreated&#x60;, &#x60;lineItemUpdated&#x60;, &#x60;lineItemPaused&#x60;, &#x60;lineItemUnpaused&#x60;, &#x60;creativeCreated&#x60;, &#x60;creativeModified&#x60;, &#x60;audienceCreated&#x60; and &#x60;audienceUpdated&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. When omitted, all supported event types may be returned. Omission is equivalent to an empty array.  (optional)
      * @param limit Maximum number of change-history entries to return in a single page. (optional, default to 25)
      * @param lineItemIds When provided, only changes for these external opaque line-item identifiers are returned. Entries for line items outside the caller&#39;s account access are excluded without revealing whether the line item exists. Omission is equivalent to an empty array.  (optional)
      * @param offset Zero-based index of the first change-history entry to return. The sum of offset and limit must not exceed 10000; narrow the time range to page through more history. (optional, default to 0)
@@ -3209,12 +3911,12 @@ public class CampaignApi {
 
     /**
      * /experimental/retail-media/accounts/{account-id}/change-history-entries
-     * Returns a paginated collection of changes to Retail Media objects under the requested account. Use &#x60;event-types&#x60; and &#x60;entity-types&#x60; to narrow the results.  Requests for inaccessible or unknown accounts return &#x60;403&#x60;. Changes outside the caller&#39;s access are omitted. Actor information is limited to role labels; user identifiers are not returned.  Results are returned in descending order by &#x60;occurredAt&#x60;. The relative order of entries with identical &#x60;occurredAt&#x60; values is unspecified.  Additional &#x60;eventType&#x60;, entity &#x60;type&#x60;, and change &#x60;field&#x60; values may be returned. Clients must tolerate values they do not recognize. 
+     * Returns a paginated collection of changes to Retail Media objects under the requested account. Use &#x60;event-types&#x60; and &#x60;entity-types&#x60; to narrow the results.  Query parameters are validated before access is checked, so an invalid request returns &#x60;400&#x60; even for an inaccessible account. Otherwise, requests for inaccessible or unknown accounts return &#x60;403&#x60;. Changes outside the caller&#39;s access are omitted. Actor information is limited to role labels; user identifiers are not returned.  Results are returned in descending order by &#x60;occurredAt&#x60;. The relative order of entries with identical &#x60;occurredAt&#x60; values is unspecified.  Additional &#x60;eventType&#x60;, entity &#x60;type&#x60;, and change &#x60;field&#x60; values may be returned. Clients must tolerate values they do not recognize. 
      * @param accountId External opaque identifier of the advertiser account whose change history is requested. (required)
      * @param campaignIds When provided, only changes for these external opaque campaign identifiers are returned. Entries for campaigns outside the caller&#39;s account access are excluded without revealing whether the campaign exists. Omission is equivalent to an empty array.  (optional)
      * @param endTime Inclusive upper bound on change time, in UTC (ISO-8601 date-time). Defaults to the request time when omitted. (optional)
-     * @param entityTypes Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  (optional)
-     * @param eventTypes Restrict results to specific change-event types (see &#x60;eventType&#x60;). When omitted, all supported event types may be returned. Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  (optional)
+     * @param entityTypes Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Matching is case-insensitive. Common values include &#x60;campaign&#x60;, &#x60;lineItem&#x60;, &#x60;creative&#x60;, &#x60;audience&#x60; and &#x60;audienceSegment&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. Omission is equivalent to an empty array.  (optional)
+     * @param eventTypes Restrict results to specific change-event types (see &#x60;eventType&#x60;). Values have the form &#x60;&lt;entityType&gt;&lt;Action&gt;&#x60;; matching is case-insensitive. Common values include &#x60;campaignCreated&#x60;, &#x60;campaignUpdated&#x60;, &#x60;campaignDeleted&#x60;, &#x60;lineItemCreated&#x60;, &#x60;lineItemUpdated&#x60;, &#x60;lineItemPaused&#x60;, &#x60;lineItemUnpaused&#x60;, &#x60;creativeCreated&#x60;, &#x60;creativeModified&#x60;, &#x60;audienceCreated&#x60; and &#x60;audienceUpdated&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. When omitted, all supported event types may be returned. Omission is equivalent to an empty array.  (optional)
      * @param limit Maximum number of change-history entries to return in a single page. (optional, default to 25)
      * @param lineItemIds When provided, only changes for these external opaque line-item identifiers are returned. Entries for line items outside the caller&#39;s account access are excluded without revealing whether the line item exists. Omission is equivalent to an empty array.  (optional)
      * @param offset Zero-based index of the first change-history entry to return. The sum of offset and limit must not exceed 10000; narrow the time range to page through more history. (optional, default to 0)
@@ -3234,12 +3936,12 @@ public class CampaignApi {
 
     /**
      * /experimental/retail-media/accounts/{account-id}/change-history-entries
-     * Returns a paginated collection of changes to Retail Media objects under the requested account. Use &#x60;event-types&#x60; and &#x60;entity-types&#x60; to narrow the results.  Requests for inaccessible or unknown accounts return &#x60;403&#x60;. Changes outside the caller&#39;s access are omitted. Actor information is limited to role labels; user identifiers are not returned.  Results are returned in descending order by &#x60;occurredAt&#x60;. The relative order of entries with identical &#x60;occurredAt&#x60; values is unspecified.  Additional &#x60;eventType&#x60;, entity &#x60;type&#x60;, and change &#x60;field&#x60; values may be returned. Clients must tolerate values they do not recognize. 
+     * Returns a paginated collection of changes to Retail Media objects under the requested account. Use &#x60;event-types&#x60; and &#x60;entity-types&#x60; to narrow the results.  Query parameters are validated before access is checked, so an invalid request returns &#x60;400&#x60; even for an inaccessible account. Otherwise, requests for inaccessible or unknown accounts return &#x60;403&#x60;. Changes outside the caller&#39;s access are omitted. Actor information is limited to role labels; user identifiers are not returned.  Results are returned in descending order by &#x60;occurredAt&#x60;. The relative order of entries with identical &#x60;occurredAt&#x60; values is unspecified.  Additional &#x60;eventType&#x60;, entity &#x60;type&#x60;, and change &#x60;field&#x60; values may be returned. Clients must tolerate values they do not recognize. 
      * @param accountId External opaque identifier of the advertiser account whose change history is requested. (required)
      * @param campaignIds When provided, only changes for these external opaque campaign identifiers are returned. Entries for campaigns outside the caller&#39;s account access are excluded without revealing whether the campaign exists. Omission is equivalent to an empty array.  (optional)
      * @param endTime Inclusive upper bound on change time, in UTC (ISO-8601 date-time). Defaults to the request time when omitted. (optional)
-     * @param entityTypes Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  (optional)
-     * @param eventTypes Restrict results to specific change-event types (see &#x60;eventType&#x60;). When omitted, all supported event types may be returned. Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  (optional)
+     * @param entityTypes Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Matching is case-insensitive. Common values include &#x60;campaign&#x60;, &#x60;lineItem&#x60;, &#x60;creative&#x60;, &#x60;audience&#x60; and &#x60;audienceSegment&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. Omission is equivalent to an empty array.  (optional)
+     * @param eventTypes Restrict results to specific change-event types (see &#x60;eventType&#x60;). Values have the form &#x60;&lt;entityType&gt;&lt;Action&gt;&#x60;; matching is case-insensitive. Common values include &#x60;campaignCreated&#x60;, &#x60;campaignUpdated&#x60;, &#x60;campaignDeleted&#x60;, &#x60;lineItemCreated&#x60;, &#x60;lineItemUpdated&#x60;, &#x60;lineItemPaused&#x60;, &#x60;lineItemUnpaused&#x60;, &#x60;creativeCreated&#x60;, &#x60;creativeModified&#x60;, &#x60;audienceCreated&#x60; and &#x60;audienceUpdated&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. When omitted, all supported event types may be returned. Omission is equivalent to an empty array.  (optional)
      * @param limit Maximum number of change-history entries to return in a single page. (optional, default to 25)
      * @param lineItemIds When provided, only changes for these external opaque line-item identifiers are returned. Entries for line items outside the caller&#39;s account access are excluded without revealing whether the line item exists. Omission is equivalent to an empty array.  (optional)
      * @param offset Zero-based index of the first change-history entry to return. The sum of offset and limit must not exceed 10000; narrow the time range to page through more history. (optional, default to 0)
@@ -3260,12 +3962,12 @@ public class CampaignApi {
 
     /**
      * /experimental/retail-media/accounts/{account-id}/change-history-entries (asynchronously)
-     * Returns a paginated collection of changes to Retail Media objects under the requested account. Use &#x60;event-types&#x60; and &#x60;entity-types&#x60; to narrow the results.  Requests for inaccessible or unknown accounts return &#x60;403&#x60;. Changes outside the caller&#39;s access are omitted. Actor information is limited to role labels; user identifiers are not returned.  Results are returned in descending order by &#x60;occurredAt&#x60;. The relative order of entries with identical &#x60;occurredAt&#x60; values is unspecified.  Additional &#x60;eventType&#x60;, entity &#x60;type&#x60;, and change &#x60;field&#x60; values may be returned. Clients must tolerate values they do not recognize. 
+     * Returns a paginated collection of changes to Retail Media objects under the requested account. Use &#x60;event-types&#x60; and &#x60;entity-types&#x60; to narrow the results.  Query parameters are validated before access is checked, so an invalid request returns &#x60;400&#x60; even for an inaccessible account. Otherwise, requests for inaccessible or unknown accounts return &#x60;403&#x60;. Changes outside the caller&#39;s access are omitted. Actor information is limited to role labels; user identifiers are not returned.  Results are returned in descending order by &#x60;occurredAt&#x60;. The relative order of entries with identical &#x60;occurredAt&#x60; values is unspecified.  Additional &#x60;eventType&#x60;, entity &#x60;type&#x60;, and change &#x60;field&#x60; values may be returned. Clients must tolerate values they do not recognize. 
      * @param accountId External opaque identifier of the advertiser account whose change history is requested. (required)
      * @param campaignIds When provided, only changes for these external opaque campaign identifiers are returned. Entries for campaigns outside the caller&#39;s account access are excluded without revealing whether the campaign exists. Omission is equivalent to an empty array.  (optional)
      * @param endTime Inclusive upper bound on change time, in UTC (ISO-8601 date-time). Defaults to the request time when omitted. (optional)
-     * @param entityTypes Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  (optional)
-     * @param eventTypes Restrict results to specific change-event types (see &#x60;eventType&#x60;). When omitted, all supported event types may be returned. Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  (optional)
+     * @param entityTypes Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Matching is case-insensitive. Common values include &#x60;campaign&#x60;, &#x60;lineItem&#x60;, &#x60;creative&#x60;, &#x60;audience&#x60; and &#x60;audienceSegment&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. Omission is equivalent to an empty array.  (optional)
+     * @param eventTypes Restrict results to specific change-event types (see &#x60;eventType&#x60;). Values have the form &#x60;&lt;entityType&gt;&lt;Action&gt;&#x60;; matching is case-insensitive. Common values include &#x60;campaignCreated&#x60;, &#x60;campaignUpdated&#x60;, &#x60;campaignDeleted&#x60;, &#x60;lineItemCreated&#x60;, &#x60;lineItemUpdated&#x60;, &#x60;lineItemPaused&#x60;, &#x60;lineItemUnpaused&#x60;, &#x60;creativeCreated&#x60;, &#x60;creativeModified&#x60;, &#x60;audienceCreated&#x60; and &#x60;audienceUpdated&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. When omitted, all supported event types may be returned. Omission is equivalent to an empty array.  (optional)
      * @param limit Maximum number of change-history entries to return in a single page. (optional, default to 25)
      * @param lineItemIds When provided, only changes for these external opaque line-item identifiers are returned. Entries for line items outside the caller&#39;s account access are excluded without revealing whether the line item exists. Omission is equivalent to an empty array.  (optional)
      * @param offset Zero-based index of the first change-history entry to return. The sum of offset and limit must not exceed 10000; narrow the time range to page through more history. (optional, default to 0)
@@ -3291,8 +3993,8 @@ public class CampaignApi {
      * @param retailerId External opaque identifier of the retailer whose change history is requested. (required)
      * @param campaignIds When provided, only changes for these external opaque campaign identifiers are returned. Entries for campaigns outside the caller&#39;s retailer access are excluded without revealing whether the campaign exists. Omission is equivalent to an empty array.  (optional)
      * @param endTime Inclusive upper bound on change time, in UTC (ISO-8601 date-time). Defaults to the request time when omitted. (optional)
-     * @param entityTypes Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  (optional)
-     * @param eventTypes Restrict results to specific change-event types (see &#x60;eventType&#x60;). When omitted, all supported event types may be returned. Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  (optional)
+     * @param entityTypes Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Matching is case-insensitive. Common values include &#x60;campaign&#x60;, &#x60;lineItem&#x60;, &#x60;creative&#x60;, &#x60;audience&#x60; and &#x60;audienceSegment&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. Omission is equivalent to an empty array.  (optional)
+     * @param eventTypes Restrict results to specific change-event types (see &#x60;eventType&#x60;). Values have the form &#x60;&lt;entityType&gt;&lt;Action&gt;&#x60;; matching is case-insensitive. Common values include &#x60;campaignCreated&#x60;, &#x60;campaignUpdated&#x60;, &#x60;campaignDeleted&#x60;, &#x60;lineItemCreated&#x60;, &#x60;lineItemUpdated&#x60;, &#x60;lineItemPaused&#x60;, &#x60;lineItemUnpaused&#x60;, &#x60;creativeCreated&#x60;, &#x60;creativeModified&#x60;, &#x60;audienceCreated&#x60; and &#x60;audienceUpdated&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. When omitted, all supported event types may be returned. Omission is equivalent to an empty array.  (optional)
      * @param limit Maximum number of change-history entries to return in a single page. (optional, default to 25)
      * @param lineItemIds When provided, only changes for these external opaque line-item identifiers are returned. Entries for line items outside the caller&#39;s retailer access are excluded without revealing whether the line item exists. Omission is equivalent to an empty array.  (optional)
      * @param offset Zero-based index of the first change-history entry to return. The sum of offset and limit must not exceed 10000; narrow the time range to page through more history. (optional, default to 0)
@@ -3396,12 +4098,12 @@ public class CampaignApi {
 
     /**
      * /experimental/retail-media/retailers/{retailer-id}/change-history-entries
-     * Returns a paginated collection of changes to Retail Media objects under the requested retailer. Use &#x60;event-types&#x60; and &#x60;entity-types&#x60; to narrow the results.  Requests for inaccessible or unknown retailers return &#x60;403&#x60;. Changes outside the caller&#39;s access are omitted. Offsite campaign-level changes are not returned; offsite line-item changes are included. Actor information is limited to role labels; user identifiers are not returned.  Results are returned in descending order by &#x60;occurredAt&#x60;. The relative order of entries with identical &#x60;occurredAt&#x60; values is unspecified.  Additional &#x60;eventType&#x60;, entity &#x60;type&#x60;, and change &#x60;field&#x60; values may be returned. Clients must tolerate values they do not recognize. 
+     * Returns a paginated collection of changes to Retail Media objects under the requested retailer. Use &#x60;event-types&#x60; and &#x60;entity-types&#x60; to narrow the results.  Query parameters are validated before access is checked, so an invalid request returns &#x60;400&#x60; even for an inaccessible retailer. Otherwise, requests for inaccessible or unknown retailers return &#x60;403&#x60;. Changes outside the caller&#39;s access are omitted. Offsite campaign-level changes are not returned; offsite line-item changes are included. Actor information is limited to role labels; user identifiers are not returned.  Results are returned in descending order by &#x60;occurredAt&#x60;. The relative order of entries with identical &#x60;occurredAt&#x60; values is unspecified.  Additional &#x60;eventType&#x60;, entity &#x60;type&#x60;, and change &#x60;field&#x60; values may be returned. Clients must tolerate values they do not recognize. 
      * @param retailerId External opaque identifier of the retailer whose change history is requested. (required)
      * @param campaignIds When provided, only changes for these external opaque campaign identifiers are returned. Entries for campaigns outside the caller&#39;s retailer access are excluded without revealing whether the campaign exists. Omission is equivalent to an empty array.  (optional)
      * @param endTime Inclusive upper bound on change time, in UTC (ISO-8601 date-time). Defaults to the request time when omitted. (optional)
-     * @param entityTypes Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  (optional)
-     * @param eventTypes Restrict results to specific change-event types (see &#x60;eventType&#x60;). When omitted, all supported event types may be returned. Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  (optional)
+     * @param entityTypes Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Matching is case-insensitive. Common values include &#x60;campaign&#x60;, &#x60;lineItem&#x60;, &#x60;creative&#x60;, &#x60;audience&#x60; and &#x60;audienceSegment&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. Omission is equivalent to an empty array.  (optional)
+     * @param eventTypes Restrict results to specific change-event types (see &#x60;eventType&#x60;). Values have the form &#x60;&lt;entityType&gt;&lt;Action&gt;&#x60;; matching is case-insensitive. Common values include &#x60;campaignCreated&#x60;, &#x60;campaignUpdated&#x60;, &#x60;campaignDeleted&#x60;, &#x60;lineItemCreated&#x60;, &#x60;lineItemUpdated&#x60;, &#x60;lineItemPaused&#x60;, &#x60;lineItemUnpaused&#x60;, &#x60;creativeCreated&#x60;, &#x60;creativeModified&#x60;, &#x60;audienceCreated&#x60; and &#x60;audienceUpdated&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. When omitted, all supported event types may be returned. Omission is equivalent to an empty array.  (optional)
      * @param limit Maximum number of change-history entries to return in a single page. (optional, default to 25)
      * @param lineItemIds When provided, only changes for these external opaque line-item identifiers are returned. Entries for line items outside the caller&#39;s retailer access are excluded without revealing whether the line item exists. Omission is equivalent to an empty array.  (optional)
      * @param offset Zero-based index of the first change-history entry to return. The sum of offset and limit must not exceed 10000; narrow the time range to page through more history. (optional, default to 0)
@@ -3421,12 +4123,12 @@ public class CampaignApi {
 
     /**
      * /experimental/retail-media/retailers/{retailer-id}/change-history-entries
-     * Returns a paginated collection of changes to Retail Media objects under the requested retailer. Use &#x60;event-types&#x60; and &#x60;entity-types&#x60; to narrow the results.  Requests for inaccessible or unknown retailers return &#x60;403&#x60;. Changes outside the caller&#39;s access are omitted. Offsite campaign-level changes are not returned; offsite line-item changes are included. Actor information is limited to role labels; user identifiers are not returned.  Results are returned in descending order by &#x60;occurredAt&#x60;. The relative order of entries with identical &#x60;occurredAt&#x60; values is unspecified.  Additional &#x60;eventType&#x60;, entity &#x60;type&#x60;, and change &#x60;field&#x60; values may be returned. Clients must tolerate values they do not recognize. 
+     * Returns a paginated collection of changes to Retail Media objects under the requested retailer. Use &#x60;event-types&#x60; and &#x60;entity-types&#x60; to narrow the results.  Query parameters are validated before access is checked, so an invalid request returns &#x60;400&#x60; even for an inaccessible retailer. Otherwise, requests for inaccessible or unknown retailers return &#x60;403&#x60;. Changes outside the caller&#39;s access are omitted. Offsite campaign-level changes are not returned; offsite line-item changes are included. Actor information is limited to role labels; user identifiers are not returned.  Results are returned in descending order by &#x60;occurredAt&#x60;. The relative order of entries with identical &#x60;occurredAt&#x60; values is unspecified.  Additional &#x60;eventType&#x60;, entity &#x60;type&#x60;, and change &#x60;field&#x60; values may be returned. Clients must tolerate values they do not recognize. 
      * @param retailerId External opaque identifier of the retailer whose change history is requested. (required)
      * @param campaignIds When provided, only changes for these external opaque campaign identifiers are returned. Entries for campaigns outside the caller&#39;s retailer access are excluded without revealing whether the campaign exists. Omission is equivalent to an empty array.  (optional)
      * @param endTime Inclusive upper bound on change time, in UTC (ISO-8601 date-time). Defaults to the request time when omitted. (optional)
-     * @param entityTypes Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  (optional)
-     * @param eventTypes Restrict results to specific change-event types (see &#x60;eventType&#x60;). When omitted, all supported event types may be returned. Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  (optional)
+     * @param entityTypes Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Matching is case-insensitive. Common values include &#x60;campaign&#x60;, &#x60;lineItem&#x60;, &#x60;creative&#x60;, &#x60;audience&#x60; and &#x60;audienceSegment&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. Omission is equivalent to an empty array.  (optional)
+     * @param eventTypes Restrict results to specific change-event types (see &#x60;eventType&#x60;). Values have the form &#x60;&lt;entityType&gt;&lt;Action&gt;&#x60;; matching is case-insensitive. Common values include &#x60;campaignCreated&#x60;, &#x60;campaignUpdated&#x60;, &#x60;campaignDeleted&#x60;, &#x60;lineItemCreated&#x60;, &#x60;lineItemUpdated&#x60;, &#x60;lineItemPaused&#x60;, &#x60;lineItemUnpaused&#x60;, &#x60;creativeCreated&#x60;, &#x60;creativeModified&#x60;, &#x60;audienceCreated&#x60; and &#x60;audienceUpdated&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. When omitted, all supported event types may be returned. Omission is equivalent to an empty array.  (optional)
      * @param limit Maximum number of change-history entries to return in a single page. (optional, default to 25)
      * @param lineItemIds When provided, only changes for these external opaque line-item identifiers are returned. Entries for line items outside the caller&#39;s retailer access are excluded without revealing whether the line item exists. Omission is equivalent to an empty array.  (optional)
      * @param offset Zero-based index of the first change-history entry to return. The sum of offset and limit must not exceed 10000; narrow the time range to page through more history. (optional, default to 0)
@@ -3447,12 +4149,12 @@ public class CampaignApi {
 
     /**
      * /experimental/retail-media/retailers/{retailer-id}/change-history-entries (asynchronously)
-     * Returns a paginated collection of changes to Retail Media objects under the requested retailer. Use &#x60;event-types&#x60; and &#x60;entity-types&#x60; to narrow the results.  Requests for inaccessible or unknown retailers return &#x60;403&#x60;. Changes outside the caller&#39;s access are omitted. Offsite campaign-level changes are not returned; offsite line-item changes are included. Actor information is limited to role labels; user identifiers are not returned.  Results are returned in descending order by &#x60;occurredAt&#x60;. The relative order of entries with identical &#x60;occurredAt&#x60; values is unspecified.  Additional &#x60;eventType&#x60;, entity &#x60;type&#x60;, and change &#x60;field&#x60; values may be returned. Clients must tolerate values they do not recognize. 
+     * Returns a paginated collection of changes to Retail Media objects under the requested retailer. Use &#x60;event-types&#x60; and &#x60;entity-types&#x60; to narrow the results.  Query parameters are validated before access is checked, so an invalid request returns &#x60;400&#x60; even for an inaccessible retailer. Otherwise, requests for inaccessible or unknown retailers return &#x60;403&#x60;. Changes outside the caller&#39;s access are omitted. Offsite campaign-level changes are not returned; offsite line-item changes are included. Actor information is limited to role labels; user identifiers are not returned.  Results are returned in descending order by &#x60;occurredAt&#x60;. The relative order of entries with identical &#x60;occurredAt&#x60; values is unspecified.  Additional &#x60;eventType&#x60;, entity &#x60;type&#x60;, and change &#x60;field&#x60; values may be returned. Clients must tolerate values they do not recognize. 
      * @param retailerId External opaque identifier of the retailer whose change history is requested. (required)
      * @param campaignIds When provided, only changes for these external opaque campaign identifiers are returned. Entries for campaigns outside the caller&#39;s retailer access are excluded without revealing whether the campaign exists. Omission is equivalent to an empty array.  (optional)
      * @param endTime Inclusive upper bound on change time, in UTC (ISO-8601 date-time). Defaults to the request time when omitted. (optional)
-     * @param entityTypes Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  (optional)
-     * @param eventTypes Restrict results to specific change-event types (see &#x60;eventType&#x60;). When omitted, all supported event types may be returned. Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  (optional)
+     * @param entityTypes Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Matching is case-insensitive. Common values include &#x60;campaign&#x60;, &#x60;lineItem&#x60;, &#x60;creative&#x60;, &#x60;audience&#x60; and &#x60;audienceSegment&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. Omission is equivalent to an empty array.  (optional)
+     * @param eventTypes Restrict results to specific change-event types (see &#x60;eventType&#x60;). Values have the form &#x60;&lt;entityType&gt;&lt;Action&gt;&#x60;; matching is case-insensitive. Common values include &#x60;campaignCreated&#x60;, &#x60;campaignUpdated&#x60;, &#x60;campaignDeleted&#x60;, &#x60;lineItemCreated&#x60;, &#x60;lineItemUpdated&#x60;, &#x60;lineItemPaused&#x60;, &#x60;lineItemUnpaused&#x60;, &#x60;creativeCreated&#x60;, &#x60;creativeModified&#x60;, &#x60;audienceCreated&#x60; and &#x60;audienceUpdated&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. When omitted, all supported event types may be returned. Omission is equivalent to an empty array.  (optional)
      * @param limit Maximum number of change-history entries to return in a single page. (optional, default to 25)
      * @param lineItemIds When provided, only changes for these external opaque line-item identifiers are returned. Entries for line items outside the caller&#39;s retailer access are excluded without revealing whether the line item exists. Omission is equivalent to an empty array.  (optional)
      * @param offset Zero-based index of the first change-history entry to return. The sum of offset and limit must not exceed 10000; narrow the time range to page through more history. (optional, default to 0)
@@ -3475,20 +4177,18 @@ public class CampaignApi {
     }
     /**
      * Build call for searchAccountCreatives
-     * @param accountId External account id to retrieve creatives for (required)
-     * @param entityResourceInputCreativeSearchRequest search request filter (required)
-     * @param limit limit to paginated result (optional, default to 50)
-     * @param offset offset to paginated result (optional, default to 0)
+     * @param accountId The account that owns the creatives. (required)
+     * @param searchCreativeRequest The filters of the search in {data}, and the page to return in {meta}: {offset}, the  zero-based position of the first creative (default 0), and {limit}, the maximum number of  creatives, between 1 and 500 (default 50). (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Creatives found </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call searchAccountCreativesCall(String accountId, EntityResourceInputCreativeSearchRequest entityResourceInputCreativeSearchRequest, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call searchAccountCreativesCall(String accountId, SearchCreativeRequest searchCreativeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3502,7 +4202,7 @@ public class CampaignApi {
             basePath = null;
         }
 
-        Object localVarPostBody = entityResourceInputCreativeSearchRequest;
+        Object localVarPostBody = searchCreativeRequest;
 
         // create path and map variables
         String localVarPath = "/experimental/retail-media/accounts/{account-id}/creatives/search"
@@ -3514,14 +4214,6 @@ public class CampaignApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        if (limit != null) {
-            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
-        }
-
-        if (offset != null) {
-            localVarQueryParams.addAll(localVarApiClient.parameterToPair("offset", offset));
-        }
-
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -3543,231 +4235,76 @@ public class CampaignApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call searchAccountCreativesValidateBeforeCall(String accountId, EntityResourceInputCreativeSearchRequest entityResourceInputCreativeSearchRequest, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call searchAccountCreativesValidateBeforeCall(String accountId, SearchCreativeRequest searchCreativeRequest, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'accountId' is set
         if (accountId == null) {
             throw new ApiException("Missing the required parameter 'accountId' when calling searchAccountCreatives(Async)");
         }
 
-        // verify the required parameter 'entityResourceInputCreativeSearchRequest' is set
-        if (entityResourceInputCreativeSearchRequest == null) {
-            throw new ApiException("Missing the required parameter 'entityResourceInputCreativeSearchRequest' when calling searchAccountCreatives(Async)");
+        // verify the required parameter 'searchCreativeRequest' is set
+        if (searchCreativeRequest == null) {
+            throw new ApiException("Missing the required parameter 'searchCreativeRequest' when calling searchAccountCreatives(Async)");
         }
 
-        return searchAccountCreativesCall(accountId, entityResourceInputCreativeSearchRequest, limit, offset, _callback);
+        return searchAccountCreativesCall(accountId, searchCreativeRequest, _callback);
 
     }
 
     /**
      * /experimental/retail-media/accounts/{account-id}/creatives/search
-     * Get account creatives
-     * @param accountId External account id to retrieve creatives for (required)
-     * @param entityResourceInputCreativeSearchRequest search request filter (required)
-     * @param limit limit to paginated result (optional, default to 50)
-     * @param offset offset to paginated result (optional, default to 0)
-     * @return EntityResourceCollectionOutcomeCreativeSearchResponseAndMetadata
+     * Searches the creatives of an account, one page at a time. Each creative found is returned in its  latest version, with the product collection constraints of its template. Archived creatives are not returned.
+     * @param accountId The account that owns the creatives. (required)
+     * @param searchCreativeRequest The filters of the search in {data}, and the page to return in {meta}: {offset}, the  zero-based position of the first creative (default 0), and {limit}, the maximum number of  creatives, between 1 and 500 (default 50). (required)
+     * @return CreativeSummaryListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Creatives found </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public EntityResourceCollectionOutcomeCreativeSearchResponseAndMetadata searchAccountCreatives(String accountId, EntityResourceInputCreativeSearchRequest entityResourceInputCreativeSearchRequest, Integer limit, Integer offset) throws ApiException {
-        ApiResponse<EntityResourceCollectionOutcomeCreativeSearchResponseAndMetadata> localVarResp = searchAccountCreativesWithHttpInfo(accountId, entityResourceInputCreativeSearchRequest, limit, offset);
+    public CreativeSummaryListResponse searchAccountCreatives(String accountId, SearchCreativeRequest searchCreativeRequest) throws ApiException {
+        ApiResponse<CreativeSummaryListResponse> localVarResp = searchAccountCreativesWithHttpInfo(accountId, searchCreativeRequest);
         return localVarResp.getData();
     }
 
     /**
      * /experimental/retail-media/accounts/{account-id}/creatives/search
-     * Get account creatives
-     * @param accountId External account id to retrieve creatives for (required)
-     * @param entityResourceInputCreativeSearchRequest search request filter (required)
-     * @param limit limit to paginated result (optional, default to 50)
-     * @param offset offset to paginated result (optional, default to 0)
-     * @return ApiResponse&lt;EntityResourceCollectionOutcomeCreativeSearchResponseAndMetadata&gt;
+     * Searches the creatives of an account, one page at a time. Each creative found is returned in its  latest version, with the product collection constraints of its template. Archived creatives are not returned.
+     * @param accountId The account that owns the creatives. (required)
+     * @param searchCreativeRequest The filters of the search in {data}, and the page to return in {meta}: {offset}, the  zero-based position of the first creative (default 0), and {limit}, the maximum number of  creatives, between 1 and 500 (default 50). (required)
+     * @return ApiResponse&lt;CreativeSummaryListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Creatives found </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<EntityResourceCollectionOutcomeCreativeSearchResponseAndMetadata> searchAccountCreativesWithHttpInfo(String accountId, EntityResourceInputCreativeSearchRequest entityResourceInputCreativeSearchRequest, Integer limit, Integer offset) throws ApiException {
-        okhttp3.Call localVarCall = searchAccountCreativesValidateBeforeCall(accountId, entityResourceInputCreativeSearchRequest, limit, offset, null);
-        Type localVarReturnType = new TypeToken<EntityResourceCollectionOutcomeCreativeSearchResponseAndMetadata>(){}.getType();
+    public ApiResponse<CreativeSummaryListResponse> searchAccountCreativesWithHttpInfo(String accountId, SearchCreativeRequest searchCreativeRequest) throws ApiException {
+        okhttp3.Call localVarCall = searchAccountCreativesValidateBeforeCall(accountId, searchCreativeRequest, null);
+        Type localVarReturnType = new TypeToken<CreativeSummaryListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * /experimental/retail-media/accounts/{account-id}/creatives/search (asynchronously)
-     * Get account creatives
-     * @param accountId External account id to retrieve creatives for (required)
-     * @param entityResourceInputCreativeSearchRequest search request filter (required)
-     * @param limit limit to paginated result (optional, default to 50)
-     * @param offset offset to paginated result (optional, default to 0)
+     * Searches the creatives of an account, one page at a time. Each creative found is returned in its  latest version, with the product collection constraints of its template. Archived creatives are not returned.
+     * @param accountId The account that owns the creatives. (required)
+     * @param searchCreativeRequest The filters of the search in {data}, and the page to return in {meta}: {offset}, the  zero-based position of the first creative (default 0), and {limit}, the maximum number of  creatives, between 1 and 500 (default 50). (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Creatives found </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call searchAccountCreativesAsync(String accountId, EntityResourceInputCreativeSearchRequest entityResourceInputCreativeSearchRequest, Integer limit, Integer offset, final ApiCallback<EntityResourceCollectionOutcomeCreativeSearchResponseAndMetadata> _callback) throws ApiException {
+    public okhttp3.Call searchAccountCreativesAsync(String accountId, SearchCreativeRequest searchCreativeRequest, final ApiCallback<CreativeSummaryListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = searchAccountCreativesValidateBeforeCall(accountId, entityResourceInputCreativeSearchRequest, limit, offset, _callback);
-        Type localVarReturnType = new TypeToken<EntityResourceCollectionOutcomeCreativeSearchResponseAndMetadata>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-    /**
-     * Build call for searchAccountCreativesEnriched
-     * @param accountId External account id to retrieve creatives for (required)
-     * @param entityResourceInputCreativeSearchEnrichedRequest search request filter (required)
-     * @param limit limit to paginated result (optional, default to 50)
-     * @param offset offset to paginated result (optional, default to 0)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Creatives found </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call searchAccountCreativesEnrichedCall(String accountId, EntityResourceInputCreativeSearchEnrichedRequest entityResourceInputCreativeSearchEnrichedRequest, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
-        String basePath = null;
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = entityResourceInputCreativeSearchEnrichedRequest;
-
-        // create path and map variables
-        String localVarPath = "/experimental/retail-media/accounts/{account-id}/creatives/search-enriched"
-            .replace("{" + "account-id" + "}", localVarApiClient.escapeString(accountId.toString()));
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        if (limit != null) {
-            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
-        }
-
-        if (offset != null) {
-            localVarQueryParams.addAll(localVarApiClient.parameterToPair("offset", offset));
-        }
-
-        final String[] localVarAccepts = {
-            "application/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] { "oauth", "oauth" };
-        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call searchAccountCreativesEnrichedValidateBeforeCall(String accountId, EntityResourceInputCreativeSearchEnrichedRequest entityResourceInputCreativeSearchEnrichedRequest, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'accountId' is set
-        if (accountId == null) {
-            throw new ApiException("Missing the required parameter 'accountId' when calling searchAccountCreativesEnriched(Async)");
-        }
-
-        // verify the required parameter 'entityResourceInputCreativeSearchEnrichedRequest' is set
-        if (entityResourceInputCreativeSearchEnrichedRequest == null) {
-            throw new ApiException("Missing the required parameter 'entityResourceInputCreativeSearchEnrichedRequest' when calling searchAccountCreativesEnriched(Async)");
-        }
-
-        return searchAccountCreativesEnrichedCall(accountId, entityResourceInputCreativeSearchEnrichedRequest, limit, offset, _callback);
-
-    }
-
-    /**
-     * /experimental/retail-media/accounts/{account-id}/creatives/search-enriched
-     * Get account creatives enriched with the product collection constraints of their template.              The returned id is the first parent external id of the creative (stable across versions).
-     * @param accountId External account id to retrieve creatives for (required)
-     * @param entityResourceInputCreativeSearchEnrichedRequest search request filter (required)
-     * @param limit limit to paginated result (optional, default to 50)
-     * @param offset offset to paginated result (optional, default to 0)
-     * @return EntityResourceCollectionOutcomeCreativeSearchEnrichedResponseAndMetadata
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Creatives found </td><td>  -  </td></tr>
-     </table>
-     */
-    public EntityResourceCollectionOutcomeCreativeSearchEnrichedResponseAndMetadata searchAccountCreativesEnriched(String accountId, EntityResourceInputCreativeSearchEnrichedRequest entityResourceInputCreativeSearchEnrichedRequest, Integer limit, Integer offset) throws ApiException {
-        ApiResponse<EntityResourceCollectionOutcomeCreativeSearchEnrichedResponseAndMetadata> localVarResp = searchAccountCreativesEnrichedWithHttpInfo(accountId, entityResourceInputCreativeSearchEnrichedRequest, limit, offset);
-        return localVarResp.getData();
-    }
-
-    /**
-     * /experimental/retail-media/accounts/{account-id}/creatives/search-enriched
-     * Get account creatives enriched with the product collection constraints of their template.              The returned id is the first parent external id of the creative (stable across versions).
-     * @param accountId External account id to retrieve creatives for (required)
-     * @param entityResourceInputCreativeSearchEnrichedRequest search request filter (required)
-     * @param limit limit to paginated result (optional, default to 50)
-     * @param offset offset to paginated result (optional, default to 0)
-     * @return ApiResponse&lt;EntityResourceCollectionOutcomeCreativeSearchEnrichedResponseAndMetadata&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Creatives found </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<EntityResourceCollectionOutcomeCreativeSearchEnrichedResponseAndMetadata> searchAccountCreativesEnrichedWithHttpInfo(String accountId, EntityResourceInputCreativeSearchEnrichedRequest entityResourceInputCreativeSearchEnrichedRequest, Integer limit, Integer offset) throws ApiException {
-        okhttp3.Call localVarCall = searchAccountCreativesEnrichedValidateBeforeCall(accountId, entityResourceInputCreativeSearchEnrichedRequest, limit, offset, null);
-        Type localVarReturnType = new TypeToken<EntityResourceCollectionOutcomeCreativeSearchEnrichedResponseAndMetadata>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    /**
-     * /experimental/retail-media/accounts/{account-id}/creatives/search-enriched (asynchronously)
-     * Get account creatives enriched with the product collection constraints of their template.              The returned id is the first parent external id of the creative (stable across versions).
-     * @param accountId External account id to retrieve creatives for (required)
-     * @param entityResourceInputCreativeSearchEnrichedRequest search request filter (required)
-     * @param limit limit to paginated result (optional, default to 50)
-     * @param offset offset to paginated result (optional, default to 0)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Creatives found </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call searchAccountCreativesEnrichedAsync(String accountId, EntityResourceInputCreativeSearchEnrichedRequest entityResourceInputCreativeSearchEnrichedRequest, Integer limit, Integer offset, final ApiCallback<EntityResourceCollectionOutcomeCreativeSearchEnrichedResponseAndMetadata> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = searchAccountCreativesEnrichedValidateBeforeCall(accountId, entityResourceInputCreativeSearchEnrichedRequest, limit, offset, _callback);
-        Type localVarReturnType = new TypeToken<EntityResourceCollectionOutcomeCreativeSearchEnrichedResponseAndMetadata>(){}.getType();
+        okhttp3.Call localVarCall = searchAccountCreativesValidateBeforeCall(accountId, searchCreativeRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreativeSummaryListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -4045,134 +4582,6 @@ public class CampaignApi {
 
         okhttp3.Call localVarCall = searchCampaignsValidateBeforeCall(accountId, campaignSearchModelRequest, _callback);
         Type localVarReturnType = new TypeToken<CampaignResponseModelListResponseWithCampaignSearchMetadataModel>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-    /**
-     * Build call for setBiddingByLineItemId
-     * @param lineItemId The identifier of the line item whose bidding is being set. (required)
-     * @param lineItemBiddingRequestRequest The bidding configuration to apply. (optional)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call setBiddingByLineItemIdCall(String lineItemId, LineItemBiddingRequestRequest lineItemBiddingRequestRequest, final ApiCallback _callback) throws ApiException {
-        String basePath = null;
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = lineItemBiddingRequestRequest;
-
-        // create path and map variables
-        String localVarPath = "/experimental/retail-media/line-items/{line-item-id}/set-bidding"
-            .replace("{" + "line-item-id" + "}", localVarApiClient.escapeString(lineItemId.toString()));
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "application/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] { "oauth", "oauth" };
-        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call setBiddingByLineItemIdValidateBeforeCall(String lineItemId, LineItemBiddingRequestRequest lineItemBiddingRequestRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'lineItemId' is set
-        if (lineItemId == null) {
-            throw new ApiException("Missing the required parameter 'lineItemId' when calling setBiddingByLineItemId(Async)");
-        }
-
-        return setBiddingByLineItemIdCall(lineItemId, lineItemBiddingRequestRequest, _callback);
-
-    }
-
-    /**
-     * /experimental/retail-media/line-items/{line-item-id}/set-bidding
-     * Sets the Adaptive bidding configuration of a line item under an adaptive budget campaign.
-     * @param lineItemId The identifier of the line item whose bidding is being set. (required)
-     * @param lineItemBiddingRequestRequest The bidding configuration to apply. (optional)
-     * @return LineItemBiddingResponseResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
-     </table>
-     */
-    public LineItemBiddingResponseResponse setBiddingByLineItemId(String lineItemId, LineItemBiddingRequestRequest lineItemBiddingRequestRequest) throws ApiException {
-        ApiResponse<LineItemBiddingResponseResponse> localVarResp = setBiddingByLineItemIdWithHttpInfo(lineItemId, lineItemBiddingRequestRequest);
-        return localVarResp.getData();
-    }
-
-    /**
-     * /experimental/retail-media/line-items/{line-item-id}/set-bidding
-     * Sets the Adaptive bidding configuration of a line item under an adaptive budget campaign.
-     * @param lineItemId The identifier of the line item whose bidding is being set. (required)
-     * @param lineItemBiddingRequestRequest The bidding configuration to apply. (optional)
-     * @return ApiResponse&lt;LineItemBiddingResponseResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<LineItemBiddingResponseResponse> setBiddingByLineItemIdWithHttpInfo(String lineItemId, LineItemBiddingRequestRequest lineItemBiddingRequestRequest) throws ApiException {
-        okhttp3.Call localVarCall = setBiddingByLineItemIdValidateBeforeCall(lineItemId, lineItemBiddingRequestRequest, null);
-        Type localVarReturnType = new TypeToken<LineItemBiddingResponseResponse>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    /**
-     * /experimental/retail-media/line-items/{line-item-id}/set-bidding (asynchronously)
-     * Sets the Adaptive bidding configuration of a line item under an adaptive budget campaign.
-     * @param lineItemId The identifier of the line item whose bidding is being set. (required)
-     * @param lineItemBiddingRequestRequest The bidding configuration to apply. (optional)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call setBiddingByLineItemIdAsync(String lineItemId, LineItemBiddingRequestRequest lineItemBiddingRequestRequest, final ApiCallback<LineItemBiddingResponseResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = setBiddingByLineItemIdValidateBeforeCall(lineItemId, lineItemBiddingRequestRequest, _callback);
-        Type localVarReturnType = new TypeToken<LineItemBiddingResponseResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -4567,9 +4976,9 @@ public class CampaignApi {
     }
     /**
      * Build call for updateCreative
-     * @param accountId External account id containing the creative (required)
-     * @param creativeId Creative to update (required)
-     * @param creativeUpdateModel2 The creative to create (required)
+     * @param accountId The account that owns the creative. (required)
+     * @param creativeId The stable id of the creative. (required)
+     * @param updateCreativeRequest The new content of the creative. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -4577,10 +4986,9 @@ public class CampaignApi {
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
-        <tr><td> 204 </td><td> Creative updated </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateCreativeCall(String accountId, String creativeId, CreativeUpdateModel2 creativeUpdateModel2, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call updateCreativeCall(String accountId, String creativeId, UpdateCreativeRequest updateCreativeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -4594,7 +5002,7 @@ public class CampaignApi {
             basePath = null;
         }
 
-        Object localVarPostBody = creativeUpdateModel2;
+        Object localVarPostBody = updateCreativeRequest;
 
         // create path and map variables
         String localVarPath = "/experimental/retail-media/accounts/{account-id}/creatives/{creative-id}"
@@ -4628,7 +5036,7 @@ public class CampaignApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateCreativeValidateBeforeCall(String accountId, String creativeId, CreativeUpdateModel2 creativeUpdateModel2, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateCreativeValidateBeforeCall(String accountId, String creativeId, UpdateCreativeRequest updateCreativeRequest, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'accountId' is set
         if (accountId == null) {
             throw new ApiException("Missing the required parameter 'accountId' when calling updateCreative(Async)");
@@ -4639,62 +5047,60 @@ public class CampaignApi {
             throw new ApiException("Missing the required parameter 'creativeId' when calling updateCreative(Async)");
         }
 
-        // verify the required parameter 'creativeUpdateModel2' is set
-        if (creativeUpdateModel2 == null) {
-            throw new ApiException("Missing the required parameter 'creativeUpdateModel2' when calling updateCreative(Async)");
+        // verify the required parameter 'updateCreativeRequest' is set
+        if (updateCreativeRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateCreativeRequest' when calling updateCreative(Async)");
         }
 
-        return updateCreativeCall(accountId, creativeId, creativeUpdateModel2, _callback);
+        return updateCreativeCall(accountId, creativeId, updateCreativeRequest, _callback);
 
     }
 
     /**
      * /experimental/retail-media/accounts/{account-id}/creatives/{creative-id}
-     * Update a creative
-     * @param accountId External account id containing the creative (required)
-     * @param creativeId Creative to update (required)
-     * @param creativeUpdateModel2 The creative to create (required)
-     * @return Creative2Response
+     * Updates a creative entirely: its name and variable values are all replaced, and it keeps its stable  id, retailer and template.
+     * @param accountId The account that owns the creative. (required)
+     * @param creativeId The stable id of the creative. (required)
+     * @param updateCreativeRequest The new content of the creative. (required)
+     * @return CreativeResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
-        <tr><td> 204 </td><td> Creative updated </td><td>  -  </td></tr>
      </table>
      */
-    public Creative2Response updateCreative(String accountId, String creativeId, CreativeUpdateModel2 creativeUpdateModel2) throws ApiException {
-        ApiResponse<Creative2Response> localVarResp = updateCreativeWithHttpInfo(accountId, creativeId, creativeUpdateModel2);
+    public CreativeResponse updateCreative(String accountId, String creativeId, UpdateCreativeRequest updateCreativeRequest) throws ApiException {
+        ApiResponse<CreativeResponse> localVarResp = updateCreativeWithHttpInfo(accountId, creativeId, updateCreativeRequest);
         return localVarResp.getData();
     }
 
     /**
      * /experimental/retail-media/accounts/{account-id}/creatives/{creative-id}
-     * Update a creative
-     * @param accountId External account id containing the creative (required)
-     * @param creativeId Creative to update (required)
-     * @param creativeUpdateModel2 The creative to create (required)
-     * @return ApiResponse&lt;Creative2Response&gt;
+     * Updates a creative entirely: its name and variable values are all replaced, and it keeps its stable  id, retailer and template.
+     * @param accountId The account that owns the creative. (required)
+     * @param creativeId The stable id of the creative. (required)
+     * @param updateCreativeRequest The new content of the creative. (required)
+     * @return ApiResponse&lt;CreativeResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
-        <tr><td> 204 </td><td> Creative updated </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Creative2Response> updateCreativeWithHttpInfo(String accountId, String creativeId, CreativeUpdateModel2 creativeUpdateModel2) throws ApiException {
-        okhttp3.Call localVarCall = updateCreativeValidateBeforeCall(accountId, creativeId, creativeUpdateModel2, null);
-        Type localVarReturnType = new TypeToken<Creative2Response>(){}.getType();
+    public ApiResponse<CreativeResponse> updateCreativeWithHttpInfo(String accountId, String creativeId, UpdateCreativeRequest updateCreativeRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateCreativeValidateBeforeCall(accountId, creativeId, updateCreativeRequest, null);
+        Type localVarReturnType = new TypeToken<CreativeResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * /experimental/retail-media/accounts/{account-id}/creatives/{creative-id} (asynchronously)
-     * Update a creative
-     * @param accountId External account id containing the creative (required)
-     * @param creativeId Creative to update (required)
-     * @param creativeUpdateModel2 The creative to create (required)
+     * Updates a creative entirely: its name and variable values are all replaced, and it keeps its stable  id, retailer and template.
+     * @param accountId The account that owns the creative. (required)
+     * @param creativeId The stable id of the creative. (required)
+     * @param updateCreativeRequest The new content of the creative. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -4702,20 +5108,19 @@ public class CampaignApi {
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
-        <tr><td> 204 </td><td> Creative updated </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateCreativeAsync(String accountId, String creativeId, CreativeUpdateModel2 creativeUpdateModel2, final ApiCallback<Creative2Response> _callback) throws ApiException {
+    public okhttp3.Call updateCreativeAsync(String accountId, String creativeId, UpdateCreativeRequest updateCreativeRequest, final ApiCallback<CreativeResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateCreativeValidateBeforeCall(accountId, creativeId, creativeUpdateModel2, _callback);
-        Type localVarReturnType = new TypeToken<Creative2Response>(){}.getType();
+        okhttp3.Call localVarCall = updateCreativeValidateBeforeCall(accountId, creativeId, updateCreativeRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreativeResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for updateLineItem
      * @param lineItemId The line item id (required)
-     * @param externalPatchLineItemModelRequest Line item details (required)
+     * @param patchLineItemModelRequest Line item details (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -4725,7 +5130,7 @@ public class CampaignApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateLineItemCall(String lineItemId, ExternalPatchLineItemModelRequest externalPatchLineItemModelRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call updateLineItemCall(String lineItemId, PatchLineItemModelRequest patchLineItemModelRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -4739,7 +5144,7 @@ public class CampaignApi {
             basePath = null;
         }
 
-        Object localVarPostBody = externalPatchLineItemModelRequest;
+        Object localVarPostBody = patchLineItemModelRequest;
 
         // create path and map variables
         String localVarPath = "/experimental/retail-media/line-items/{line-item-id}"
@@ -4772,27 +5177,27 @@ public class CampaignApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateLineItemValidateBeforeCall(String lineItemId, ExternalPatchLineItemModelRequest externalPatchLineItemModelRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateLineItemValidateBeforeCall(String lineItemId, PatchLineItemModelRequest patchLineItemModelRequest, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'lineItemId' is set
         if (lineItemId == null) {
             throw new ApiException("Missing the required parameter 'lineItemId' when calling updateLineItem(Async)");
         }
 
-        // verify the required parameter 'externalPatchLineItemModelRequest' is set
-        if (externalPatchLineItemModelRequest == null) {
-            throw new ApiException("Missing the required parameter 'externalPatchLineItemModelRequest' when calling updateLineItem(Async)");
+        // verify the required parameter 'patchLineItemModelRequest' is set
+        if (patchLineItemModelRequest == null) {
+            throw new ApiException("Missing the required parameter 'patchLineItemModelRequest' when calling updateLineItem(Async)");
         }
 
-        return updateLineItemCall(lineItemId, externalPatchLineItemModelRequest, _callback);
+        return updateLineItemCall(lineItemId, patchLineItemModelRequest, _callback);
 
     }
 
     /**
      * /experimental/retail-media/line-items/{line-item-id}
-     * Update a line item. &lt;br /&gt;    Updates the supplied fields of an existing line item. Omitted fields are left unchanged.
+     * Update a line item. &lt;br /&gt;    Updates core fields, the adaptive default bid, or both. Omitted fields are left unchanged.    The request is polymorphic on &#x60;lineItemType&#x60;, which must be the existing type of the line item (it cannot be  changed) and selects the settings that apply: only &#x60;OnsiteDisplay&#x60; has &#x60;onsiteDisplayDetails&#x60;, which must declare  the existing &#x60;onsiteDisplayBuyType&#x60; when sent. A missing, unknown or conflicting type is rejected with HTTP 400  before anything is written.    &#x60;&#x60;&#x60;json  {    \&quot;data\&quot;: {      \&quot;type\&quot;: \&quot;LineItem\&quot;,      \&quot;attributes\&quot;: {        \&quot;lineItemType\&quot;: \&quot;SponsoredProduct\&quot;,        \&quot;lineItemName\&quot;: \&quot;Back-to-school products\&quot;,        \&quot;isPaused\&quot;: false      }    }  }  &#x60;&#x60;&#x60;    If a write fails or times out, core fields that may have been written are rolled back on a best-effort basis.  A failed rollback returns HTTP 500 because the line item may contain partially applied changes.
      * @param lineItemId The line item id (required)
-     * @param externalPatchLineItemModelRequest Line item details (required)
-     * @return LineItemResponseV2
+     * @param patchLineItemModelRequest Line item details (required)
+     * @return LineItemResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -4800,17 +5205,17 @@ public class CampaignApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public LineItemResponseV2 updateLineItem(String lineItemId, ExternalPatchLineItemModelRequest externalPatchLineItemModelRequest) throws ApiException {
-        ApiResponse<LineItemResponseV2> localVarResp = updateLineItemWithHttpInfo(lineItemId, externalPatchLineItemModelRequest);
+    public LineItemResponse updateLineItem(String lineItemId, PatchLineItemModelRequest patchLineItemModelRequest) throws ApiException {
+        ApiResponse<LineItemResponse> localVarResp = updateLineItemWithHttpInfo(lineItemId, patchLineItemModelRequest);
         return localVarResp.getData();
     }
 
     /**
      * /experimental/retail-media/line-items/{line-item-id}
-     * Update a line item. &lt;br /&gt;    Updates the supplied fields of an existing line item. Omitted fields are left unchanged.
+     * Update a line item. &lt;br /&gt;    Updates core fields, the adaptive default bid, or both. Omitted fields are left unchanged.    The request is polymorphic on &#x60;lineItemType&#x60;, which must be the existing type of the line item (it cannot be  changed) and selects the settings that apply: only &#x60;OnsiteDisplay&#x60; has &#x60;onsiteDisplayDetails&#x60;, which must declare  the existing &#x60;onsiteDisplayBuyType&#x60; when sent. A missing, unknown or conflicting type is rejected with HTTP 400  before anything is written.    &#x60;&#x60;&#x60;json  {    \&quot;data\&quot;: {      \&quot;type\&quot;: \&quot;LineItem\&quot;,      \&quot;attributes\&quot;: {        \&quot;lineItemType\&quot;: \&quot;SponsoredProduct\&quot;,        \&quot;lineItemName\&quot;: \&quot;Back-to-school products\&quot;,        \&quot;isPaused\&quot;: false      }    }  }  &#x60;&#x60;&#x60;    If a write fails or times out, core fields that may have been written are rolled back on a best-effort basis.  A failed rollback returns HTTP 500 because the line item may contain partially applied changes.
      * @param lineItemId The line item id (required)
-     * @param externalPatchLineItemModelRequest Line item details (required)
-     * @return ApiResponse&lt;LineItemResponseV2&gt;
+     * @param patchLineItemModelRequest Line item details (required)
+     * @return ApiResponse&lt;LineItemResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -4818,17 +5223,17 @@ public class CampaignApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<LineItemResponseV2> updateLineItemWithHttpInfo(String lineItemId, ExternalPatchLineItemModelRequest externalPatchLineItemModelRequest) throws ApiException {
-        okhttp3.Call localVarCall = updateLineItemValidateBeforeCall(lineItemId, externalPatchLineItemModelRequest, null);
-        Type localVarReturnType = new TypeToken<LineItemResponseV2>(){}.getType();
+    public ApiResponse<LineItemResponse> updateLineItemWithHttpInfo(String lineItemId, PatchLineItemModelRequest patchLineItemModelRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateLineItemValidateBeforeCall(lineItemId, patchLineItemModelRequest, null);
+        Type localVarReturnType = new TypeToken<LineItemResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * /experimental/retail-media/line-items/{line-item-id} (asynchronously)
-     * Update a line item. &lt;br /&gt;    Updates the supplied fields of an existing line item. Omitted fields are left unchanged.
+     * Update a line item. &lt;br /&gt;    Updates core fields, the adaptive default bid, or both. Omitted fields are left unchanged.    The request is polymorphic on &#x60;lineItemType&#x60;, which must be the existing type of the line item (it cannot be  changed) and selects the settings that apply: only &#x60;OnsiteDisplay&#x60; has &#x60;onsiteDisplayDetails&#x60;, which must declare  the existing &#x60;onsiteDisplayBuyType&#x60; when sent. A missing, unknown or conflicting type is rejected with HTTP 400  before anything is written.    &#x60;&#x60;&#x60;json  {    \&quot;data\&quot;: {      \&quot;type\&quot;: \&quot;LineItem\&quot;,      \&quot;attributes\&quot;: {        \&quot;lineItemType\&quot;: \&quot;SponsoredProduct\&quot;,        \&quot;lineItemName\&quot;: \&quot;Back-to-school products\&quot;,        \&quot;isPaused\&quot;: false      }    }  }  &#x60;&#x60;&#x60;    If a write fails or times out, core fields that may have been written are rolled back on a best-effort basis.  A failed rollback returns HTTP 500 because the line item may contain partially applied changes.
      * @param lineItemId The line item id (required)
-     * @param externalPatchLineItemModelRequest Line item details (required)
+     * @param patchLineItemModelRequest Line item details (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -4838,10 +5243,10 @@ public class CampaignApi {
         <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateLineItemAsync(String lineItemId, ExternalPatchLineItemModelRequest externalPatchLineItemModelRequest, final ApiCallback<LineItemResponseV2> _callback) throws ApiException {
+    public okhttp3.Call updateLineItemAsync(String lineItemId, PatchLineItemModelRequest patchLineItemModelRequest, final ApiCallback<LineItemResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateLineItemValidateBeforeCall(lineItemId, externalPatchLineItemModelRequest, _callback);
-        Type localVarReturnType = new TypeToken<LineItemResponseV2>(){}.getType();
+        okhttp3.Call localVarCall = updateLineItemValidateBeforeCall(lineItemId, patchLineItemModelRequest, _callback);
+        Type localVarReturnType = new TypeToken<LineItemResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -4979,6 +5384,139 @@ public class CampaignApi {
         return localVarCall;
     }
     /**
+     * Build call for updateTargetingConfigurationByLineItemId
+     * @param lineItemId The external ID of the line item. (required)
+     * @param patchTargetingConfigurationRequest The targeting settings to update. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call updateTargetingConfigurationByLineItemIdCall(String lineItemId, PatchTargetingConfigurationRequest patchTargetingConfigurationRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = patchTargetingConfigurationRequest;
+
+        // create path and map variables
+        String localVarPath = "/experimental/retail-media/line-items/{line-item-id}/targeting-configuration"
+            .replace("{" + "line-item-id" + "}", localVarApiClient.escapeString(lineItemId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth", "oauth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateTargetingConfigurationByLineItemIdValidateBeforeCall(String lineItemId, PatchTargetingConfigurationRequest patchTargetingConfigurationRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'lineItemId' is set
+        if (lineItemId == null) {
+            throw new ApiException("Missing the required parameter 'lineItemId' when calling updateTargetingConfigurationByLineItemId(Async)");
+        }
+
+        // verify the required parameter 'patchTargetingConfigurationRequest' is set
+        if (patchTargetingConfigurationRequest == null) {
+            throw new ApiException("Missing the required parameter 'patchTargetingConfigurationRequest' when calling updateTargetingConfigurationByLineItemId(Async)");
+        }
+
+        return updateTargetingConfigurationByLineItemIdCall(lineItemId, patchTargetingConfigurationRequest, _callback);
+
+    }
+
+    /**
+     * /experimental/retail-media/line-items/{line-item-id}/targeting-configuration
+     * Updates a line item&#39;s targeting configuration. &lt;br /&gt; Updates the supplied targeting settings and returns the full resulting configuration.
+     * @param lineItemId The external ID of the line item. (required)
+     * @param patchTargetingConfigurationRequest The targeting settings to update. (required)
+     * @return TargetingConfigurationResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public TargetingConfigurationResponse updateTargetingConfigurationByLineItemId(String lineItemId, PatchTargetingConfigurationRequest patchTargetingConfigurationRequest) throws ApiException {
+        ApiResponse<TargetingConfigurationResponse> localVarResp = updateTargetingConfigurationByLineItemIdWithHttpInfo(lineItemId, patchTargetingConfigurationRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * /experimental/retail-media/line-items/{line-item-id}/targeting-configuration
+     * Updates a line item&#39;s targeting configuration. &lt;br /&gt; Updates the supplied targeting settings and returns the full resulting configuration.
+     * @param lineItemId The external ID of the line item. (required)
+     * @param patchTargetingConfigurationRequest The targeting settings to update. (required)
+     * @return ApiResponse&lt;TargetingConfigurationResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<TargetingConfigurationResponse> updateTargetingConfigurationByLineItemIdWithHttpInfo(String lineItemId, PatchTargetingConfigurationRequest patchTargetingConfigurationRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateTargetingConfigurationByLineItemIdValidateBeforeCall(lineItemId, patchTargetingConfigurationRequest, null);
+        Type localVarReturnType = new TypeToken<TargetingConfigurationResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * /experimental/retail-media/line-items/{line-item-id}/targeting-configuration (asynchronously)
+     * Updates a line item&#39;s targeting configuration. &lt;br /&gt; Updates the supplied targeting settings and returns the full resulting configuration.
+     * @param lineItemId The external ID of the line item. (required)
+     * @param patchTargetingConfigurationRequest The targeting settings to update. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call updateTargetingConfigurationByLineItemIdAsync(String lineItemId, PatchTargetingConfigurationRequest patchTargetingConfigurationRequest, final ApiCallback<TargetingConfigurationResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateTargetingConfigurationByLineItemIdValidateBeforeCall(lineItemId, patchTargetingConfigurationRequest, _callback);
+        Type localVarReturnType = new TypeToken<TargetingConfigurationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for updateTargetsByLineItemId
      * @param lineItemId Unique identifier for the line item. (required)
      * @param targetListRequest Targets to update. (optional)
@@ -5109,7 +5647,7 @@ public class CampaignApi {
     /**
      * Build call for upsertCreatives
      * @param lineItemId The line item id. (required)
-     * @param upsertLineItemCreativesRequest The creatives to upsert. (required)
+     * @param upsertLineItemCreativesRequest The creatives to add or update. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -5185,7 +5723,7 @@ public class CampaignApi {
      * /experimental/retail-media/line-items/{line-item-id}/creatives/upsert
      * Add or update creatives on a line item. &lt;br /&gt;    Resolves each supplied stable creative identifier to its latest revision and  associates those revisions with the line item&#39;s proposal.
      * @param lineItemId The line item id. (required)
-     * @param upsertLineItemCreativesRequest The creatives to upsert. (required)
+     * @param upsertLineItemCreativesRequest The creatives to add or update. (required)
      * @return UpsertLineItemCreativesResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -5203,7 +5741,7 @@ public class CampaignApi {
      * /experimental/retail-media/line-items/{line-item-id}/creatives/upsert
      * Add or update creatives on a line item. &lt;br /&gt;    Resolves each supplied stable creative identifier to its latest revision and  associates those revisions with the line item&#39;s proposal.
      * @param lineItemId The line item id. (required)
-     * @param upsertLineItemCreativesRequest The creatives to upsert. (required)
+     * @param upsertLineItemCreativesRequest The creatives to add or update. (required)
      * @return ApiResponse&lt;UpsertLineItemCreativesResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -5222,7 +5760,7 @@ public class CampaignApi {
      * /experimental/retail-media/line-items/{line-item-id}/creatives/upsert (asynchronously)
      * Add or update creatives on a line item. &lt;br /&gt;    Resolves each supplied stable creative identifier to its latest revision and  associates those revisions with the line item&#39;s proposal.
      * @param lineItemId The line item id. (required)
-     * @param upsertLineItemCreativesRequest The creatives to upsert. (required)
+     * @param upsertLineItemCreativesRequest The creatives to add or update. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

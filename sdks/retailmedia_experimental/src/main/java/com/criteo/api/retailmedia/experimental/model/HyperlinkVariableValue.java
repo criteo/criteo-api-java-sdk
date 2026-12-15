@@ -44,7 +44,7 @@ import java.util.Set;
 import com.criteo.api.retailmedia.experimental.JSON;
 
 /**
- * A value of a template hyperlink variable
+ * The value of a hyperlink variable.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class HyperlinkVariableValue {
@@ -62,10 +62,10 @@ public class HyperlinkVariableValue {
   }
 
    /**
-   * The url to redirect to
+   * The URL the shopper is sent to.
    * @return url
   **/
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
 
   public String getUrl() {
     return url;

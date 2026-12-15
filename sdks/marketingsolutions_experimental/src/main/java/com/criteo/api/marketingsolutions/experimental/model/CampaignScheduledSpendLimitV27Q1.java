@@ -115,7 +115,7 @@ public class CampaignScheduledSpendLimitV27Q1 {
   private SpendLimitRenewalEnum spendLimitRenewal;
 
   /**
-   * Controls whether the campaign has a spend limit.  - \&quot;capped\&quot;: a spend limit applies, spendLimitAmount.value is non-null, and spendLimitRenewal is \&quot;daily\&quot;, \&quot;monthly\&quot;, or \&quot;lifetime\&quot;.  - \&quot;uncapped\&quot;: no spend limit applies, spendLimitAmount.value is null, and spendLimitRenewal is \&quot;unknown\&quot;.
+   * Controls whether the campaign has a spend limit.  - \&quot;capped\&quot;: a spend limit applies, spendLimitAmount.value is non-null, and spendLimitRenewal is \&quot;daily\&quot;, \&quot;monthly\&quot;, or \&quot;lifetime\&quot;.  - \&quot;uncapped\&quot;: no spend limit applies, spendLimitAmount.value is null, and spendLimitRenewal is \&quot;undefined\&quot;.
    */
   @JsonAdapter(SpendLimitTypeEnum.Adapter.class)
   public enum SpendLimitTypeEnum {
@@ -245,7 +245,7 @@ public class CampaignScheduledSpendLimitV27Q1 {
   }
 
    /**
-   * Controls whether the campaign has a spend limit.  - \&quot;capped\&quot;: a spend limit applies, spendLimitAmount.value is non-null, and spendLimitRenewal is \&quot;daily\&quot;, \&quot;monthly\&quot;, or \&quot;lifetime\&quot;.  - \&quot;uncapped\&quot;: no spend limit applies, spendLimitAmount.value is null, and spendLimitRenewal is \&quot;unknown\&quot;.
+   * Controls whether the campaign has a spend limit.  - \&quot;capped\&quot;: a spend limit applies, spendLimitAmount.value is non-null, and spendLimitRenewal is \&quot;daily\&quot;, \&quot;monthly\&quot;, or \&quot;lifetime\&quot;.  - \&quot;uncapped\&quot;: no spend limit applies, spendLimitAmount.value is null, and spendLimitRenewal is \&quot;undefined\&quot;.
    * @return spendLimitType
   **/
   @javax.annotation.Nullable

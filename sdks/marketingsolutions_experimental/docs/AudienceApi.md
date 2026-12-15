@@ -206,7 +206,7 @@ public class Example {
 
 ## createAudienceSegments
 
-> AudienceSegmentEntityV1ListResponse createAudienceSegments(audienceSegmentBulkCreateInputV1)
+> AudienceSegmentEntityV2ListResponse createAudienceSegments(createAudienceSegmentV2ListRequest)
 
 /experimental/marketing-solutions/audience-segments/create
 
@@ -251,9 +251,9 @@ public class Example {
         // oauth.setAccessToken("YOUR ACCESS TOKEN");
 
         AudienceApi apiInstance = new AudienceApi(defaultClient);
-        AudienceSegmentBulkCreateInputV1 audienceSegmentBulkCreateInputV1 = new AudienceSegmentBulkCreateInputV1(); // AudienceSegmentBulkCreateInputV1 | Segment creation parameter
+        CreateAudienceSegmentV2ListRequest createAudienceSegmentV2ListRequest = new CreateAudienceSegmentV2ListRequest(); // CreateAudienceSegmentV2ListRequest | Segment creation parameter
         try {
-            AudienceSegmentEntityV1ListResponse result = apiInstance.createAudienceSegments(audienceSegmentBulkCreateInputV1);
+            AudienceSegmentEntityV2ListResponse result = apiInstance.createAudienceSegments(createAudienceSegmentV2ListRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling AudienceApi#createAudienceSegments");
@@ -271,11 +271,11 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **audienceSegmentBulkCreateInputV1** | [**AudienceSegmentBulkCreateInputV1**](AudienceSegmentBulkCreateInputV1.md)| Segment creation parameter | |
+| **createAudienceSegmentV2ListRequest** | [**CreateAudienceSegmentV2ListRequest**](CreateAudienceSegmentV2ListRequest.md)| Segment creation parameter | |
 
 ### Return type
 
-[**AudienceSegmentEntityV1ListResponse**](AudienceSegmentEntityV1ListResponse.md)
+[**AudienceSegmentEntityV2ListResponse**](AudienceSegmentEntityV2ListResponse.md)
 
 ### Authorization
 
@@ -1281,7 +1281,7 @@ public class Example {
 
 ## searchAudienceSegments
 
-> AudienceSegmentEntityV1AudienceSegmentSearchMetadataV1ListResponse searchAudienceSegments(audienceSegmentSearchInputV1, limit, offset)
+> AudienceSegmentEntityV2AudienceSegmentSearchMetadataV1ListResponse searchAudienceSegments(searchAudienceSegmentV2Request, limit, offset)
 
 /experimental/marketing-solutions/audience-segments/search
 
@@ -1326,11 +1326,11 @@ public class Example {
         // oauth.setAccessToken("YOUR ACCESS TOKEN");
 
         AudienceApi apiInstance = new AudienceApi(defaultClient);
-        AudienceSegmentSearchInputV1 audienceSegmentSearchInputV1 = new AudienceSegmentSearchInputV1(); // AudienceSegmentSearchInputV1 | Segment search filters.
-        Integer limit = 50; // Integer | The number of elements to be returned. The default is 50 and the maximum is 100.
-        Integer offset = 0; // Integer | The (zero-based) offset into the collection. The default is 0.
+        SearchAudienceSegmentV2Request searchAudienceSegmentV2Request = new SearchAudienceSegmentV2Request(); // SearchAudienceSegmentV2Request | Segment search filters.
+        Integer limit = 56; // Integer | The number of elements to be returned. The default is 50 and the maximum is 100.
+        Integer offset = 56; // Integer | The (zero-based) offset into the collection. The default is 0.
         try {
-            AudienceSegmentEntityV1AudienceSegmentSearchMetadataV1ListResponse result = apiInstance.searchAudienceSegments(audienceSegmentSearchInputV1, limit, offset);
+            AudienceSegmentEntityV2AudienceSegmentSearchMetadataV1ListResponse result = apiInstance.searchAudienceSegments(searchAudienceSegmentV2Request, limit, offset);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling AudienceApi#searchAudienceSegments");
@@ -1348,13 +1348,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **audienceSegmentSearchInputV1** | [**AudienceSegmentSearchInputV1**](AudienceSegmentSearchInputV1.md)| Segment search filters. | |
-| **limit** | **Integer**| The number of elements to be returned. The default is 50 and the maximum is 100. | [optional] [default to 50] |
-| **offset** | **Integer**| The (zero-based) offset into the collection. The default is 0. | [optional] [default to 0] |
+| **searchAudienceSegmentV2Request** | [**SearchAudienceSegmentV2Request**](SearchAudienceSegmentV2Request.md)| Segment search filters. | |
+| **limit** | **Integer**| The number of elements to be returned. The default is 50 and the maximum is 100. | [optional] |
+| **offset** | **Integer**| The (zero-based) offset into the collection. The default is 0. | [optional] |
 
 ### Return type
 
-[**AudienceSegmentEntityV1AudienceSegmentSearchMetadataV1ListResponse**](AudienceSegmentEntityV1AudienceSegmentSearchMetadataV1ListResponse.md)
+[**AudienceSegmentEntityV2AudienceSegmentSearchMetadataV1ListResponse**](AudienceSegmentEntityV2AudienceSegmentSearchMetadataV1ListResponse.md)
 
 ### Authorization
 
@@ -1467,7 +1467,7 @@ public class Example {
 
 ## updateAudienceSegments
 
-> AudienceSegmentEntityV1ListResponse updateAudienceSegments(audienceSegmentBulkUpdateInputV1)
+> AudienceSegmentEntityV2ListResponse updateAudienceSegments(updateAudienceSegmentV2ListRequest)
 
 /experimental/marketing-solutions/audience-segments
 
@@ -1512,9 +1512,9 @@ public class Example {
         // oauth.setAccessToken("YOUR ACCESS TOKEN");
 
         AudienceApi apiInstance = new AudienceApi(defaultClient);
-        AudienceSegmentBulkUpdateInputV1 audienceSegmentBulkUpdateInputV1 = new AudienceSegmentBulkUpdateInputV1(); // AudienceSegmentBulkUpdateInputV1 | Segment Update request
+        UpdateAudienceSegmentV2ListRequest updateAudienceSegmentV2ListRequest = new UpdateAudienceSegmentV2ListRequest(); // UpdateAudienceSegmentV2ListRequest | Segment update request.
         try {
-            AudienceSegmentEntityV1ListResponse result = apiInstance.updateAudienceSegments(audienceSegmentBulkUpdateInputV1);
+            AudienceSegmentEntityV2ListResponse result = apiInstance.updateAudienceSegments(updateAudienceSegmentV2ListRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling AudienceApi#updateAudienceSegments");
@@ -1532,11 +1532,11 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **audienceSegmentBulkUpdateInputV1** | [**AudienceSegmentBulkUpdateInputV1**](AudienceSegmentBulkUpdateInputV1.md)| Segment Update request | |
+| **updateAudienceSegmentV2ListRequest** | [**UpdateAudienceSegmentV2ListRequest**](UpdateAudienceSegmentV2ListRequest.md)| Segment update request. | |
 
 ### Return type
 
-[**AudienceSegmentEntityV1ListResponse**](AudienceSegmentEntityV1ListResponse.md)
+[**AudienceSegmentEntityV2ListResponse**](AudienceSegmentEntityV2ListResponse.md)
 
 ### Authorization
 

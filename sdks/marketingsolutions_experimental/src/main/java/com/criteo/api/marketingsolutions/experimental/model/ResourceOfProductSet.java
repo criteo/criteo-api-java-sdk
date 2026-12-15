@@ -46,7 +46,7 @@ import java.util.Set;
 import com.criteo.api.marketingsolutions.experimental.JSON;
 
 /**
- * A class that represents an entity in a guild compliant way
+ * A class that represents a domain entity exposed by an API.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ResourceOfProductSet {
@@ -94,7 +94,7 @@ public class ResourceOfProductSet {
   }
 
    /**
-   * Get id
+   * Unique identifier of this resource.
    * @return id
   **/
   @javax.annotation.Nullable

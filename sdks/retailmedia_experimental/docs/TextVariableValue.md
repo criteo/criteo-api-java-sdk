@@ -2,13 +2,13 @@
 
 # TextVariableValue
 
-A value of a template text variable
+The value of a text variable.
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**text** | **String** | The displayed text |  |
+|**text** | **String** | The text displayed. Its length is limited by the variable&#39;s {maxChars}. |  |
 
 
 

@@ -15,6 +15,7 @@ package com.criteo.api.marketingsolutions.experimental.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.criteo.api.marketingsolutions.experimental.model.GenerationMethod;
 import com.criteo.api.marketingsolutions.experimental.model.ImageSlide;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -48,7 +49,7 @@ import java.util.Set;
 import com.criteo.api.marketingsolutions.experimental.JSON;
 
 /**
- * Coupons are static images applied on ad set which can be displayed within an ad and link to a landing page.
+ * Coupons are static images applied on ad set which can be displayed within an ad and link to a landing page.  generationMethod is the AI generation declaration of the whole coupon (all sizes and slides).
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class Coupon {
@@ -75,6 +76,10 @@ public class Coupon {
   public static final String SERIALIZED_NAME_FORMAT = "format";
   @SerializedName(SERIALIZED_NAME_FORMAT)
   private String format;
+
+  public static final String SERIALIZED_NAME_GENERATION_METHOD = "generationMethod";
+  @SerializedName(SERIALIZED_NAME_GENERATION_METHOD)
+  private GenerationMethod generationMethod;
 
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -244,6 +249,28 @@ public class Coupon {
 
   public void setFormat(String format) {
     this.format = format;
+  }
+
+
+  public Coupon generationMethod(GenerationMethod generationMethod) {
+    
+    this.generationMethod = generationMethod;
+    return this;
+  }
+
+   /**
+   * Get generationMethod
+   * @return generationMethod
+  **/
+  @javax.annotation.Nullable
+
+  public GenerationMethod getGenerationMethod() {
+    return generationMethod;
+  }
+
+
+  public void setGenerationMethod(GenerationMethod generationMethod) {
+    this.generationMethod = generationMethod;
   }
 
 
@@ -513,6 +540,7 @@ public class Coupon {
         Objects.equals(this.description, coupon.description) &&
         Objects.equals(this.endDate, coupon.endDate) &&
         Objects.equals(this.format, coupon.format) &&
+        Objects.equals(this.generationMethod, coupon.generationMethod) &&
         Objects.equals(this.id, coupon.id) &&
         Objects.equals(this.images, coupon.images) &&
         Objects.equals(this.landingPageUrl, coupon.landingPageUrl) &&
@@ -531,7 +559,7 @@ public class Coupon {
 
   @Override
   public int hashCode() {
-    return Objects.hash(adSetId, advertiserId, author, description, endDate, format, id, images, landingPageUrl, name, rotationsNumber, showDuration, showEvery, startDate, status, additionalProperties);
+    return Objects.hash(adSetId, advertiserId, author, description, endDate, format, generationMethod, id, images, landingPageUrl, name, rotationsNumber, showDuration, showEvery, startDate, status, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -551,6 +579,7 @@ public class Coupon {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    endDate: ").append(toIndentedString(endDate)).append("\n");
     sb.append("    format: ").append(toIndentedString(format)).append("\n");
+    sb.append("    generationMethod: ").append(toIndentedString(generationMethod)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    images: ").append(toIndentedString(images)).append("\n");
     sb.append("    landingPageUrl: ").append(toIndentedString(landingPageUrl)).append("\n");
@@ -589,6 +618,7 @@ public class Coupon {
     openapiFields.add("description");
     openapiFields.add("endDate");
     openapiFields.add("format");
+    openapiFields.add("generationMethod");
     openapiFields.add("id");
     openapiFields.add("images");
     openapiFields.add("landingPageUrl");
@@ -632,6 +662,10 @@ public class Coupon {
       }
       if ((jsonObj.get("format") != null && !jsonObj.get("format").isJsonNull()) && !jsonObj.get("format").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `format` to be a primitive type in the JSON string but got `%s`", jsonObj.get("format").toString()));
+      }
+      // validate the optional field `generationMethod`
+      if (jsonObj.get("generationMethod") != null && !jsonObj.get("generationMethod").isJsonNull()) {
+        GenerationMethod.validateJsonObject(jsonObj.getAsJsonObject("generationMethod"));
       }
       if ((jsonObj.get("id") != null && !jsonObj.get("id").isJsonNull()) && !jsonObj.get("id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));

@@ -44,7 +44,7 @@ import java.util.Set;
 import com.criteo.api.marketingsolutions.experimental.JSON;
 
 /**
- * Encapsulate the parameters needed to create or update a boosting configuration
+ * The multiplier to apply when boosting a product set for an ad.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class BoostingConfigurationRequest {

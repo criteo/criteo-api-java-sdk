@@ -46,7 +46,7 @@ import java.util.Set;
 import com.criteo.api.retailmedia.experimental.JSON;
 
 /**
- * A value of a template choice variable (among different accepted options)
+ * The value of a choice variable.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ChoiceVariableValue {
@@ -69,7 +69,7 @@ public class ChoiceVariableValue {
   }
 
    /**
-   * The chosen options
+   * The ids of the chosen options, between the variable&#39;s {minSelected} and {maxSelected}.
    * @return chosenOptions
   **/
   @javax.annotation.Nonnull

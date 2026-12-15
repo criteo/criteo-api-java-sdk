@@ -15,6 +15,7 @@ package com.criteo.api.marketingsolutions.experimental.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.criteo.api.marketingsolutions.experimental.model.GenerationMethod;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -55,6 +56,10 @@ public class ImageWriteAttributes {
   @SerializedName(SERIALIZED_NAME_BASE64_STRINGS)
   private List<String> base64Strings = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_GENERATION_METHODS = "generationMethods";
+  @SerializedName(SERIALIZED_NAME_GENERATION_METHODS)
+  private List<GenerationMethod> generationMethods = null;
+
   public static final String SERIALIZED_NAME_LANDING_PAGE_URL = "landingPageUrl";
   @SerializedName(SERIALIZED_NAME_LANDING_PAGE_URL)
   private URI landingPageUrl;
@@ -86,6 +91,36 @@ public class ImageWriteAttributes {
 
   public void setBase64Strings(List<String> base64Strings) {
     this.base64Strings = base64Strings;
+  }
+
+
+  public ImageWriteAttributes generationMethods(List<GenerationMethod> generationMethods) {
+    
+    this.generationMethods = generationMethods;
+    return this;
+  }
+
+  public ImageWriteAttributes addGenerationMethodsItem(GenerationMethod generationMethodsItem) {
+    if (this.generationMethods == null) {
+      this.generationMethods = new ArrayList<>();
+    }
+    this.generationMethods.add(generationMethodsItem);
+    return this;
+  }
+
+   /**
+   * Optional declarations parallel to base64Strings. When non-empty, the array must have the same length.  Every file is verified by its content credentials (C2PA): an AI claim found there replaces the declared  aiGenerated and aiModified and is stored with declaredBy c2pa. Without an AI claim the declaration is stored  with declaredBy selfDeclared, and an omitted entry is stored as not AI.
+   * @return generationMethods
+  **/
+  @javax.annotation.Nullable
+
+  public List<GenerationMethod> getGenerationMethods() {
+    return generationMethods;
+  }
+
+
+  public void setGenerationMethods(List<GenerationMethod> generationMethods) {
+    this.generationMethods = generationMethods;
   }
 
 
@@ -166,13 +201,14 @@ public class ImageWriteAttributes {
     }
     ImageWriteAttributes imageWriteAttributes = (ImageWriteAttributes) o;
     return Objects.equals(this.base64Strings, imageWriteAttributes.base64Strings) &&
+        Objects.equals(this.generationMethods, imageWriteAttributes.generationMethods) &&
         Objects.equals(this.landingPageUrl, imageWriteAttributes.landingPageUrl)&&
         Objects.equals(this.additionalProperties, imageWriteAttributes.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(base64Strings, landingPageUrl, additionalProperties);
+    return Objects.hash(base64Strings, generationMethods, landingPageUrl, additionalProperties);
   }
 
   @Override
@@ -180,6 +216,7 @@ public class ImageWriteAttributes {
     StringBuilder sb = new StringBuilder();
     sb.append("class ImageWriteAttributes {\n");
     sb.append("    base64Strings: ").append(toIndentedString(base64Strings)).append("\n");
+    sb.append("    generationMethods: ").append(toIndentedString(generationMethods)).append("\n");
     sb.append("    landingPageUrl: ").append(toIndentedString(landingPageUrl)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -205,6 +242,7 @@ public class ImageWriteAttributes {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
     openapiFields.add("base64Strings");
+    openapiFields.add("generationMethods");
     openapiFields.add("landingPageUrl");
 
     // a set of required properties/fields (JSON key names)
@@ -237,6 +275,20 @@ public class ImageWriteAttributes {
         throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
       } else if (!jsonObj.get("base64Strings").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `base64Strings` to be an array in the JSON string but got `%s`", jsonObj.get("base64Strings").toString()));
+      }
+      if (jsonObj.get("generationMethods") != null && !jsonObj.get("generationMethods").isJsonNull()) {
+        JsonArray jsonArraygenerationMethods = jsonObj.getAsJsonArray("generationMethods");
+        if (jsonArraygenerationMethods != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("generationMethods").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `generationMethods` to be an array in the JSON string but got `%s`", jsonObj.get("generationMethods").toString()));
+          }
+
+          // validate the optional field `generationMethods` (array)
+          for (int i = 0; i < jsonArraygenerationMethods.size(); i++) {
+            GenerationMethod.validateJsonObject(jsonArraygenerationMethods.get(i).getAsJsonObject());
+          };
+        }
       }
       if (!jsonObj.get("landingPageUrl").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `landingPageUrl` to be a primitive type in the JSON string but got `%s`", jsonObj.get("landingPageUrl").toString()));

@@ -2,7 +2,7 @@
 
 # LineItemCheck
 
-The servability diagnostic result for a line item.
+Diagnostic results for a line item.
 
 ## Properties
 

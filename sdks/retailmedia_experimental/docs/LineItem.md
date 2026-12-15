@@ -2,24 +2,23 @@
 
 # LineItem
 
-Line Item search attributes
+A unit of ad delivery configuration within a campaign. It defines how a specific subset of ads  is targeted.
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**accountId** | **String** | The account id of the associated account. |  [optional] |
-|**budgetStatus** | [**BudgetStatusEnum**](#BudgetStatusEnum) | Indicates whether the line item has budget headroom to serve ads. |  [optional] |
-|**buyType** | [**BuyTypeEnum**](#BuyTypeEnum) | The buy type of the line item. |  [optional] |
-|**campaignId** | **String** | The campaign id of the associated campaign. |  [optional] |
-|**flightDates** | [**FlightDates**](FlightDates.md) |  |  [optional] |
-|**isPaused** | **Boolean** | Indicates whether the line item is paused. |  [optional] |
-|**lineItemId** | **String** | The id of the line item. |  [optional] |
-|**lineItemName** | **String** | The name of the line item. |  [optional] |
-|**lineItemType** | [**LineItemTypeEnum**](#LineItemTypeEnum) | The type of the line item. |  [optional] |
-|**onsiteDisplay** | [**OnsiteDisplayAttributes**](OnsiteDisplayAttributes.md) |  |  [optional] |
-|**retailerId** | **String** | The retailer id of the associated retailer. |  [optional] |
-|**serveToOptOutUser** | **Boolean** | Whether to serve ads to users who have opted out of personalization. |  [optional] |
+|**budgetStatus** | [**BudgetStatusEnum**](#BudgetStatusEnum) | Indicates whether the line item has budget headroom to serve ads. |  |
+|**campaignId** | **String** | The campaign id of the associated campaign. |  |
+|**defaultBid** | **Double** | The adaptive default bid. |  [optional] |
+|**effectiveFlightDates** | [**FlightDatesModel**](FlightDatesModel.md) |  |  [optional] |
+|**isPaused** | **Boolean** | Indicates whether the line item is paused. |  |
+|**lineItemId** | **String** | The unique identifier of the line item. |  |
+|**lineItemName** | **String** | The name of the line item. |  |
+|**onsiteDisplayDetails** | [**OnsiteDisplayLineItemDetails**](OnsiteDisplayLineItemDetails.md) |  |  [optional] |
+|**retailerId** | **String** | The retailer id of the associated retailer. |  |
+|**serveToOptOutUser** | **Boolean** | Whether ads are served to users who have opted out of personalization. |  |
+|**type** | [**TypeEnum**](#TypeEnum) | The type of the line item. |  |
 
 
 
@@ -35,17 +34,7 @@ Line Item search attributes
 
 
 
-## Enum: BuyTypeEnum
-
-| Name | Value |
-|---- | -----|
-| AUCTION | &quot;Auction&quot; |
-| PREFERREDDEALS | &quot;PreferredDeals&quot; |
-| SPONSORSHIP | &quot;Sponsorship&quot; |
-
-
-
-## Enum: LineItemTypeEnum
+## Enum: TypeEnum
 
 | Name | Value |
 |---- | -----|

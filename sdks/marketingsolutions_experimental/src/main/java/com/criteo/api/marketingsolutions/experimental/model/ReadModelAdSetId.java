@@ -49,6 +49,10 @@ import com.criteo.api.marketingsolutions.experimental.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ReadModelAdSetId {
+  public static final String SERIALIZED_NAME_ATTRIBUTES = "attributes";
+  @SerializedName(SERIALIZED_NAME_ATTRIBUTES)
+  private Object attributes;
+
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
   private String id;
@@ -69,6 +73,28 @@ public class ReadModelAdSetId {
     this.id = id;
     this.type = type;
   }
+
+  public ReadModelAdSetId attributes(Object attributes) {
+    
+    this.attributes = attributes;
+    return this;
+  }
+
+   /**
+   * ad set id model
+   * @return attributes
+  **/
+  @javax.annotation.Nullable
+
+  public Object getAttributes() {
+    return attributes;
+  }
+
+
+  public void setAttributes(Object attributes) {
+    this.attributes = attributes;
+  }
+
 
    /**
    * Id of the entity
@@ -150,7 +176,8 @@ public class ReadModelAdSetId {
       return false;
     }
     ReadModelAdSetId readModelAdSetId = (ReadModelAdSetId) o;
-    return Objects.equals(this.id, readModelAdSetId.id) &&
+    return Objects.equals(this.attributes, readModelAdSetId.attributes) &&
+        Objects.equals(this.id, readModelAdSetId.id) &&
         Objects.equals(this.type, readModelAdSetId.type)&&
         Objects.equals(this.additionalProperties, readModelAdSetId.additionalProperties);
   }
@@ -161,7 +188,7 @@ public class ReadModelAdSetId {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, type, additionalProperties);
+    return Objects.hash(attributes, id, type, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -175,6 +202,7 @@ public class ReadModelAdSetId {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ReadModelAdSetId {\n");
+    sb.append("    attributes: ").append(toIndentedString(attributes)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -200,6 +228,7 @@ public class ReadModelAdSetId {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
+    openapiFields.add("attributes");
     openapiFields.add("id");
     openapiFields.add("type");
 

@@ -53,7 +53,7 @@ import java.util.Set;
 import com.criteo.api.retailmedia.experimental.JSON;
 
 /**
- * The servability diagnostic result for a line item.
+ * Diagnostic results for a line item.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class LineItemCheck {

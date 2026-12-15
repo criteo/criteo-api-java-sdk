@@ -115,6 +115,10 @@ public class CampaignCreateModel {
   @SerializedName(SERIALIZED_NAME_BUY_TYPE)
   private BuyTypeEnum buyType;
 
+  public static final String SERIALIZED_NAME_CAMPAIGN_NAME = "campaignName";
+  @SerializedName(SERIALIZED_NAME_CAMPAIGN_NAME)
+  private String campaignName;
+
   /**
    * Type of campaign, set only on creation.
    */
@@ -173,10 +177,6 @@ public class CampaignCreateModel {
   public static final String SERIALIZED_NAME_DRAWABLE_BALANCE_IDS = "drawableBalanceIds";
   @SerializedName(SERIALIZED_NAME_DRAWABLE_BALANCE_IDS)
   private List<String> drawableBalanceIds = null;
-
-  public static final String SERIALIZED_NAME_NAME = "name";
-  @SerializedName(SERIALIZED_NAME_NAME)
-  private String name;
 
   /**
    * Objective the campaign is optimized for. The platform derives the line item budgets from the  campaign budget to serve it. SponsoredProducts accepts clicks, conversion and revenue;  OnsiteDisplay accepts impressions.
@@ -383,6 +383,28 @@ public class CampaignCreateModel {
   }
 
 
+  public CampaignCreateModel campaignName(String campaignName) {
+    
+    this.campaignName = campaignName;
+    return this;
+  }
+
+   /**
+   * Get campaignName
+   * @return campaignName
+  **/
+  @javax.annotation.Nonnull
+
+  public String getCampaignName() {
+    return campaignName;
+  }
+
+
+  public void setCampaignName(String campaignName) {
+    this.campaignName = campaignName;
+  }
+
+
   public CampaignCreateModel campaignType(CampaignTypeEnum campaignType) {
     
     this.campaignType = campaignType;
@@ -454,28 +476,6 @@ public class CampaignCreateModel {
 
   public void setDrawableBalanceIds(List<String> drawableBalanceIds) {
     this.drawableBalanceIds = drawableBalanceIds;
-  }
-
-
-  public CampaignCreateModel name(String name) {
-    
-    this.name = name;
-    return this;
-  }
-
-   /**
-   * Get name
-   * @return name
-  **/
-  @javax.annotation.Nonnull
-
-  public String getName() {
-    return name;
-  }
-
-
-  public void setName(String name) {
-    this.name = name;
   }
 
 
@@ -581,10 +581,10 @@ public class CampaignCreateModel {
         Objects.equals(this.billByRetailerId, campaignCreateModel.billByRetailerId) &&
         Objects.equals(this.budgetDetails, campaignCreateModel.budgetDetails) &&
         Objects.equals(this.buyType, campaignCreateModel.buyType) &&
+        Objects.equals(this.campaignName, campaignCreateModel.campaignName) &&
         Objects.equals(this.campaignType, campaignCreateModel.campaignType) &&
         Objects.equals(this.companyName, campaignCreateModel.companyName) &&
         Objects.equals(this.drawableBalanceIds, campaignCreateModel.drawableBalanceIds) &&
-        Objects.equals(this.name, campaignCreateModel.name) &&
         Objects.equals(this.objective, campaignCreateModel.objective) &&
         Objects.equals(this.onBehalfCompanyName, campaignCreateModel.onBehalfCompanyName) &&
         Objects.equals(this.regulatedCategory, campaignCreateModel.regulatedCategory) &&
@@ -597,7 +597,7 @@ public class CampaignCreateModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(attributionSettings, billByRetailerId, budgetDetails, buyType, campaignType, companyName, drawableBalanceIds, name, objective, onBehalfCompanyName, regulatedCategory, scheduleDetails);
+    return Objects.hash(attributionSettings, billByRetailerId, budgetDetails, buyType, campaignName, campaignType, companyName, drawableBalanceIds, objective, onBehalfCompanyName, regulatedCategory, scheduleDetails);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -615,10 +615,10 @@ public class CampaignCreateModel {
     sb.append("    billByRetailerId: ").append(toIndentedString(billByRetailerId)).append("\n");
     sb.append("    budgetDetails: ").append(toIndentedString(budgetDetails)).append("\n");
     sb.append("    buyType: ").append(toIndentedString(buyType)).append("\n");
+    sb.append("    campaignName: ").append(toIndentedString(campaignName)).append("\n");
     sb.append("    campaignType: ").append(toIndentedString(campaignType)).append("\n");
     sb.append("    companyName: ").append(toIndentedString(companyName)).append("\n");
     sb.append("    drawableBalanceIds: ").append(toIndentedString(drawableBalanceIds)).append("\n");
-    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    objective: ").append(toIndentedString(objective)).append("\n");
     sb.append("    onBehalfCompanyName: ").append(toIndentedString(onBehalfCompanyName)).append("\n");
     sb.append("    regulatedCategory: ").append(toIndentedString(regulatedCategory)).append("\n");
@@ -649,10 +649,10 @@ public class CampaignCreateModel {
     openapiFields.add("billByRetailerId");
     openapiFields.add("budgetDetails");
     openapiFields.add("buyType");
+    openapiFields.add("campaignName");
     openapiFields.add("campaignType");
     openapiFields.add("companyName");
     openapiFields.add("drawableBalanceIds");
-    openapiFields.add("name");
     openapiFields.add("objective");
     openapiFields.add("onBehalfCompanyName");
     openapiFields.add("regulatedCategory");
@@ -662,8 +662,8 @@ public class CampaignCreateModel {
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("budgetDetails");
     openapiRequiredFields.add("buyType");
+    openapiRequiredFields.add("campaignName");
     openapiRequiredFields.add("campaignType");
-    openapiRequiredFields.add("name");
     openapiRequiredFields.add("objective");
     openapiRequiredFields.add("scheduleDetails");
   }
@@ -707,6 +707,9 @@ public class CampaignCreateModel {
       if (!jsonObj.get("buyType").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `buyType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("buyType").toString()));
       }
+      if (!jsonObj.get("campaignName").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `campaignName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("campaignName").toString()));
+      }
       if (!jsonObj.get("campaignType").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `campaignType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("campaignType").toString()));
       }
@@ -716,9 +719,6 @@ public class CampaignCreateModel {
       // ensure the optional json data is an array if present
       if (jsonObj.get("drawableBalanceIds") != null && !jsonObj.get("drawableBalanceIds").isJsonNull() && !jsonObj.get("drawableBalanceIds").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `drawableBalanceIds` to be an array in the JSON string but got `%s`", jsonObj.get("drawableBalanceIds").toString()));
-      }
-      if (!jsonObj.get("name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
       if (!jsonObj.get("objective").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `objective` to be a primitive type in the JSON string but got `%s`", jsonObj.get("objective").toString()));

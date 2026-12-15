@@ -9,7 +9,7 @@ A display product associated with a line item.
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**approvalStatus** | [**ApprovalStatusEnum**](#ApprovalStatusEnum) | The approval status of the product. |  [optional] |
-|**productId** | **String** | The identifier of the product. |  [optional] |
+|**productId** | **String** | The identifier of the product. |  |
 
 
 

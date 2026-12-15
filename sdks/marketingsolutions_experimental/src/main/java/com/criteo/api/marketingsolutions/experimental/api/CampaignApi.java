@@ -32,33 +32,32 @@ import com.criteo.api.marketingsolutions.experimental.model.AdSetAudienceLinkInp
 import com.criteo.api.marketingsolutions.experimental.model.AdSetCategoryBidListResponse;
 import com.criteo.api.marketingsolutions.experimental.model.AdSetDisplayMultiplierListResponse;
 import com.criteo.api.marketingsolutions.experimental.model.AdSetSearchRequestV27Q1;
+import com.criteo.api.marketingsolutions.experimental.model.AdSetServerToServerTrackingsV27Q1Response;
 import com.criteo.api.marketingsolutions.experimental.model.AdSetTargetingDealIdsDisableResultResponse;
 import com.criteo.api.marketingsolutions.experimental.model.AdSetTargetingDealIdsResponse;
 import com.criteo.api.marketingsolutions.experimental.model.AdSetTargetingDealIdsSetResultResponse;
 import com.criteo.api.marketingsolutions.experimental.model.AdSetTargetingVideoPositioningDisableResultResponse;
 import com.criteo.api.marketingsolutions.experimental.model.AdSetTargetingVideoPositioningResponse;
 import com.criteo.api.marketingsolutions.experimental.model.AdSetTargetingVideoPositioningSetResultResponse;
+import com.criteo.api.marketingsolutions.experimental.model.AdSetV27Q1ListResponse;
+import com.criteo.api.marketingsolutions.experimental.model.AdSetV27Q1Response;
 import com.criteo.api.marketingsolutions.experimental.model.ApiRequestOfTargetingEntity;
 import com.criteo.api.marketingsolutions.experimental.model.ApiResponseOfTargetingEntity;
 import com.criteo.api.marketingsolutions.experimental.model.CampaignSearchRequestV27Q1;
 import com.criteo.api.marketingsolutions.experimental.model.CampaignV23Q1Response;
 import com.criteo.api.marketingsolutions.experimental.model.CampaignV27Q1ListResponse;
-import com.criteo.api.marketingsolutions.experimental.model.CreateAdSetV26Q1Request;
+import com.criteo.api.marketingsolutions.experimental.model.CreateAdSetV27Q1Request;
 import com.criteo.api.marketingsolutions.experimental.model.CreateCampaignRequest;
+import com.criteo.api.marketingsolutions.experimental.model.IdAdSetV27Q1ListResponse;
+import com.criteo.api.marketingsolutions.experimental.model.IdCampaignV27Q1ListResponse;
 import com.criteo.api.marketingsolutions.experimental.model.PatchAdSetCategoryBidListRequest;
 import com.criteo.api.marketingsolutions.experimental.model.PatchAdSetCategoryBidResultListResponse;
 import com.criteo.api.marketingsolutions.experimental.model.PatchAdSetDisplayMultiplierListRequest;
 import com.criteo.api.marketingsolutions.experimental.model.PatchAdSetDisplayMultiplierResultListResponse;
 import com.criteo.api.marketingsolutions.experimental.model.PatchCampaignV27Q1ListRequest;
-import com.criteo.api.marketingsolutions.experimental.model.PatchResultCampaignV27Q1ListResponse;
 import com.criteo.api.marketingsolutions.experimental.model.RequestsAdSetId;
-import com.criteo.api.marketingsolutions.experimental.model.RequestsPatchAdSetV26Q1;
-import com.criteo.api.marketingsolutions.experimental.model.ResponseReadAdSetV26Q1;
+import com.criteo.api.marketingsolutions.experimental.model.RequestsPatchAdSetV27Q1;
 import com.criteo.api.marketingsolutions.experimental.model.ResponsesAdSetId;
-import com.criteo.api.marketingsolutions.experimental.model.ResponsesAdSetIdV26Q1;
-import com.criteo.api.marketingsolutions.experimental.model.ResponsesReadAdSetV27Q1;
-import com.criteo.api.marketingsolutions.experimental.model.SellerReportDataResponse;
-import com.criteo.api.marketingsolutions.experimental.model.SellerReportRequestRequest;
 import com.criteo.api.marketingsolutions.experimental.model.SetAdSetTargetingDealIdsRequest;
 import com.criteo.api.marketingsolutions.experimental.model.SetAdSetTargetingVideoPositioningRequest;
 import com.criteo.api.marketingsolutions.experimental.model.SupplyVendorListResponse;
@@ -109,7 +108,7 @@ public class CampaignApi {
 
     /**
      * Build call for createAdSet
-     * @param createAdSetV26Q1Request the ad sets to create (required)
+     * @param createAdSetV27Q1Request the ad sets to create (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -119,7 +118,7 @@ public class CampaignApi {
         <tr><td> 201 </td><td> The ad set that has been created and errors / warnings </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAdSetCall(CreateAdSetV26Q1Request createAdSetV26Q1Request, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call createAdSetCall(CreateAdSetV27Q1Request createAdSetV27Q1Request, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -133,7 +132,7 @@ public class CampaignApi {
             basePath = null;
         }
 
-        Object localVarPostBody = createAdSetV26Q1Request;
+        Object localVarPostBody = createAdSetV27Q1Request;
 
         // create path and map variables
         String localVarPath = "/experimental/marketing-solutions/ad-sets";
@@ -165,21 +164,21 @@ public class CampaignApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createAdSetValidateBeforeCall(CreateAdSetV26Q1Request createAdSetV26Q1Request, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'createAdSetV26Q1Request' is set
-        if (createAdSetV26Q1Request == null) {
-            throw new ApiException("Missing the required parameter 'createAdSetV26Q1Request' when calling createAdSet(Async)");
+    private okhttp3.Call createAdSetValidateBeforeCall(CreateAdSetV27Q1Request createAdSetV27Q1Request, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'createAdSetV27Q1Request' is set
+        if (createAdSetV27Q1Request == null) {
+            throw new ApiException("Missing the required parameter 'createAdSetV27Q1Request' when calling createAdSet(Async)");
         }
 
-        return createAdSetCall(createAdSetV26Q1Request, _callback);
+        return createAdSetCall(createAdSetV27Q1Request, _callback);
 
     }
 
     /**
      * /experimental/marketing-solutions/ad-sets
      * Create an ad set with the provided parameters
-     * @param createAdSetV26Q1Request the ad sets to create (required)
-     * @return ResponseReadAdSetV26Q1
+     * @param createAdSetV27Q1Request the ad sets to create (required)
+     * @return AdSetV27Q1Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -187,16 +186,16 @@ public class CampaignApi {
         <tr><td> 201 </td><td> The ad set that has been created and errors / warnings </td><td>  -  </td></tr>
      </table>
      */
-    public ResponseReadAdSetV26Q1 createAdSet(CreateAdSetV26Q1Request createAdSetV26Q1Request) throws ApiException {
-        ApiResponse<ResponseReadAdSetV26Q1> localVarResp = createAdSetWithHttpInfo(createAdSetV26Q1Request);
+    public AdSetV27Q1Response createAdSet(CreateAdSetV27Q1Request createAdSetV27Q1Request) throws ApiException {
+        ApiResponse<AdSetV27Q1Response> localVarResp = createAdSetWithHttpInfo(createAdSetV27Q1Request);
         return localVarResp.getData();
     }
 
     /**
      * /experimental/marketing-solutions/ad-sets
      * Create an ad set with the provided parameters
-     * @param createAdSetV26Q1Request the ad sets to create (required)
-     * @return ApiResponse&lt;ResponseReadAdSetV26Q1&gt;
+     * @param createAdSetV27Q1Request the ad sets to create (required)
+     * @return ApiResponse&lt;AdSetV27Q1Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -204,16 +203,16 @@ public class CampaignApi {
         <tr><td> 201 </td><td> The ad set that has been created and errors / warnings </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ResponseReadAdSetV26Q1> createAdSetWithHttpInfo(CreateAdSetV26Q1Request createAdSetV26Q1Request) throws ApiException {
-        okhttp3.Call localVarCall = createAdSetValidateBeforeCall(createAdSetV26Q1Request, null);
-        Type localVarReturnType = new TypeToken<ResponseReadAdSetV26Q1>(){}.getType();
+    public ApiResponse<AdSetV27Q1Response> createAdSetWithHttpInfo(CreateAdSetV27Q1Request createAdSetV27Q1Request) throws ApiException {
+        okhttp3.Call localVarCall = createAdSetValidateBeforeCall(createAdSetV27Q1Request, null);
+        Type localVarReturnType = new TypeToken<AdSetV27Q1Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * /experimental/marketing-solutions/ad-sets (asynchronously)
      * Create an ad set with the provided parameters
-     * @param createAdSetV26Q1Request the ad sets to create (required)
+     * @param createAdSetV27Q1Request the ad sets to create (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -223,10 +222,10 @@ public class CampaignApi {
         <tr><td> 201 </td><td> The ad set that has been created and errors / warnings </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAdSetAsync(CreateAdSetV26Q1Request createAdSetV26Q1Request, final ApiCallback<ResponseReadAdSetV26Q1> _callback) throws ApiException {
+    public okhttp3.Call createAdSetAsync(CreateAdSetV27Q1Request createAdSetV27Q1Request, final ApiCallback<AdSetV27Q1Response> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createAdSetValidateBeforeCall(createAdSetV26Q1Request, _callback);
-        Type localVarReturnType = new TypeToken<ResponseReadAdSetV26Q1>(){}.getType();
+        okhttp3.Call localVarCall = createAdSetValidateBeforeCall(createAdSetV27Q1Request, _callback);
+        Type localVarReturnType = new TypeToken<AdSetV27Q1Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -350,130 +349,6 @@ public class CampaignApi {
 
         okhttp3.Call localVarCall = createCampaignValidateBeforeCall(createCampaignRequest, _callback);
         Type localVarReturnType = new TypeToken<CampaignV23Q1Response>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-    /**
-     * Build call for createMarketplaceStatsReport
-     * @param sellerReportRequestRequest The seller report filters, dimensions, metrics, and output format. (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createMarketplaceStatsReportCall(SellerReportRequestRequest sellerReportRequestRequest, final ApiCallback _callback) throws ApiException {
-        String basePath = null;
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = sellerReportRequestRequest;
-
-        // create path and map variables
-        String localVarPath = "/experimental/marketing-solutions/marketplace-performance-outcomes/stats/report";
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "application/json",
-            "text/csv"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] { "oauth", "oauth" };
-        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call createMarketplaceStatsReportValidateBeforeCall(SellerReportRequestRequest sellerReportRequestRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'sellerReportRequestRequest' is set
-        if (sellerReportRequestRequest == null) {
-            throw new ApiException("Missing the required parameter 'sellerReportRequestRequest' when calling createMarketplaceStatsReport(Async)");
-        }
-
-        return createMarketplaceStatsReportCall(sellerReportRequestRequest, _callback);
-
-    }
-
-    /**
-     * /experimental/marketing-solutions/marketplace-performance-outcomes/stats/report
-     * Generates a seller performance report synchronously and returns the report data directly in the response payload.
-     * @param sellerReportRequestRequest The seller report filters, dimensions, metrics, and output format. (required)
-     * @return SellerReportDataResponse
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
-     </table>
-     */
-    public SellerReportDataResponse createMarketplaceStatsReport(SellerReportRequestRequest sellerReportRequestRequest) throws ApiException {
-        ApiResponse<SellerReportDataResponse> localVarResp = createMarketplaceStatsReportWithHttpInfo(sellerReportRequestRequest);
-        return localVarResp.getData();
-    }
-
-    /**
-     * /experimental/marketing-solutions/marketplace-performance-outcomes/stats/report
-     * Generates a seller performance report synchronously and returns the report data directly in the response payload.
-     * @param sellerReportRequestRequest The seller report filters, dimensions, metrics, and output format. (required)
-     * @return ApiResponse&lt;SellerReportDataResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<SellerReportDataResponse> createMarketplaceStatsReportWithHttpInfo(SellerReportRequestRequest sellerReportRequestRequest) throws ApiException {
-        okhttp3.Call localVarCall = createMarketplaceStatsReportValidateBeforeCall(sellerReportRequestRequest, null);
-        Type localVarReturnType = new TypeToken<SellerReportDataResponse>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    /**
-     * /experimental/marketing-solutions/marketplace-performance-outcomes/stats/report (asynchronously)
-     * Generates a seller performance report synchronously and returns the report data directly in the response payload.
-     * @param sellerReportRequestRequest The seller report filters, dimensions, metrics, and output format. (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Success </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createMarketplaceStatsReportAsync(SellerReportRequestRequest sellerReportRequestRequest, final ApiCallback<SellerReportDataResponse> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = createMarketplaceStatsReportValidateBeforeCall(sellerReportRequestRequest, _callback);
-        Type localVarReturnType = new TypeToken<SellerReportDataResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -991,14 +866,14 @@ public class CampaignApi {
     }
     /**
      * Build call for disableAdSetTargetingDealIds
-     * @param adSetId Id of the Ad Set (required)
+     * @param adSetId Id of the ad set. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The outcome of the operation, with any errors or warnings. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call disableAdSetTargetingDealIdsCall(String adSetId, final ApiCallback _callback) throws ApiException {
@@ -1059,14 +934,14 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/deal-ids/disable
-     * Disable the Deal Id Targeting configuration for the ad set whose id is specified
-     * @param adSetId Id of the Ad Set (required)
+     * Disable the deal id targeting of an ad set &lt;br /&gt; Disables the deal id targeting of the ad set.
+     * @param adSetId Id of the ad set. (required)
      * @return AdSetTargetingDealIdsDisableResultResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The outcome of the operation, with any errors or warnings. </td><td>  -  </td></tr>
      </table>
      */
     public AdSetTargetingDealIdsDisableResultResponse disableAdSetTargetingDealIds(String adSetId) throws ApiException {
@@ -1076,14 +951,14 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/deal-ids/disable
-     * Disable the Deal Id Targeting configuration for the ad set whose id is specified
-     * @param adSetId Id of the Ad Set (required)
+     * Disable the deal id targeting of an ad set &lt;br /&gt; Disables the deal id targeting of the ad set.
+     * @param adSetId Id of the ad set. (required)
      * @return ApiResponse&lt;AdSetTargetingDealIdsDisableResultResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The outcome of the operation, with any errors or warnings. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<AdSetTargetingDealIdsDisableResultResponse> disableAdSetTargetingDealIdsWithHttpInfo(String adSetId) throws ApiException {
@@ -1094,15 +969,15 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/deal-ids/disable (asynchronously)
-     * Disable the Deal Id Targeting configuration for the ad set whose id is specified
-     * @param adSetId Id of the Ad Set (required)
+     * Disable the deal id targeting of an ad set &lt;br /&gt; Disables the deal id targeting of the ad set.
+     * @param adSetId Id of the ad set. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The outcome of the operation, with any errors or warnings. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call disableAdSetTargetingDealIdsAsync(String adSetId, final ApiCallback<AdSetTargetingDealIdsDisableResultResponse> _callback) throws ApiException {
@@ -1114,14 +989,14 @@ public class CampaignApi {
     }
     /**
      * Build call for disableAdSetTargetingVideoPositioning
-     * @param adSetId Id of the Ad Set (required)
+     * @param adSetId Id of the ad set. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The outcome of the operation, with any errors or warnings. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call disableAdSetTargetingVideoPositioningCall(String adSetId, final ApiCallback _callback) throws ApiException {
@@ -1182,14 +1057,14 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/video-positioning/disable
-     * Disable the Video Positioning Targeting configuration for the ad set whose id is specified
-     * @param adSetId Id of the Ad Set (required)
+     * Disable the video positioning targeting of an ad set &lt;br /&gt; Disables the video positioning targeting of the ad set.
+     * @param adSetId Id of the ad set. (required)
      * @return AdSetTargetingVideoPositioningDisableResultResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The outcome of the operation, with any errors or warnings. </td><td>  -  </td></tr>
      </table>
      */
     public AdSetTargetingVideoPositioningDisableResultResponse disableAdSetTargetingVideoPositioning(String adSetId) throws ApiException {
@@ -1199,14 +1074,14 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/video-positioning/disable
-     * Disable the Video Positioning Targeting configuration for the ad set whose id is specified
-     * @param adSetId Id of the Ad Set (required)
+     * Disable the video positioning targeting of an ad set &lt;br /&gt; Disables the video positioning targeting of the ad set.
+     * @param adSetId Id of the ad set. (required)
      * @return ApiResponse&lt;AdSetTargetingVideoPositioningDisableResultResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The outcome of the operation, with any errors or warnings. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<AdSetTargetingVideoPositioningDisableResultResponse> disableAdSetTargetingVideoPositioningWithHttpInfo(String adSetId) throws ApiException {
@@ -1217,15 +1092,15 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/video-positioning/disable (asynchronously)
-     * Disable the Video Positioning Targeting configuration for the ad set whose id is specified
-     * @param adSetId Id of the Ad Set (required)
+     * Disable the video positioning targeting of an ad set &lt;br /&gt; Disables the video positioning targeting of the ad set.
+     * @param adSetId Id of the ad set. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The outcome of the operation, with any errors or warnings. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call disableAdSetTargetingVideoPositioningAsync(String adSetId, final ApiCallback<AdSetTargetingVideoPositioningDisableResultResponse> _callback) throws ApiException {
@@ -1305,9 +1180,9 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}
-     * Get the data for the specified ad set
+     * Get the data for the specified ad set.
      * @param adSetId Id of the ad set (required)
-     * @return ResponseReadAdSetV26Q1
+     * @return AdSetV27Q1Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -1315,16 +1190,16 @@ public class CampaignApi {
         <tr><td> 200 </td><td> data for the ad set </td><td>  -  </td></tr>
      </table>
      */
-    public ResponseReadAdSetV26Q1 getAdSet(String adSetId) throws ApiException {
-        ApiResponse<ResponseReadAdSetV26Q1> localVarResp = getAdSetWithHttpInfo(adSetId);
+    public AdSetV27Q1Response getAdSet(String adSetId) throws ApiException {
+        ApiResponse<AdSetV27Q1Response> localVarResp = getAdSetWithHttpInfo(adSetId);
         return localVarResp.getData();
     }
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}
-     * Get the data for the specified ad set
+     * Get the data for the specified ad set.
      * @param adSetId Id of the ad set (required)
-     * @return ApiResponse&lt;ResponseReadAdSetV26Q1&gt;
+     * @return ApiResponse&lt;AdSetV27Q1Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -1332,15 +1207,15 @@ public class CampaignApi {
         <tr><td> 200 </td><td> data for the ad set </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ResponseReadAdSetV26Q1> getAdSetWithHttpInfo(String adSetId) throws ApiException {
+    public ApiResponse<AdSetV27Q1Response> getAdSetWithHttpInfo(String adSetId) throws ApiException {
         okhttp3.Call localVarCall = getAdSetValidateBeforeCall(adSetId, null);
-        Type localVarReturnType = new TypeToken<ResponseReadAdSetV26Q1>(){}.getType();
+        Type localVarReturnType = new TypeToken<AdSetV27Q1Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id} (asynchronously)
-     * Get the data for the specified ad set
+     * Get the data for the specified ad set.
      * @param adSetId Id of the ad set (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1351,10 +1226,10 @@ public class CampaignApi {
         <tr><td> 200 </td><td> data for the ad set </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAdSetAsync(String adSetId, final ApiCallback<ResponseReadAdSetV26Q1> _callback) throws ApiException {
+    public okhttp3.Call getAdSetAsync(String adSetId, final ApiCallback<AdSetV27Q1Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAdSetValidateBeforeCall(adSetId, _callback);
-        Type localVarReturnType = new TypeToken<ResponseReadAdSetV26Q1>(){}.getType();
+        Type localVarReturnType = new TypeToken<AdSetV27Q1Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1482,15 +1357,138 @@ public class CampaignApi {
         return localVarCall;
     }
     /**
-     * Build call for getAdSetTargetingDealIds
-     * @param adSetId Id of the Ad Set (required)
+     * Build call for getAdSetServerToServerTrackings
+     * @param adSetId Id of the ad set (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the Deal Id Targeting configuration </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Server-to-server trackings of the ad set. Null with a warning when the ad set is not app retargeting. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getAdSetServerToServerTrackingsCall(String adSetId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/experimental/marketing-solutions/ad-sets/{ad-set-id}/server-to-server-trackings"
+            .replace("{" + "ad-set-id" + "}", localVarApiClient.escapeString(adSetId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth", "oauth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAdSetServerToServerTrackingsValidateBeforeCall(String adSetId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'adSetId' is set
+        if (adSetId == null) {
+            throw new ApiException("Missing the required parameter 'adSetId' when calling getAdSetServerToServerTrackings(Async)");
+        }
+
+        return getAdSetServerToServerTrackingsCall(adSetId, _callback);
+
+    }
+
+    /**
+     * /experimental/marketing-solutions/ad-sets/{ad-set-id}/server-to-server-trackings
+     * Get the server-to-server (MMP) trackings of the specified ad set: each tracking URL with the environments it applies to.                Server-to-server trackings only apply to app retargeting ad sets. For any other ad set, the trackings are null  and a warning is returned. An app retargeting ad set without trackings returns an empty list.
+     * @param adSetId Id of the ad set (required)
+     * @return AdSetServerToServerTrackingsV27Q1Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Server-to-server trackings of the ad set. Null with a warning when the ad set is not app retargeting. </td><td>  -  </td></tr>
+     </table>
+     */
+    public AdSetServerToServerTrackingsV27Q1Response getAdSetServerToServerTrackings(String adSetId) throws ApiException {
+        ApiResponse<AdSetServerToServerTrackingsV27Q1Response> localVarResp = getAdSetServerToServerTrackingsWithHttpInfo(adSetId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * /experimental/marketing-solutions/ad-sets/{ad-set-id}/server-to-server-trackings
+     * Get the server-to-server (MMP) trackings of the specified ad set: each tracking URL with the environments it applies to.                Server-to-server trackings only apply to app retargeting ad sets. For any other ad set, the trackings are null  and a warning is returned. An app retargeting ad set without trackings returns an empty list.
+     * @param adSetId Id of the ad set (required)
+     * @return ApiResponse&lt;AdSetServerToServerTrackingsV27Q1Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Server-to-server trackings of the ad set. Null with a warning when the ad set is not app retargeting. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AdSetServerToServerTrackingsV27Q1Response> getAdSetServerToServerTrackingsWithHttpInfo(String adSetId) throws ApiException {
+        okhttp3.Call localVarCall = getAdSetServerToServerTrackingsValidateBeforeCall(adSetId, null);
+        Type localVarReturnType = new TypeToken<AdSetServerToServerTrackingsV27Q1Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * /experimental/marketing-solutions/ad-sets/{ad-set-id}/server-to-server-trackings (asynchronously)
+     * Get the server-to-server (MMP) trackings of the specified ad set: each tracking URL with the environments it applies to.                Server-to-server trackings only apply to app retargeting ad sets. For any other ad set, the trackings are null  and a warning is returned. An app retargeting ad set without trackings returns an empty list.
+     * @param adSetId Id of the ad set (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Server-to-server trackings of the ad set. Null with a warning when the ad set is not app retargeting. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getAdSetServerToServerTrackingsAsync(String adSetId, final ApiCallback<AdSetServerToServerTrackingsV27Q1Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAdSetServerToServerTrackingsValidateBeforeCall(adSetId, _callback);
+        Type localVarReturnType = new TypeToken<AdSetServerToServerTrackingsV27Q1Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getAdSetTargetingDealIds
+     * @param adSetId Id of the ad set. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The deal id targeting of the ad set. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call getAdSetTargetingDealIdsCall(String adSetId, final ApiCallback _callback) throws ApiException {
@@ -1551,14 +1549,14 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/deal-ids
-     * Get the Deal Id Targeting configuration for the ad set whose id is specified
-     * @param adSetId Id of the Ad Set (required)
+     * Get the deal id targeting of an ad set &lt;br /&gt; Returns the deal id targeting of the ad set.
+     * @param adSetId Id of the ad set. (required)
      * @return AdSetTargetingDealIdsResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the Deal Id Targeting configuration </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The deal id targeting of the ad set. </td><td>  -  </td></tr>
      </table>
      */
     public AdSetTargetingDealIdsResponse getAdSetTargetingDealIds(String adSetId) throws ApiException {
@@ -1568,14 +1566,14 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/deal-ids
-     * Get the Deal Id Targeting configuration for the ad set whose id is specified
-     * @param adSetId Id of the Ad Set (required)
+     * Get the deal id targeting of an ad set &lt;br /&gt; Returns the deal id targeting of the ad set.
+     * @param adSetId Id of the ad set. (required)
      * @return ApiResponse&lt;AdSetTargetingDealIdsResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the Deal Id Targeting configuration </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The deal id targeting of the ad set. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<AdSetTargetingDealIdsResponse> getAdSetTargetingDealIdsWithHttpInfo(String adSetId) throws ApiException {
@@ -1586,15 +1584,15 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/deal-ids (asynchronously)
-     * Get the Deal Id Targeting configuration for the ad set whose id is specified
-     * @param adSetId Id of the Ad Set (required)
+     * Get the deal id targeting of an ad set &lt;br /&gt; Returns the deal id targeting of the ad set.
+     * @param adSetId Id of the ad set. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the Deal Id Targeting configuration </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The deal id targeting of the ad set. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call getAdSetTargetingDealIdsAsync(String adSetId, final ApiCallback<AdSetTargetingDealIdsResponse> _callback) throws ApiException {
@@ -1606,14 +1604,14 @@ public class CampaignApi {
     }
     /**
      * Build call for getAdSetTargetingVideoPositioning
-     * @param adSetId Id of the Ad Set (required)
+     * @param adSetId Id of the ad set. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the Video Positioning Targeting configuration </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The video positioning targeting of the ad set. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call getAdSetTargetingVideoPositioningCall(String adSetId, final ApiCallback _callback) throws ApiException {
@@ -1674,14 +1672,14 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/video-positioning
-     * Get the Video Positioning Targeting configuration for the ad set whose id is specified
-     * @param adSetId Id of the Ad Set (required)
+     * Get the video positioning targeting of an ad set &lt;br /&gt; Returns the video positioning targeting of the ad set.
+     * @param adSetId Id of the ad set. (required)
      * @return AdSetTargetingVideoPositioningResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the Video Positioning Targeting configuration </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The video positioning targeting of the ad set. </td><td>  -  </td></tr>
      </table>
      */
     public AdSetTargetingVideoPositioningResponse getAdSetTargetingVideoPositioning(String adSetId) throws ApiException {
@@ -1691,14 +1689,14 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/video-positioning
-     * Get the Video Positioning Targeting configuration for the ad set whose id is specified
-     * @param adSetId Id of the Ad Set (required)
+     * Get the video positioning targeting of an ad set &lt;br /&gt; Returns the video positioning targeting of the ad set.
+     * @param adSetId Id of the ad set. (required)
      * @return ApiResponse&lt;AdSetTargetingVideoPositioningResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the Video Positioning Targeting configuration </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The video positioning targeting of the ad set. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<AdSetTargetingVideoPositioningResponse> getAdSetTargetingVideoPositioningWithHttpInfo(String adSetId) throws ApiException {
@@ -1709,15 +1707,15 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/video-positioning (asynchronously)
-     * Get the Video Positioning Targeting configuration for the ad set whose id is specified
-     * @param adSetId Id of the Ad Set (required)
+     * Get the video positioning targeting of an ad set &lt;br /&gt; Returns the video positioning targeting of the ad set.
+     * @param adSetId Id of the ad set. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the Video Positioning Targeting configuration </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The video positioning targeting of the ad set. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call getAdSetTargetingVideoPositioningAsync(String adSetId, final ApiCallback<AdSetTargetingVideoPositioningResponse> _callback) throws ApiException {
@@ -2473,7 +2471,7 @@ public class CampaignApi {
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The available supply vendors. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call getSupplyVendorListCall(final ApiCallback _callback) throws ApiException {
@@ -2528,13 +2526,13 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/targeting/supply-vendors
-     * Fetch the list of available supply vendors for any Ad Set targetings
+     * List the available supply vendors &lt;br /&gt; Returns the supply vendors available for the targeting of ad sets.
      * @return SupplyVendorListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The available supply vendors. </td><td>  -  </td></tr>
      </table>
      */
     public SupplyVendorListResponse getSupplyVendorList() throws ApiException {
@@ -2544,13 +2542,13 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/targeting/supply-vendors
-     * Fetch the list of available supply vendors for any Ad Set targetings
+     * List the available supply vendors &lt;br /&gt; Returns the supply vendors available for the targeting of ad sets.
      * @return ApiResponse&lt;SupplyVendorListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The available supply vendors. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<SupplyVendorListResponse> getSupplyVendorListWithHttpInfo() throws ApiException {
@@ -2561,14 +2559,14 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/targeting/supply-vendors (asynchronously)
-     * Fetch the list of available supply vendors for any Ad Set targetings
+     * List the available supply vendors &lt;br /&gt; Returns the supply vendors available for the targeting of ad sets.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The available supply vendors. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call getSupplyVendorListAsync(final ApiCallback<SupplyVendorListResponse> _callback) throws ApiException {
@@ -2713,17 +2711,17 @@ public class CampaignApi {
     }
     /**
      * Build call for patchAdSets
-     * @param requestsPatchAdSetV26Q1 List of adsets to patch. (required)
+     * @param requestsPatchAdSetV27Q1 List of ad sets to patch. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Patched attributes for adSets specified in the request. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Patched ad sets and errors / warnings by ad set. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call patchAdSetsCall(RequestsPatchAdSetV26Q1 requestsPatchAdSetV26Q1, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call patchAdSetsCall(RequestsPatchAdSetV27Q1 requestsPatchAdSetV27Q1, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2737,7 +2735,7 @@ public class CampaignApi {
             basePath = null;
         }
 
-        Object localVarPostBody = requestsPatchAdSetV26Q1;
+        Object localVarPostBody = requestsPatchAdSetV27Q1;
 
         // create path and map variables
         String localVarPath = "/experimental/marketing-solutions/ad-sets";
@@ -2769,68 +2767,68 @@ public class CampaignApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call patchAdSetsValidateBeforeCall(RequestsPatchAdSetV26Q1 requestsPatchAdSetV26Q1, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'requestsPatchAdSetV26Q1' is set
-        if (requestsPatchAdSetV26Q1 == null) {
-            throw new ApiException("Missing the required parameter 'requestsPatchAdSetV26Q1' when calling patchAdSets(Async)");
+    private okhttp3.Call patchAdSetsValidateBeforeCall(RequestsPatchAdSetV27Q1 requestsPatchAdSetV27Q1, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'requestsPatchAdSetV27Q1' is set
+        if (requestsPatchAdSetV27Q1 == null) {
+            throw new ApiException("Missing the required parameter 'requestsPatchAdSetV27Q1' when calling patchAdSets(Async)");
         }
 
-        return patchAdSetsCall(requestsPatchAdSetV26Q1, _callback);
+        return patchAdSetsCall(requestsPatchAdSetV27Q1, _callback);
 
     }
 
     /**
      * /experimental/marketing-solutions/ad-sets
-     * Patch a list of AdSets.
-     * @param requestsPatchAdSetV26Q1 List of adsets to patch. (required)
-     * @return ResponsesAdSetIdV26Q1
+     * Patch a list of ad sets: name, scheduling, bidding, targeting, budget, scheduled budgets and attribution configuration.  Omitted attributes are left unchanged. Each ad set is patched independently: some can succeed while others fail.  Server-to-server trackings of app retargeting ad sets cannot be patched with this endpoint.
+     * @param requestsPatchAdSetV27Q1 List of ad sets to patch. (required)
+     * @return IdAdSetV27Q1ListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Patched attributes for adSets specified in the request. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Patched ad sets and errors / warnings by ad set. </td><td>  -  </td></tr>
      </table>
      */
-    public ResponsesAdSetIdV26Q1 patchAdSets(RequestsPatchAdSetV26Q1 requestsPatchAdSetV26Q1) throws ApiException {
-        ApiResponse<ResponsesAdSetIdV26Q1> localVarResp = patchAdSetsWithHttpInfo(requestsPatchAdSetV26Q1);
+    public IdAdSetV27Q1ListResponse patchAdSets(RequestsPatchAdSetV27Q1 requestsPatchAdSetV27Q1) throws ApiException {
+        ApiResponse<IdAdSetV27Q1ListResponse> localVarResp = patchAdSetsWithHttpInfo(requestsPatchAdSetV27Q1);
         return localVarResp.getData();
     }
 
     /**
      * /experimental/marketing-solutions/ad-sets
-     * Patch a list of AdSets.
-     * @param requestsPatchAdSetV26Q1 List of adsets to patch. (required)
-     * @return ApiResponse&lt;ResponsesAdSetIdV26Q1&gt;
+     * Patch a list of ad sets: name, scheduling, bidding, targeting, budget, scheduled budgets and attribution configuration.  Omitted attributes are left unchanged. Each ad set is patched independently: some can succeed while others fail.  Server-to-server trackings of app retargeting ad sets cannot be patched with this endpoint.
+     * @param requestsPatchAdSetV27Q1 List of ad sets to patch. (required)
+     * @return ApiResponse&lt;IdAdSetV27Q1ListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Patched attributes for adSets specified in the request. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Patched ad sets and errors / warnings by ad set. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ResponsesAdSetIdV26Q1> patchAdSetsWithHttpInfo(RequestsPatchAdSetV26Q1 requestsPatchAdSetV26Q1) throws ApiException {
-        okhttp3.Call localVarCall = patchAdSetsValidateBeforeCall(requestsPatchAdSetV26Q1, null);
-        Type localVarReturnType = new TypeToken<ResponsesAdSetIdV26Q1>(){}.getType();
+    public ApiResponse<IdAdSetV27Q1ListResponse> patchAdSetsWithHttpInfo(RequestsPatchAdSetV27Q1 requestsPatchAdSetV27Q1) throws ApiException {
+        okhttp3.Call localVarCall = patchAdSetsValidateBeforeCall(requestsPatchAdSetV27Q1, null);
+        Type localVarReturnType = new TypeToken<IdAdSetV27Q1ListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * /experimental/marketing-solutions/ad-sets (asynchronously)
-     * Patch a list of AdSets.
-     * @param requestsPatchAdSetV26Q1 List of adsets to patch. (required)
+     * Patch a list of ad sets: name, scheduling, bidding, targeting, budget, scheduled budgets and attribution configuration.  Omitted attributes are left unchanged. Each ad set is patched independently: some can succeed while others fail.  Server-to-server trackings of app retargeting ad sets cannot be patched with this endpoint.
+     * @param requestsPatchAdSetV27Q1 List of ad sets to patch. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Patched attributes for adSets specified in the request. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Patched ad sets and errors / warnings by ad set. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call patchAdSetsAsync(RequestsPatchAdSetV26Q1 requestsPatchAdSetV26Q1, final ApiCallback<ResponsesAdSetIdV26Q1> _callback) throws ApiException {
+    public okhttp3.Call patchAdSetsAsync(RequestsPatchAdSetV27Q1 requestsPatchAdSetV27Q1, final ApiCallback<IdAdSetV27Q1ListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = patchAdSetsValidateBeforeCall(requestsPatchAdSetV26Q1, _callback);
-        Type localVarReturnType = new TypeToken<ResponsesAdSetIdV26Q1>(){}.getType();
+        okhttp3.Call localVarCall = patchAdSetsValidateBeforeCall(requestsPatchAdSetV27Q1, _callback);
+        Type localVarReturnType = new TypeToken<IdAdSetV27Q1ListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2906,7 +2904,7 @@ public class CampaignApi {
      * /experimental/marketing-solutions/campaigns
      * Patch a list of Campaigns: name, spend limit, scheduled spend limits and budget automation.  Omitted attributes are left unchanged. When provided, the name must not be empty.                A campaign, or in other words a marketing campaign, is an entity that defines advertising objectives and success criteria.
      * @param patchCampaignV27Q1ListRequest List of campaigns to patch. (required)
-     * @return PatchResultCampaignV27Q1ListResponse
+     * @return IdCampaignV27Q1ListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -2914,8 +2912,8 @@ public class CampaignApi {
         <tr><td> 200 </td><td> List of patched campaigns. </td><td>  -  </td></tr>
      </table>
      */
-    public PatchResultCampaignV27Q1ListResponse patchCampaigns(PatchCampaignV27Q1ListRequest patchCampaignV27Q1ListRequest) throws ApiException {
-        ApiResponse<PatchResultCampaignV27Q1ListResponse> localVarResp = patchCampaignsWithHttpInfo(patchCampaignV27Q1ListRequest);
+    public IdCampaignV27Q1ListResponse patchCampaigns(PatchCampaignV27Q1ListRequest patchCampaignV27Q1ListRequest) throws ApiException {
+        ApiResponse<IdCampaignV27Q1ListResponse> localVarResp = patchCampaignsWithHttpInfo(patchCampaignV27Q1ListRequest);
         return localVarResp.getData();
     }
 
@@ -2923,7 +2921,7 @@ public class CampaignApi {
      * /experimental/marketing-solutions/campaigns
      * Patch a list of Campaigns: name, spend limit, scheduled spend limits and budget automation.  Omitted attributes are left unchanged. When provided, the name must not be empty.                A campaign, or in other words a marketing campaign, is an entity that defines advertising objectives and success criteria.
      * @param patchCampaignV27Q1ListRequest List of campaigns to patch. (required)
-     * @return ApiResponse&lt;PatchResultCampaignV27Q1ListResponse&gt;
+     * @return ApiResponse&lt;IdCampaignV27Q1ListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -2931,9 +2929,9 @@ public class CampaignApi {
         <tr><td> 200 </td><td> List of patched campaigns. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<PatchResultCampaignV27Q1ListResponse> patchCampaignsWithHttpInfo(PatchCampaignV27Q1ListRequest patchCampaignV27Q1ListRequest) throws ApiException {
+    public ApiResponse<IdCampaignV27Q1ListResponse> patchCampaignsWithHttpInfo(PatchCampaignV27Q1ListRequest patchCampaignV27Q1ListRequest) throws ApiException {
         okhttp3.Call localVarCall = patchCampaignsValidateBeforeCall(patchCampaignV27Q1ListRequest, null);
-        Type localVarReturnType = new TypeToken<PatchResultCampaignV27Q1ListResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<IdCampaignV27Q1ListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -2950,10 +2948,10 @@ public class CampaignApi {
         <tr><td> 200 </td><td> List of patched campaigns. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call patchCampaignsAsync(PatchCampaignV27Q1ListRequest patchCampaignV27Q1ListRequest, final ApiCallback<PatchResultCampaignV27Q1ListResponse> _callback) throws ApiException {
+    public okhttp3.Call patchCampaignsAsync(PatchCampaignV27Q1ListRequest patchCampaignV27Q1ListRequest, final ApiCallback<IdCampaignV27Q1ListResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = patchCampaignsValidateBeforeCall(patchCampaignV27Q1ListRequest, _callback);
-        Type localVarReturnType = new TypeToken<PatchResultCampaignV27Q1ListResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<IdCampaignV27Q1ListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -4221,7 +4219,7 @@ public class CampaignApi {
      * /experimental/marketing-solutions/ad-sets/search
      * Search for ad sets based on provided criteria.  This returns the full configuration of ad sets matching those criteria.  Field projection can be used if only a subset of fields is required, instead of the full configuration.                If specific fields are precised in the user prompt, use meta.fields field projection in order to query only the value of these fields, else, provide every field.
      * @param adSetSearchRequestV27Q1  (optional)
-     * @return ResponsesReadAdSetV27Q1
+     * @return AdSetV27Q1ListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -4229,8 +4227,8 @@ public class CampaignApi {
         <tr><td> 200 </td><td> data for the ad sets </td><td>  -  </td></tr>
      </table>
      */
-    public ResponsesReadAdSetV27Q1 searchAdSets(AdSetSearchRequestV27Q1 adSetSearchRequestV27Q1) throws ApiException {
-        ApiResponse<ResponsesReadAdSetV27Q1> localVarResp = searchAdSetsWithHttpInfo(adSetSearchRequestV27Q1);
+    public AdSetV27Q1ListResponse searchAdSets(AdSetSearchRequestV27Q1 adSetSearchRequestV27Q1) throws ApiException {
+        ApiResponse<AdSetV27Q1ListResponse> localVarResp = searchAdSetsWithHttpInfo(adSetSearchRequestV27Q1);
         return localVarResp.getData();
     }
 
@@ -4238,7 +4236,7 @@ public class CampaignApi {
      * /experimental/marketing-solutions/ad-sets/search
      * Search for ad sets based on provided criteria.  This returns the full configuration of ad sets matching those criteria.  Field projection can be used if only a subset of fields is required, instead of the full configuration.                If specific fields are precised in the user prompt, use meta.fields field projection in order to query only the value of these fields, else, provide every field.
      * @param adSetSearchRequestV27Q1  (optional)
-     * @return ApiResponse&lt;ResponsesReadAdSetV27Q1&gt;
+     * @return ApiResponse&lt;AdSetV27Q1ListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -4246,9 +4244,9 @@ public class CampaignApi {
         <tr><td> 200 </td><td> data for the ad sets </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ResponsesReadAdSetV27Q1> searchAdSetsWithHttpInfo(AdSetSearchRequestV27Q1 adSetSearchRequestV27Q1) throws ApiException {
+    public ApiResponse<AdSetV27Q1ListResponse> searchAdSetsWithHttpInfo(AdSetSearchRequestV27Q1 adSetSearchRequestV27Q1) throws ApiException {
         okhttp3.Call localVarCall = searchAdSetsValidateBeforeCall(adSetSearchRequestV27Q1, null);
-        Type localVarReturnType = new TypeToken<ResponsesReadAdSetV27Q1>(){}.getType();
+        Type localVarReturnType = new TypeToken<AdSetV27Q1ListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -4265,10 +4263,10 @@ public class CampaignApi {
         <tr><td> 200 </td><td> data for the ad sets </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call searchAdSetsAsync(AdSetSearchRequestV27Q1 adSetSearchRequestV27Q1, final ApiCallback<ResponsesReadAdSetV27Q1> _callback) throws ApiException {
+    public okhttp3.Call searchAdSetsAsync(AdSetSearchRequestV27Q1 adSetSearchRequestV27Q1, final ApiCallback<AdSetV27Q1ListResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = searchAdSetsValidateBeforeCall(adSetSearchRequestV27Q1, _callback);
-        Type localVarReturnType = new TypeToken<ResponsesReadAdSetV27Q1>(){}.getType();
+        Type localVarReturnType = new TypeToken<AdSetV27Q1ListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -4392,15 +4390,15 @@ public class CampaignApi {
     }
     /**
      * Build call for setAdSetTargetingDealIds
-     * @param adSetId Id of the Ad Set (required)
-     * @param setAdSetTargetingDealIdsRequest the new Deal Id Targeting configuration (required)
+     * @param adSetId Id of the ad set. (required)
+     * @param setAdSetTargetingDealIdsRequest The deal id targeting to set. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The outcome of the operation, with any errors or warnings. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call setAdSetTargetingDealIdsCall(String adSetId, SetAdSetTargetingDealIdsRequest setAdSetTargetingDealIdsRequest, final ApiCallback _callback) throws ApiException {
@@ -4467,15 +4465,15 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/deal-ids
-     * Set the Deal Id Targeting configuration for the ad set whose id is specified
-     * @param adSetId Id of the Ad Set (required)
-     * @param setAdSetTargetingDealIdsRequest the new Deal Id Targeting configuration (required)
+     * Set the deal id targeting of an ad set &lt;br /&gt; Sets the deal id targeting of the ad set. Returns any errors or warnings raised while doing so.
+     * @param adSetId Id of the ad set. (required)
+     * @param setAdSetTargetingDealIdsRequest The deal id targeting to set. (required)
      * @return AdSetTargetingDealIdsSetResultResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The outcome of the operation, with any errors or warnings. </td><td>  -  </td></tr>
      </table>
      */
     public AdSetTargetingDealIdsSetResultResponse setAdSetTargetingDealIds(String adSetId, SetAdSetTargetingDealIdsRequest setAdSetTargetingDealIdsRequest) throws ApiException {
@@ -4485,15 +4483,15 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/deal-ids
-     * Set the Deal Id Targeting configuration for the ad set whose id is specified
-     * @param adSetId Id of the Ad Set (required)
-     * @param setAdSetTargetingDealIdsRequest the new Deal Id Targeting configuration (required)
+     * Set the deal id targeting of an ad set &lt;br /&gt; Sets the deal id targeting of the ad set. Returns any errors or warnings raised while doing so.
+     * @param adSetId Id of the ad set. (required)
+     * @param setAdSetTargetingDealIdsRequest The deal id targeting to set. (required)
      * @return ApiResponse&lt;AdSetTargetingDealIdsSetResultResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The outcome of the operation, with any errors or warnings. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<AdSetTargetingDealIdsSetResultResponse> setAdSetTargetingDealIdsWithHttpInfo(String adSetId, SetAdSetTargetingDealIdsRequest setAdSetTargetingDealIdsRequest) throws ApiException {
@@ -4504,16 +4502,16 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/deal-ids (asynchronously)
-     * Set the Deal Id Targeting configuration for the ad set whose id is specified
-     * @param adSetId Id of the Ad Set (required)
-     * @param setAdSetTargetingDealIdsRequest the new Deal Id Targeting configuration (required)
+     * Set the deal id targeting of an ad set &lt;br /&gt; Sets the deal id targeting of the ad set. Returns any errors or warnings raised while doing so.
+     * @param adSetId Id of the ad set. (required)
+     * @param setAdSetTargetingDealIdsRequest The deal id targeting to set. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The outcome of the operation, with any errors or warnings. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call setAdSetTargetingDealIdsAsync(String adSetId, SetAdSetTargetingDealIdsRequest setAdSetTargetingDealIdsRequest, final ApiCallback<AdSetTargetingDealIdsSetResultResponse> _callback) throws ApiException {
@@ -4525,15 +4523,15 @@ public class CampaignApi {
     }
     /**
      * Build call for setAdSetTargetingVideoPositioning
-     * @param adSetId Id of the Ad Set (required)
-     * @param setAdSetTargetingVideoPositioningRequest the new Video Positioning Targeting configuration (required)
+     * @param adSetId Id of the ad set. (required)
+     * @param setAdSetTargetingVideoPositioningRequest The video positioning targeting to set. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The outcome of the operation, with any errors or warnings. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call setAdSetTargetingVideoPositioningCall(String adSetId, SetAdSetTargetingVideoPositioningRequest setAdSetTargetingVideoPositioningRequest, final ApiCallback _callback) throws ApiException {
@@ -4600,15 +4598,15 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/video-positioning
-     * Set the Video Positioning Targeting configuration for the ad set whose id is specified
-     * @param adSetId Id of the Ad Set (required)
-     * @param setAdSetTargetingVideoPositioningRequest the new Video Positioning Targeting configuration (required)
+     * Set the video positioning targeting of an ad set &lt;br /&gt; Sets the video positioning targeting of the ad set. Returns any errors or warnings raised while doing so.
+     * @param adSetId Id of the ad set. (required)
+     * @param setAdSetTargetingVideoPositioningRequest The video positioning targeting to set. (required)
      * @return AdSetTargetingVideoPositioningSetResultResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The outcome of the operation, with any errors or warnings. </td><td>  -  </td></tr>
      </table>
      */
     public AdSetTargetingVideoPositioningSetResultResponse setAdSetTargetingVideoPositioning(String adSetId, SetAdSetTargetingVideoPositioningRequest setAdSetTargetingVideoPositioningRequest) throws ApiException {
@@ -4618,15 +4616,15 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/video-positioning
-     * Set the Video Positioning Targeting configuration for the ad set whose id is specified
-     * @param adSetId Id of the Ad Set (required)
-     * @param setAdSetTargetingVideoPositioningRequest the new Video Positioning Targeting configuration (required)
+     * Set the video positioning targeting of an ad set &lt;br /&gt; Sets the video positioning targeting of the ad set. Returns any errors or warnings raised while doing so.
+     * @param adSetId Id of the ad set. (required)
+     * @param setAdSetTargetingVideoPositioningRequest The video positioning targeting to set. (required)
      * @return ApiResponse&lt;AdSetTargetingVideoPositioningSetResultResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The outcome of the operation, with any errors or warnings. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<AdSetTargetingVideoPositioningSetResultResponse> setAdSetTargetingVideoPositioningWithHttpInfo(String adSetId, SetAdSetTargetingVideoPositioningRequest setAdSetTargetingVideoPositioningRequest) throws ApiException {
@@ -4637,16 +4635,16 @@ public class CampaignApi {
 
     /**
      * /experimental/marketing-solutions/ad-sets/{ad-set-id}/targeting/video-positioning (asynchronously)
-     * Set the Video Positioning Targeting configuration for the ad set whose id is specified
-     * @param adSetId Id of the Ad Set (required)
-     * @param setAdSetTargetingVideoPositioningRequest the new Video Positioning Targeting configuration (required)
+     * Set the video positioning targeting of an ad set &lt;br /&gt; Sets the video positioning targeting of the ad set. Returns any errors or warnings raised while doing so.
+     * @param adSetId Id of the ad set. (required)
+     * @param setAdSetTargetingVideoPositioningRequest The video positioning targeting to set. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> the errors/warnings if any </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The outcome of the operation, with any errors or warnings. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call setAdSetTargetingVideoPositioningAsync(String adSetId, SetAdSetTargetingVideoPositioningRequest setAdSetTargetingVideoPositioningRequest, final ApiCallback<AdSetTargetingVideoPositioningSetResultResponse> _callback) throws ApiException {

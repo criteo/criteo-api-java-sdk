@@ -23,7 +23,6 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -53,7 +52,7 @@ import com.criteo.api.retailmedia.experimental.JSON;
 public class DemandSearch {
   public static final String SERIALIZED_NAME_ACCOUNT_IDS = "accountIds";
   @SerializedName(SERIALIZED_NAME_ACCOUNT_IDS)
-  private List<String> accountIds = null;
+  private List<String> accountIds = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_CAMPAIGN_IDS = "campaignIds";
   @SerializedName(SERIALIZED_NAME_CAMPAIGN_IDS)
@@ -63,17 +62,9 @@ public class DemandSearch {
   @SerializedName(SERIALIZED_NAME_INCLUDE_CHILDREN_ACCOUNTS)
   private Boolean includeChildrenAccounts;
 
-  public static final String SERIALIZED_NAME_LIMIT = "limit";
-  @SerializedName(SERIALIZED_NAME_LIMIT)
-  private Integer limit;
-
   public static final String SERIALIZED_NAME_LINE_ITEM_IDS = "lineItemIds";
   @SerializedName(SERIALIZED_NAME_LINE_ITEM_IDS)
   private List<String> lineItemIds = null;
-
-  public static final String SERIALIZED_NAME_OFFSET = "offset";
-  @SerializedName(SERIALIZED_NAME_OFFSET)
-  private Integer offset;
 
   public DemandSearch() {
   }
@@ -85,9 +76,6 @@ public class DemandSearch {
   }
 
   public DemandSearch addAccountIdsItem(String accountIdsItem) {
-    if (this.accountIds == null) {
-      this.accountIds = null;
-    }
     this.accountIds.add(accountIdsItem);
     return this;
   }
@@ -96,7 +84,7 @@ public class DemandSearch {
    * Demand account ids to search from.
    * @return accountIds
   **/
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
 
   public List<String> getAccountIds() {
     return accountIds;
@@ -116,7 +104,7 @@ public class DemandSearch {
 
   public DemandSearch addCampaignIdsItem(String campaignIdsItem) {
     if (this.campaignIds == null) {
-      this.campaignIds = null;
+      this.campaignIds = new ArrayList<>();
     }
     this.campaignIds.add(campaignIdsItem);
     return this;
@@ -160,28 +148,6 @@ public class DemandSearch {
   }
 
 
-  public DemandSearch limit(Integer limit) {
-    
-    this.limit = limit;
-    return this;
-  }
-
-   /**
-   * Optional result limit. Defaults to the maximum allowed page size when omitted.
-   * @return limit
-  **/
-  @javax.annotation.Nullable
-
-  public Integer getLimit() {
-    return limit;
-  }
-
-
-  public void setLimit(Integer limit) {
-    this.limit = limit;
-  }
-
-
   public DemandSearch lineItemIds(List<String> lineItemIds) {
     
     this.lineItemIds = lineItemIds;
@@ -190,7 +156,7 @@ public class DemandSearch {
 
   public DemandSearch addLineItemIdsItem(String lineItemIdsItem) {
     if (this.lineItemIds == null) {
-      this.lineItemIds = null;
+      this.lineItemIds = new ArrayList<>();
     }
     this.lineItemIds.add(lineItemIdsItem);
     return this;
@@ -211,28 +177,50 @@ public class DemandSearch {
     this.lineItemIds = lineItemIds;
   }
 
+  /**
+   * A container for additional, undeclared properties.
+   * This is a holder for any undeclared properties as specified with
+   * the 'additionalProperties' keyword in the OAS document.
+   */
+  private Map<String, Object> additionalProperties;
 
-  public DemandSearch offset(Integer offset) {
-    
-    this.offset = offset;
+  /**
+   * Set the additional (undeclared) property with the specified name and value.
+   * If the property does not already exist, create it otherwise replace it.
+   *
+   * @param key name of the property
+   * @param value value of the property
+   * @return the DemandSearch instance itself
+   */
+  public DemandSearch putAdditionalProperty(String key, Object value) {
+    if (this.additionalProperties == null) {
+        this.additionalProperties = new HashMap<String, Object>();
+    }
+    this.additionalProperties.put(key, value);
     return this;
   }
 
-   /**
-   * Optional result offset.
-   * @return offset
-  **/
-  @javax.annotation.Nullable
-
-  public Integer getOffset() {
-    return offset;
+  /**
+   * Return the additional (undeclared) property.
+   *
+   * @return a map of objects
+   */
+  public Map<String, Object> getAdditionalProperties() {
+    return additionalProperties;
   }
 
-
-  public void setOffset(Integer offset) {
-    this.offset = offset;
+  /**
+   * Return the additional (undeclared) property with the specified name.
+   *
+   * @param key name of the property
+   * @return an object
+   */
+  public Object getAdditionalProperty(String key) {
+    if (this.additionalProperties == null) {
+        return null;
+    }
+    return this.additionalProperties.get(key);
   }
-
 
 
   @Override
@@ -247,25 +235,13 @@ public class DemandSearch {
     return Objects.equals(this.accountIds, demandSearch.accountIds) &&
         Objects.equals(this.campaignIds, demandSearch.campaignIds) &&
         Objects.equals(this.includeChildrenAccounts, demandSearch.includeChildrenAccounts) &&
-        Objects.equals(this.limit, demandSearch.limit) &&
-        Objects.equals(this.lineItemIds, demandSearch.lineItemIds) &&
-        Objects.equals(this.offset, demandSearch.offset);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+        Objects.equals(this.lineItemIds, demandSearch.lineItemIds)&&
+        Objects.equals(this.additionalProperties, demandSearch.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountIds, campaignIds, includeChildrenAccounts, limit, lineItemIds, offset);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(accountIds, campaignIds, includeChildrenAccounts, lineItemIds, additionalProperties);
   }
 
   @Override
@@ -275,9 +251,8 @@ public class DemandSearch {
     sb.append("    accountIds: ").append(toIndentedString(accountIds)).append("\n");
     sb.append("    campaignIds: ").append(toIndentedString(campaignIds)).append("\n");
     sb.append("    includeChildrenAccounts: ").append(toIndentedString(includeChildrenAccounts)).append("\n");
-    sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
     sb.append("    lineItemIds: ").append(toIndentedString(lineItemIds)).append("\n");
-    sb.append("    offset: ").append(toIndentedString(offset)).append("\n");
+    sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -303,12 +278,11 @@ public class DemandSearch {
     openapiFields.add("accountIds");
     openapiFields.add("campaignIds");
     openapiFields.add("includeChildrenAccounts");
-    openapiFields.add("limit");
     openapiFields.add("lineItemIds");
-    openapiFields.add("offset");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields.add("accountIds");
   }
 
  /**
@@ -324,15 +298,16 @@ public class DemandSearch {
         }
       }
 
-      Set<Entry<String, JsonElement>> entries = jsonObj.entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Entry<String, JsonElement> entry : entries) {
-        if (!DemandSearch.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `DemandSearch` properties. JSON: %s", entry.getKey(), jsonObj.toString()));
+      // check to make sure all required properties/fields are present in the JSON string
+      for (String requiredField : DemandSearch.openapiRequiredFields) {
+        if (jsonObj.get(requiredField) == null) {
+          throw new IllegalArgumentException(String.format("The required field `%s` is not found in the JSON string: %s", requiredField, jsonObj.toString()));
         }
       }
-      // ensure the optional json data is an array if present
-      if (jsonObj.get("accountIds") != null && !jsonObj.get("accountIds").isJsonNull() && !jsonObj.get("accountIds").isJsonArray()) {
+      // ensure the required json array is present
+      if (jsonObj.get("accountIds") == null) {
+        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+      } else if (!jsonObj.get("accountIds").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `accountIds` to be an array in the JSON string but got `%s`", jsonObj.get("accountIds").toString()));
       }
       // ensure the optional json data is an array if present
@@ -360,6 +335,23 @@ public class DemandSearch {
            @Override
            public void write(JsonWriter out, DemandSearch value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
+             obj.remove("additionalProperties");
+             // serialize additional properties
+             if (value.getAdditionalProperties() != null) {
+               for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
+                 if (entry.getValue() instanceof String)
+                   obj.addProperty(entry.getKey(), (String) entry.getValue());
+                 else if (entry.getValue() instanceof Number)
+                   obj.addProperty(entry.getKey(), (Number) entry.getValue());
+                 else if (entry.getValue() instanceof Boolean)
+                   obj.addProperty(entry.getKey(), (Boolean) entry.getValue());
+                 else if (entry.getValue() instanceof Character)
+                   obj.addProperty(entry.getKey(), (Character) entry.getValue());
+                 else {
+                   obj.add(entry.getKey(), gson.toJsonTree(entry.getValue()).getAsJsonObject());
+                 }
+               }
+             }
              elementAdapter.write(out, obj);
            }
 
@@ -367,7 +359,27 @@ public class DemandSearch {
            public DemandSearch read(JsonReader in) throws IOException {
              JsonObject jsonObj = elementAdapter.read(in).getAsJsonObject();
              validateJsonObject(jsonObj);
-             return thisAdapter.fromJsonTree(jsonObj);
+             // store additional fields in the deserialized instance
+             DemandSearch instance = thisAdapter.fromJsonTree(jsonObj);
+             for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
+               if (!openapiFields.contains(entry.getKey())) {
+                 if (entry.getValue().isJsonPrimitive()) { // primitive type
+                   if (entry.getValue().getAsJsonPrimitive().isString())
+                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsString());
+                   else if (entry.getValue().getAsJsonPrimitive().isNumber())
+                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsNumber());
+                   else if (entry.getValue().getAsJsonPrimitive().isBoolean())
+                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsBoolean());
+                   else
+                     throw new IllegalArgumentException(String.format("The field `%s` has unknown primitive type. Value: %s", entry.getKey(), entry.getValue().toString()));
+                 } else if (entry.getValue().isJsonArray()) {
+                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), List.class));
+                 } else { // JSON object
+                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
+                 }
+               }
+             }
+             return instance;
            }
 
        }.nullSafe();

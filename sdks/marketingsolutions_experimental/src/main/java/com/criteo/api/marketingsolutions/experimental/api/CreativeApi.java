@@ -1050,7 +1050,7 @@ public class CreativeApi {
 
     /**
      * /experimental/advertisers/{advertiser-id}/coupons/{id}
-     * Changes when a coupon runs; only the start and end dates can be edited, and the start date must come  before the end date. The coupon must still be a draft or live coupon that is not yet delivering.
+     * Changes when a coupon runs; only the start and end dates can be edited, and the start date must come  before the end date. The coupon must still be a draft or live coupon that is not yet delivering. The AI generation declaration of the coupon is kept.
      * @param advertiserId The advertiser identifier. (required)
      * @param id The Coupon identifier to edit. (required)
      * @param resourceInputOfUpdateCoupon The new start and end dates of the coupon. (required)
@@ -1069,7 +1069,7 @@ public class CreativeApi {
 
     /**
      * /experimental/advertisers/{advertiser-id}/coupons/{id}
-     * Changes when a coupon runs; only the start and end dates can be edited, and the start date must come  before the end date. The coupon must still be a draft or live coupon that is not yet delivering.
+     * Changes when a coupon runs; only the start and end dates can be edited, and the start date must come  before the end date. The coupon must still be a draft or live coupon that is not yet delivering. The AI generation declaration of the coupon is kept.
      * @param advertiserId The advertiser identifier. (required)
      * @param id The Coupon identifier to edit. (required)
      * @param resourceInputOfUpdateCoupon The new start and end dates of the coupon. (required)
@@ -1089,7 +1089,7 @@ public class CreativeApi {
 
     /**
      * /experimental/advertisers/{advertiser-id}/coupons/{id} (asynchronously)
-     * Changes when a coupon runs; only the start and end dates can be edited, and the start date must come  before the end date. The coupon must still be a draft or live coupon that is not yet delivering.
+     * Changes when a coupon runs; only the start and end dates can be edited, and the start date must come  before the end date. The coupon must still be a draft or live coupon that is not yet delivering. The AI generation declaration of the coupon is kept.
      * @param advertiserId The advertiser identifier. (required)
      * @param id The Coupon identifier to edit. (required)
      * @param resourceInputOfUpdateCoupon The new start and end dates of the coupon. (required)
@@ -1186,7 +1186,7 @@ public class CreativeApi {
 
     /**
      * /experimental/creatives/{id}
-     * Replaces the attributes of one creative: any attribute left out is cleared, so read the creative  first and send it back with your changes applied. The format must be the creative&#39;s existing format  and the dataset must stay the one it already belongs to; neither can be changed here. A creative  that is being deployed, archived or deleted cannot be edited.
+     * Replaces the attributes of one creative: any attribute left out is cleared, so read the creative  first and send it back with your changes applied. The format must be the creative&#39;s existing format  and the dataset must stay the one it already belongs to; neither can be changed here. A creative  that is being deployed, archived or deleted cannot be edited. The assets are created again from the payload, as on creation, so the AI generation  declaration of each asset is resolved the same way as on creation. Showcase branding images are the exception:  when none are sent, the current ones are kept together with their declaration.
      * @param id The creative identifier to edit. (required)
      * @param resourceInputOfCreativeWrite The complete new attributes of the creative. (required)
      * @return ResourceOutcomeOfCreative
@@ -1204,7 +1204,7 @@ public class CreativeApi {
 
     /**
      * /experimental/creatives/{id}
-     * Replaces the attributes of one creative: any attribute left out is cleared, so read the creative  first and send it back with your changes applied. The format must be the creative&#39;s existing format  and the dataset must stay the one it already belongs to; neither can be changed here. A creative  that is being deployed, archived or deleted cannot be edited.
+     * Replaces the attributes of one creative: any attribute left out is cleared, so read the creative  first and send it back with your changes applied. The format must be the creative&#39;s existing format  and the dataset must stay the one it already belongs to; neither can be changed here. A creative  that is being deployed, archived or deleted cannot be edited. The assets are created again from the payload, as on creation, so the AI generation  declaration of each asset is resolved the same way as on creation. Showcase branding images are the exception:  when none are sent, the current ones are kept together with their declaration.
      * @param id The creative identifier to edit. (required)
      * @param resourceInputOfCreativeWrite The complete new attributes of the creative. (required)
      * @return ApiResponse&lt;ResourceOutcomeOfCreative&gt;
@@ -1223,7 +1223,7 @@ public class CreativeApi {
 
     /**
      * /experimental/creatives/{id} (asynchronously)
-     * Replaces the attributes of one creative: any attribute left out is cleared, so read the creative  first and send it back with your changes applied. The format must be the creative&#39;s existing format  and the dataset must stay the one it already belongs to; neither can be changed here. A creative  that is being deployed, archived or deleted cannot be edited.
+     * Replaces the attributes of one creative: any attribute left out is cleared, so read the creative  first and send it back with your changes applied. The format must be the creative&#39;s existing format  and the dataset must stay the one it already belongs to; neither can be changed here. A creative  that is being deployed, archived or deleted cannot be edited. The assets are created again from the payload, as on creation, so the AI generation  declaration of each asset is resolved the same way as on creation. Showcase branding images are the exception:  when none are sent, the current ones are kept together with their declaration.
      * @param id The creative identifier to edit. (required)
      * @param resourceInputOfCreativeWrite The complete new attributes of the creative. (required)
      * @param _callback The callback to be executed when the API call finishes

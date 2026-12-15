@@ -15,6 +15,7 @@ package com.criteo.api.marketingsolutions.experimental.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.criteo.api.marketingsolutions.experimental.model.PatchAdSetDisplayMultiplierResult;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -49,6 +50,10 @@ import com.criteo.api.marketingsolutions.experimental.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class PatchAdSetDisplayMultiplierResultResource {
+  public static final String SERIALIZED_NAME_ATTRIBUTES = "attributes";
+  @SerializedName(SERIALIZED_NAME_ATTRIBUTES)
+  private PatchAdSetDisplayMultiplierResult attributes;
+
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
   private String id;
@@ -59,6 +64,28 @@ public class PatchAdSetDisplayMultiplierResultResource {
 
   public PatchAdSetDisplayMultiplierResultResource() {
   }
+
+  public PatchAdSetDisplayMultiplierResultResource attributes(PatchAdSetDisplayMultiplierResult attributes) {
+    
+    this.attributes = attributes;
+    return this;
+  }
+
+   /**
+   * Get attributes
+   * @return attributes
+  **/
+  @javax.annotation.Nullable
+
+  public PatchAdSetDisplayMultiplierResult getAttributes() {
+    return attributes;
+  }
+
+
+  public void setAttributes(PatchAdSetDisplayMultiplierResult attributes) {
+    this.attributes = attributes;
+  }
+
 
   public PatchAdSetDisplayMultiplierResultResource id(String id) {
     
@@ -158,7 +185,8 @@ public class PatchAdSetDisplayMultiplierResultResource {
       return false;
     }
     PatchAdSetDisplayMultiplierResultResource patchAdSetDisplayMultiplierResultResource = (PatchAdSetDisplayMultiplierResultResource) o;
-    return Objects.equals(this.id, patchAdSetDisplayMultiplierResultResource.id) &&
+    return Objects.equals(this.attributes, patchAdSetDisplayMultiplierResultResource.attributes) &&
+        Objects.equals(this.id, patchAdSetDisplayMultiplierResultResource.id) &&
         Objects.equals(this.type, patchAdSetDisplayMultiplierResultResource.type)&&
         Objects.equals(this.additionalProperties, patchAdSetDisplayMultiplierResultResource.additionalProperties);
   }
@@ -169,7 +197,7 @@ public class PatchAdSetDisplayMultiplierResultResource {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, type, additionalProperties);
+    return Objects.hash(attributes, id, type, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -183,6 +211,7 @@ public class PatchAdSetDisplayMultiplierResultResource {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class PatchAdSetDisplayMultiplierResultResource {\n");
+    sb.append("    attributes: ").append(toIndentedString(attributes)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -208,6 +237,7 @@ public class PatchAdSetDisplayMultiplierResultResource {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
+    openapiFields.add("attributes");
     openapiFields.add("id");
     openapiFields.add("type");
 
@@ -226,6 +256,10 @@ public class PatchAdSetDisplayMultiplierResultResource {
         if (!PatchAdSetDisplayMultiplierResultResource.openapiRequiredFields.isEmpty()) { // has required fields but JSON object is null
           throw new IllegalArgumentException(String.format("The required field(s) %s in PatchAdSetDisplayMultiplierResultResource is not found in the empty JSON string", PatchAdSetDisplayMultiplierResultResource.openapiRequiredFields.toString()));
         }
+      }
+      // validate the optional field `attributes`
+      if (jsonObj.get("attributes") != null && !jsonObj.get("attributes").isJsonNull()) {
+        PatchAdSetDisplayMultiplierResult.validateJsonObject(jsonObj.getAsJsonObject("attributes"));
       }
       if ((jsonObj.get("id") != null && !jsonObj.get("id").isJsonNull()) && !jsonObj.get("id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));

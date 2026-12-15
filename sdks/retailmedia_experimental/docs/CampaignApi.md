@@ -4,6 +4,7 @@ All URIs are relative to *https://api.criteo.com*. Please check the detailed ins
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**activateLineItem**](CampaignApi.md#activateLineItem) | **POST** /experimental/retail-media/line-items/{line-item-id}/activate | /experimental/retail-media/line-items/{line-item-id}/activate |
 | [**addProducts**](CampaignApi.md#addProducts) | **POST** /experimental/retail-media/line-items/{line-item-id}/products/add | /experimental/retail-media/line-items/{line-item-id}/products/add |
 | [**createAuctionLineItem**](CampaignApi.md#createAuctionLineItem) | **POST** /experimental/retail-media/campaigns/{campaignId}/auction-line-items | /experimental/retail-media/campaigns/{campaignId}/auction-line-items |
 | [**createCampaign**](CampaignApi.md#createCampaign) | **POST** /experimental/retail-media/accounts/{account-id}/campaigns | /experimental/retail-media/accounts/{account-id}/campaigns |
@@ -16,33 +17,125 @@ All URIs are relative to *https://api.criteo.com*. Please check the detailed ins
 | [**deleteTargetsByLineItemId**](CampaignApi.md#deleteTargetsByLineItemId) | **POST** /experimental/retail-media/line-items/{line-item-id}/targets/delete | /experimental/retail-media/line-items/{line-item-id}/targets/delete |
 | [**fetchCreatives**](CampaignApi.md#fetchCreatives) | **GET** /experimental/retail-media/line-items/{line-item-id}/creatives | /experimental/retail-media/line-items/{line-item-id}/creatives |
 | [**fetchProducts**](CampaignApi.md#fetchProducts) | **GET** /experimental/retail-media/line-items/{line-item-id}/products | /experimental/retail-media/line-items/{line-item-id}/products |
-| [**getBiddingByLineItemId**](CampaignApi.md#getBiddingByLineItemId) | **GET** /experimental/retail-media/line-items/{line-item-id}/bidding | /experimental/retail-media/line-items/{line-item-id}/bidding |
+| [**getAccountCreatives**](CampaignApi.md#getAccountCreatives) | **GET** /experimental/retail-media/accounts/{account-id}/creatives | /experimental/retail-media/accounts/{account-id}/creatives |
 | [**getCampaign**](CampaignApi.md#getCampaign) | **GET** /experimental/retail-media/campaigns/{campaign-id} | /experimental/retail-media/campaigns/{campaign-id} |
 | [**getCapoutHistory**](CampaignApi.md#getCapoutHistory) | **POST** /experimental/retail-media/accounts/{account-id}/line-items/cap-out-history | /experimental/retail-media/accounts/{account-id}/line-items/cap-out-history |
 | [**getCatalogStatus**](CampaignApi.md#getCatalogStatus) | **GET** /experimental/retail-media/catalogs/{catalogId}/status | /experimental/retail-media/catalogs/{catalogId}/status |
 | [**getCreative**](CampaignApi.md#getCreative) | **GET** /experimental/retail-media/accounts/{account-id}/creatives/{creative-id} | /experimental/retail-media/accounts/{account-id}/creatives/{creative-id} |
+| [**getCreativePreview**](CampaignApi.md#getCreativePreview) | **GET** /experimental/retail-media/accounts/{account-id}/creatives/{creative-id}/preview | /experimental/retail-media/accounts/{account-id}/creatives/{creative-id}/preview |
+| [**getCreativeTemplate**](CampaignApi.md#getCreativeTemplate) | **GET** /experimental/retail-media/retailers/{retailer-id}/templates/{template-id} | /experimental/retail-media/retailers/{retailer-id}/templates/{template-id} |
 | [**getExternalLineItemChecks**](CampaignApi.md#getExternalLineItemChecks) | **GET** /experimental/retail-media/diagnostics/line-item-checks | /experimental/retail-media/diagnostics/line-item-checks |
 | [**getLineItem**](CampaignApi.md#getLineItem) | **GET** /experimental/retail-media/line-items/{line-item-id} | /experimental/retail-media/line-items/{line-item-id} |
 | [**getMinBidByLineItemId**](CampaignApi.md#getMinBidByLineItemId) | **GET** /experimental/retail-media/line-items/{line-item-id}/min-bid | /experimental/retail-media/line-items/{line-item-id}/min-bid |
+| [**getRetailerCreativeTemplates**](CampaignApi.md#getRetailerCreativeTemplates) | **GET** /experimental/retail-media/retailers/{retailer-id}/templates | /experimental/retail-media/retailers/{retailer-id}/templates |
+| [**getTargetingConfigurationByLineItemId**](CampaignApi.md#getTargetingConfigurationByLineItemId) | **GET** /experimental/retail-media/line-items/{line-item-id}/targeting-configuration | /experimental/retail-media/line-items/{line-item-id}/targeting-configuration |
 | [**getTargetsByLineItemId**](CampaignApi.md#getTargetsByLineItemId) | **GET** /experimental/retail-media/line-items/{line-item-id}/targets | /experimental/retail-media/line-items/{line-item-id}/targets |
 | [**lineItemsDemandSearch**](CampaignApi.md#lineItemsDemandSearch) | **POST** /experimental/retail-media/line-items/demand-search | /experimental/retail-media/line-items/demand-search |
 | [**lineItemsSupplySearch**](CampaignApi.md#lineItemsSupplySearch) | **POST** /experimental/retail-media/line-items/supply-search | /experimental/retail-media/line-items/supply-search |
 | [**listAccountChangeHistoryEntries**](CampaignApi.md#listAccountChangeHistoryEntries) | **GET** /experimental/retail-media/accounts/{account-id}/change-history-entries | /experimental/retail-media/accounts/{account-id}/change-history-entries |
 | [**listRetailerChangeHistoryEntries**](CampaignApi.md#listRetailerChangeHistoryEntries) | **GET** /experimental/retail-media/retailers/{retailer-id}/change-history-entries | /experimental/retail-media/retailers/{retailer-id}/change-history-entries |
 | [**searchAccountCreatives**](CampaignApi.md#searchAccountCreatives) | **POST** /experimental/retail-media/accounts/{account-id}/creatives/search | /experimental/retail-media/accounts/{account-id}/creatives/search |
-| [**searchAccountCreativesEnriched**](CampaignApi.md#searchAccountCreativesEnriched) | **POST** /experimental/retail-media/accounts/{account-id}/creatives/search-enriched | /experimental/retail-media/accounts/{account-id}/creatives/search-enriched |
 | [**searchAccountRetailers**](CampaignApi.md#searchAccountRetailers) | **POST** /experimental/retail-media/accounts/{accountId}/retailers/search | /experimental/retail-media/accounts/{accountId}/retailers/search |
 | [**searchCampaigns**](CampaignApi.md#searchCampaigns) | **POST** /experimental/retail-media/accounts/{account-id}/campaigns/search | /experimental/retail-media/accounts/{account-id}/campaigns/search |
-| [**setBiddingByLineItemId**](CampaignApi.md#setBiddingByLineItemId) | **POST** /experimental/retail-media/line-items/{line-item-id}/set-bidding | /experimental/retail-media/line-items/{line-item-id}/set-bidding |
 | [**submitLineItem**](CampaignApi.md#submitLineItem) | **POST** /experimental/retail-media/line-items/{line-item-id}/submit | /experimental/retail-media/line-items/{line-item-id}/submit |
 | [**updateAuctionLineItem**](CampaignApi.md#updateAuctionLineItem) | **PUT** /experimental/retail-media/auction-line-items/{lineItemId} | /experimental/retail-media/auction-line-items/{lineItemId} |
 | [**updateCampaign**](CampaignApi.md#updateCampaign) | **PATCH** /experimental/retail-media/campaigns/{campaign-id} | /experimental/retail-media/campaigns/{campaign-id} |
 | [**updateCreative**](CampaignApi.md#updateCreative) | **PUT** /experimental/retail-media/accounts/{account-id}/creatives/{creative-id} | /experimental/retail-media/accounts/{account-id}/creatives/{creative-id} |
 | [**updateLineItem**](CampaignApi.md#updateLineItem) | **PATCH** /experimental/retail-media/line-items/{line-item-id} | /experimental/retail-media/line-items/{line-item-id} |
 | [**updatePreferredLineItemByLineItemId**](CampaignApi.md#updatePreferredLineItemByLineItemId) | **PUT** /experimental/retail-media/preferred-line-items/{line-item-id} | /experimental/retail-media/preferred-line-items/{line-item-id} |
+| [**updateTargetingConfigurationByLineItemId**](CampaignApi.md#updateTargetingConfigurationByLineItemId) | **PATCH** /experimental/retail-media/line-items/{line-item-id}/targeting-configuration | /experimental/retail-media/line-items/{line-item-id}/targeting-configuration |
 | [**updateTargetsByLineItemId**](CampaignApi.md#updateTargetsByLineItemId) | **POST** /experimental/retail-media/line-items/{line-item-id}/targets/update | /experimental/retail-media/line-items/{line-item-id}/targets/update |
 | [**upsertCreatives**](CampaignApi.md#upsertCreatives) | **POST** /experimental/retail-media/line-items/{line-item-id}/creatives/upsert | /experimental/retail-media/line-items/{line-item-id}/creatives/upsert |
 
+
+
+## activateLineItem
+
+> Outcome activateLineItem(lineItemId)
+
+/experimental/retail-media/line-items/{line-item-id}/activate
+
+Activates a Commerce Display line item by writing approvals, then merging the approved configuration before returning a response. Approval and merge are not transactional. If the merge fails, the endpoint returns HTTP 500: approvals are retained and the active line item remains unchanged. Retrying leaves already-approved items unchanged and retries the merge. Repeating activation of an already activated line item succeeds with no additional effect. A successful activation responds with 200 OK and an outcome listing any warnings raised during activation (empty when there are none).
+
+### Example
+
+```java
+package com.criteo.api.retailmedia.experimental;
+
+import com.criteo.api.retailmedia.experimental.ApiClient;
+import com.criteo.api.retailmedia.experimental.ApiClientBuilder;
+import com.criteo.api.retailmedia.experimental.ApiException;
+import com.criteo.api.retailmedia.experimental.Configuration;
+import com.criteo.api.retailmedia.experimental.auth.*;
+import com.criteo.api.retailmedia.experimental.model.*;
+import com.criteo.api.retailmedia.experimental.api.CampaignApi;
+
+public class Example {
+    public static void main(String[] args) {
+
+        // Configure OAuth2, two options:
+        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
+        String clientId = "YOUR CLIENT ID";
+        String clientSecret = "YOUR CLIENT SECRET";
+        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
+        
+        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
+        // ApiClient defaultClient = Configuration.getDefaultApiClient();
+        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
+        // oauth.setAccessToken("YOUR ACCESS TOKEN");
+
+        // Configure OAuth2, two options:
+        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
+        String clientId = "YOUR CLIENT ID";
+        String clientSecret = "YOUR CLIENT SECRET";
+        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
+        
+        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
+        // ApiClient defaultClient = Configuration.getDefaultApiClient();
+        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
+        // oauth.setAccessToken("YOUR ACCESS TOKEN");
+
+        CampaignApi apiInstance = new CampaignApi(defaultClient);
+        String lineItemId = "lineItemId_example"; // String | The external id of the line item to activate.
+        try {
+            Outcome result = apiInstance.activateLineItem(lineItemId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling CampaignApi#activateLineItem");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **lineItemId** | **String**| The external id of the line item to activate. | |
+
+### Return type
+
+[**Outcome**](Outcome.md)
+
+### Authorization
+
+[oauth](../README.md#oauth), [oauth](../README.md#oauth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Activation completed. The outcome lists any warnings raised during activation. |  -  |
 
 
 ## addProducts
@@ -320,11 +413,11 @@ public class Example {
 
 ## createCreative
 
-> Creative2Response createCreative(accountId, creativeCreateModel2)
+> CreativeResponse createCreative(accountId, createCreativeRequest)
 
 /experimental/retail-media/accounts/{account-id}/creatives
 
-Create a creative for an account
+Creates a creative in an account and returns it, identified by its stable id.
 
 ### Example
 
@@ -365,10 +458,10 @@ public class Example {
         // oauth.setAccessToken("YOUR ACCESS TOKEN");
 
         CampaignApi apiInstance = new CampaignApi(defaultClient);
-        String accountId = "accountId_example"; // String | External account id to create a creative for
-        CreativeCreateModel2 creativeCreateModel2 = new CreativeCreateModel2(); // CreativeCreateModel2 | The creative to create
+        String accountId = "accountId_example"; // String | The account that will own the creative.
+        CreateCreativeRequest createCreativeRequest = new CreateCreativeRequest(); // CreateCreativeRequest | The creative to create.
         try {
-            Creative2Response result = apiInstance.createCreative(accountId, creativeCreateModel2);
+            CreativeResponse result = apiInstance.createCreative(accountId, createCreativeRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CampaignApi#createCreative");
@@ -386,12 +479,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| External account id to create a creative for | |
-| **creativeCreateModel2** | [**CreativeCreateModel2**](CreativeCreateModel2.md)| The creative to create | |
+| **accountId** | **String**| The account that will own the creative. | |
+| **createCreativeRequest** | [**CreateCreativeRequest**](CreateCreativeRequest.md)| The creative to create. | |
 
 ### Return type
 
-[**Creative2Response**](Creative2Response.md)
+[**CreativeResponse**](CreativeResponse.md)
 
 ### Authorization
 
@@ -406,16 +499,16 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Creatives created |  -  |
+| **200** | Success |  * Location - The address of the created creative, relative to the request URL: &#x60;creatives/{creative-id}&#x60;. <br>  |
 
 
 ## createLineItem
 
-> LineItemResponseV2 createLineItem(externalCreateLineItemModelRequest)
+> LineItemResponse createLineItem(createLineItemModelRequest)
 
 /experimental/retail-media/line-items
 
-Create a line item. &lt;br /&gt;    Creates the line item under its parent campaign, then sets up its dynamic budgets when the campaign requires  them. If setting up the dynamic budgets fails, the request fails and the line item that was created is renamed  with a [FAILED] prefix.
+Create a line item. &lt;br /&gt;    Creates the line item under its parent campaign, then sets up its dynamic budgets when the campaign requires  them and sets its bid when a default bid is supplied, whatever the campaign type. If setting up the dynamic  budgets or the bid fails, the request fails and the line item that was created is renamed with a [FAILED]  prefix.    The request is polymorphic on &#x60;lineItemType&#x60;, which must match the type of the parent campaign and selects the  settings that apply:    - &#x60;OnsiteDisplay&#x60; accepts optional &#x60;onsiteDisplayDetails&#x60;; omitted settings take their defaults. When sent, they    must declare &#x60;onsiteDisplayBuyType&#x60;, which must match the buy type of the parent campaign; only &#x60;Auction&#x60; is    supported for now.  - &#x60;SponsoredProduct&#x60; has no settings beyond the common ones.    A missing, unknown or conflicting type is rejected with HTTP 400 before anything is created.    &#x60;&#x60;&#x60;json  {    \&quot;data\&quot;: {      \&quot;type\&quot;: \&quot;LineItem\&quot;,      \&quot;attributes\&quot;: {        \&quot;lineItemType\&quot;: \&quot;OnsiteDisplay\&quot;,        \&quot;lineItemName\&quot;: \&quot;Back-to-school display\&quot;,        \&quot;retailerId\&quot;: \&quot;12345\&quot;,        \&quot;campaignId\&quot;: \&quot;987654321\&quot;,        \&quot;onsiteDisplayDetails\&quot;: {          \&quot;onsiteDisplayBuyType\&quot;: \&quot;Auction\&quot;,          \&quot;isPaused\&quot;: false        }      }    }  }  &#x60;&#x60;&#x60;
 
 ### Example
 
@@ -456,9 +549,9 @@ public class Example {
         // oauth.setAccessToken("YOUR ACCESS TOKEN");
 
         CampaignApi apiInstance = new CampaignApi(defaultClient);
-        ExternalCreateLineItemModelRequest externalCreateLineItemModelRequest = new ExternalCreateLineItemModelRequest(); // ExternalCreateLineItemModelRequest | Line item details
+        CreateLineItemModelRequest createLineItemModelRequest = new CreateLineItemModelRequest(); // CreateLineItemModelRequest | Line item details
         try {
-            LineItemResponseV2 result = apiInstance.createLineItem(externalCreateLineItemModelRequest);
+            LineItemResponse result = apiInstance.createLineItem(createLineItemModelRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CampaignApi#createLineItem");
@@ -476,11 +569,11 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **externalCreateLineItemModelRequest** | [**ExternalCreateLineItemModelRequest**](ExternalCreateLineItemModelRequest.md)| Line item details | |
+| **createLineItemModelRequest** | [**CreateLineItemModelRequest**](CreateLineItemModelRequest.md)| Line item details | |
 
 ### Return type
 
-[**LineItemResponseV2**](LineItemResponseV2.md)
+[**LineItemResponse**](LineItemResponse.md)
 
 ### Authorization
 
@@ -1135,13 +1228,13 @@ public class Example {
 | **200** | Success |  -  |
 
 
-## getBiddingByLineItemId
+## getAccountCreatives
 
-> LineItemBiddingResponseResponse getBiddingByLineItemId(lineItemId)
+> CreativeListResponse getAccountCreatives(accountId, limit, offset)
 
-/experimental/retail-media/line-items/{line-item-id}/bidding
+/experimental/retail-media/accounts/{account-id}/creatives
 
-Returns the Adaptive bidding configuration of a line item under an adaptive budget campaign.
+Lists the creatives of an account, one page at a time. Each creative is returned in its latest  version: the one last saved, which may not be serving yet. Newest creatives come first. Archived  creatives are not returned. To filter them, use {searchAccountCreatives}.
 
 ### Example
 
@@ -1182,12 +1275,14 @@ public class Example {
         // oauth.setAccessToken("YOUR ACCESS TOKEN");
 
         CampaignApi apiInstance = new CampaignApi(defaultClient);
-        String lineItemId = "lineItemId_example"; // String | The identifier of the line item whose bidding is requested.
+        String accountId = "accountId_example"; // String | The account that owns the creatives.
+        Integer limit = 50; // Integer | The maximum number of creatives to return, between 1 and 500. Default: 50.
+        Integer offset = 0; // Integer | The zero-based position of the first creative to return. Default: 0.
         try {
-            LineItemBiddingResponseResponse result = apiInstance.getBiddingByLineItemId(lineItemId);
+            CreativeListResponse result = apiInstance.getAccountCreatives(accountId, limit, offset);
             System.out.println(result);
         } catch (ApiException e) {
-            System.err.println("Exception when calling CampaignApi#getBiddingByLineItemId");
+            System.err.println("Exception when calling CampaignApi#getAccountCreatives");
             System.err.println("Status code: " + e.getCode());
             System.err.println("Reason: " + e.getResponseBody());
             System.err.println("Response headers: " + e.getResponseHeaders());
@@ -1202,11 +1297,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **lineItemId** | **String**| The identifier of the line item whose bidding is requested. | |
+| **accountId** | **String**| The account that owns the creatives. | |
+| **limit** | **Integer**| The maximum number of creatives to return, between 1 and 500. Default: 50. | [optional] [default to 50] |
+| **offset** | **Integer**| The zero-based position of the first creative to return. Default: 0. | [optional] [default to 0] |
 
 ### Return type
 
-[**LineItemBiddingResponseResponse**](LineItemBiddingResponseResponse.md)
+[**CreativeListResponse**](CreativeListResponse.md)
 
 ### Authorization
 
@@ -1495,11 +1592,11 @@ public class Example {
 
 ## getCreative
 
-> Creative2Response getCreative(accountId, creativeId)
+> CreativeResponse getCreative(accountId, creativeId)
 
 /experimental/retail-media/accounts/{account-id}/creatives/{creative-id}
 
-Get the specified creative
+Fetches the latest version of a creative by its stable id: the one last saved, which may not be  serving yet. Archived creatives are returned, with the {archived} status.
 
 ### Example
 
@@ -1540,10 +1637,10 @@ public class Example {
         // oauth.setAccessToken("YOUR ACCESS TOKEN");
 
         CampaignApi apiInstance = new CampaignApi(defaultClient);
-        String accountId = "accountId_example"; // String | External account id to retrieve creatives for
-        String creativeId = "creativeId_example"; // String | Creative to get
+        String accountId = "accountId_example"; // String | The account that owns the creative.
+        String creativeId = "creativeId_example"; // String | The stable id of the creative.
         try {
-            Creative2Response result = apiInstance.getCreative(accountId, creativeId);
+            CreativeResponse result = apiInstance.getCreative(accountId, creativeId);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CampaignApi#getCreative");
@@ -1561,12 +1658,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| External account id to retrieve creatives for | |
-| **creativeId** | **String**| Creative to get | |
+| **accountId** | **String**| The account that owns the creative. | |
+| **creativeId** | **String**| The stable id of the creative. | |
 
 ### Return type
 
-[**Creative2Response**](Creative2Response.md)
+[**CreativeResponse**](CreativeResponse.md)
 
 ### Authorization
 
@@ -1581,16 +1678,16 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Creatives found |  -  |
+| **200** | Success |  -  |
 
 
-## getExternalLineItemChecks
+## getCreativePreview
 
-> LineItemCheckCollectionResponse getExternalLineItemChecks(asApproved, fields, lineItemId)
+> CreativePreviewResponse getCreativePreview(accountId, creativeId, platform)
 
-/experimental/retail-media/diagnostics/line-item-checks
+/experimental/retail-media/accounts/{account-id}/creatives/{creative-id}/preview
 
-Retrieve external diagnostics for a line item &lt;br /&gt; Retrieves a diagnostic report for a line item accessible to the caller.
+Renders the latest version of a creative, once per platform and size its template defines. Each  rendering is a self-contained HTML document, to display in a sandboxed iframe. Products shown are  those of the creative&#39;s line item, or sample products when it has none.
 
 ### Example
 
@@ -1631,11 +1728,198 @@ public class Example {
         // oauth.setAccessToken("YOUR ACCESS TOKEN");
 
         CampaignApi apiInstance = new CampaignApi(defaultClient);
-        Boolean asApproved = true; // Boolean | When true, evaluates the approved Onsite Display line item when one exists. This parameter has no effect for Sponsored Products line items.
-        String fields = "fields_example"; // String | A comma-separated list of optional attributes to return: context, issues, and parameters. Fixed attributes status and systemData are always returned; requesting them produces a warning.
-        String lineItemId = "lineItemId_example"; // String | The external identifier of the line item to evaluate.
+        String accountId = "accountId_example"; // String | The account that owns the creative.
+        String creativeId = "creativeId_example"; // String | The stable id of the creative.
+        String platform = "desktop"; // String | Only return the renderings for this platform. Default: every platform.
         try {
-            LineItemCheckCollectionResponse result = apiInstance.getExternalLineItemChecks(asApproved, fields, lineItemId);
+            CreativePreviewResponse result = apiInstance.getCreativePreview(accountId, creativeId, platform);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling CampaignApi#getCreativePreview");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The account that owns the creative. | |
+| **creativeId** | **String**| The stable id of the creative. | |
+| **platform** | **String**| Only return the renderings for this platform. Default: every platform. | [optional] [enum: desktop, mobileWeb, mobileApp, ios, android, mixed] |
+
+### Return type
+
+[**CreativePreviewResponse**](CreativePreviewResponse.md)
+
+### Authorization
+
+[oauth](../README.md#oauth), [oauth](../README.md#oauth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success |  -  |
+
+
+## getCreativeTemplate
+
+> TemplateResponse getCreativeTemplate(retailerId, templateId)
+
+/experimental/retail-media/retailers/{retailer-id}/templates/{template-id}
+
+Fetches one template of a retailer, with its variables and constraints as adjusted for the retailer.
+
+### Example
+
+```java
+package com.criteo.api.retailmedia.experimental;
+
+import com.criteo.api.retailmedia.experimental.ApiClient;
+import com.criteo.api.retailmedia.experimental.ApiClientBuilder;
+import com.criteo.api.retailmedia.experimental.ApiException;
+import com.criteo.api.retailmedia.experimental.Configuration;
+import com.criteo.api.retailmedia.experimental.auth.*;
+import com.criteo.api.retailmedia.experimental.model.*;
+import com.criteo.api.retailmedia.experimental.api.CampaignApi;
+
+public class Example {
+    public static void main(String[] args) {
+
+        // Configure OAuth2, two options:
+        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
+        String clientId = "YOUR CLIENT ID";
+        String clientSecret = "YOUR CLIENT SECRET";
+        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
+        
+        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
+        // ApiClient defaultClient = Configuration.getDefaultApiClient();
+        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
+        // oauth.setAccessToken("YOUR ACCESS TOKEN");
+
+        // Configure OAuth2, two options:
+        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
+        String clientId = "YOUR CLIENT ID";
+        String clientSecret = "YOUR CLIENT SECRET";
+        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
+        
+        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
+        // ApiClient defaultClient = Configuration.getDefaultApiClient();
+        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
+        // oauth.setAccessToken("YOUR ACCESS TOKEN");
+
+        CampaignApi apiInstance = new CampaignApi(defaultClient);
+        String retailerId = "retailerId_example"; // String | The id of the retailer.
+        String templateId = "templateId_example"; // String | The id of the template, unique within the retailer.
+        try {
+            TemplateResponse result = apiInstance.getCreativeTemplate(retailerId, templateId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling CampaignApi#getCreativeTemplate");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **retailerId** | **String**| The id of the retailer. | |
+| **templateId** | **String**| The id of the template, unique within the retailer. | |
+
+### Return type
+
+[**TemplateResponse**](TemplateResponse.md)
+
+### Authorization
+
+[oauth](../README.md#oauth), [oauth](../README.md#oauth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success |  -  |
+
+
+## getExternalLineItemChecks
+
+> GetLineItemCheckListResponse getExternalLineItemChecks(campaignId, cursor, fields, limit, lineItemId, useApprovedTargeting)
+
+/experimental/retail-media/diagnostics/line-item-checks
+
+Diagnose line item configuration for a single line item or campaign &lt;br /&gt; Returns diagnostic results for one line item or a page of a campaign&#39;s line items accessible to the caller. Supply exactly one of &#x60;line-item-id&#x60; or &#x60;campaign-id&#x60;.
+
+### Example
+
+```java
+package com.criteo.api.retailmedia.experimental;
+
+import com.criteo.api.retailmedia.experimental.ApiClient;
+import com.criteo.api.retailmedia.experimental.ApiClientBuilder;
+import com.criteo.api.retailmedia.experimental.ApiException;
+import com.criteo.api.retailmedia.experimental.Configuration;
+import com.criteo.api.retailmedia.experimental.auth.*;
+import com.criteo.api.retailmedia.experimental.model.*;
+import com.criteo.api.retailmedia.experimental.api.CampaignApi;
+
+public class Example {
+    public static void main(String[] args) {
+
+        // Configure OAuth2, two options:
+        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
+        String clientId = "YOUR CLIENT ID";
+        String clientSecret = "YOUR CLIENT SECRET";
+        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
+        
+        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
+        // ApiClient defaultClient = Configuration.getDefaultApiClient();
+        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
+        // oauth.setAccessToken("YOUR ACCESS TOKEN");
+
+        // Configure OAuth2, two options:
+        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
+        String clientId = "YOUR CLIENT ID";
+        String clientSecret = "YOUR CLIENT SECRET";
+        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
+        
+        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
+        // ApiClient defaultClient = Configuration.getDefaultApiClient();
+        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
+        // oauth.setAccessToken("YOUR ACCESS TOKEN");
+
+        CampaignApi apiInstance = new CampaignApi(defaultClient);
+        String campaignId = "campaignId_example"; // String | ID of the campaign whose line items to evaluate. Do not send it with `line-item-id`.
+        String cursor = "cursor_example"; // String | Continuation token from the previous campaign response's `meta.cursor`. Only valid with `campaign-id`. Omit it for the first page; for subsequent pages, pass the returned value unchanged without interpreting its format.
+        String fields = "fields_example"; // String | Comma-separated optional attributes to return: `context`, `issues`, and `parameters`. When omitted, all three are returned. `status` and `systemData` are always returned; requesting them produces an `invalid-fields` warning.
+        Integer limit = 25; // Integer | Maximum results in a campaign page. Applies only to `campaign-id` requests. Accepts values from `1` to `25` and defaults to `25`.
+        String lineItemId = "lineItemId_example"; // String | ID of the line item to evaluate. Do not send it with `campaign-id`.
+        Boolean useApprovedTargeting = true; // Boolean | When `true` (default), this checks the line item's approved targeting. When `false`, it checks the targeting changes awaiting approval.
+        try {
+            GetLineItemCheckListResponse result = apiInstance.getExternalLineItemChecks(campaignId, cursor, fields, limit, lineItemId, useApprovedTargeting);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CampaignApi#getExternalLineItemChecks");
@@ -1653,13 +1937,16 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **asApproved** | **Boolean**| When true, evaluates the approved Onsite Display line item when one exists. This parameter has no effect for Sponsored Products line items. | [optional] [default to true] |
-| **fields** | **String**| A comma-separated list of optional attributes to return: context, issues, and parameters. Fixed attributes status and systemData are always returned; requesting them produces a warning. | [optional] |
-| **lineItemId** | **String**| The external identifier of the line item to evaluate. | [optional] |
+| **campaignId** | **String**| ID of the campaign whose line items to evaluate. Do not send it with &#x60;line-item-id&#x60;. | [optional] |
+| **cursor** | **String**| Continuation token from the previous campaign response&#39;s &#x60;meta.cursor&#x60;. Only valid with &#x60;campaign-id&#x60;. Omit it for the first page; for subsequent pages, pass the returned value unchanged without interpreting its format. | [optional] |
+| **fields** | **String**| Comma-separated optional attributes to return: &#x60;context&#x60;, &#x60;issues&#x60;, and &#x60;parameters&#x60;. When omitted, all three are returned. &#x60;status&#x60; and &#x60;systemData&#x60; are always returned; requesting them produces an &#x60;invalid-fields&#x60; warning. | [optional] |
+| **limit** | **Integer**| Maximum results in a campaign page. Applies only to &#x60;campaign-id&#x60; requests. Accepts values from &#x60;1&#x60; to &#x60;25&#x60; and defaults to &#x60;25&#x60;. | [optional] [default to 25] |
+| **lineItemId** | **String**| ID of the line item to evaluate. Do not send it with &#x60;campaign-id&#x60;. | [optional] |
+| **useApprovedTargeting** | **Boolean**| When &#x60;true&#x60; (default), this checks the line item&#39;s approved targeting. When &#x60;false&#x60;, it checks the targeting changes awaiting approval. | [optional] [default to true] |
 
 ### Return type
 
-[**LineItemCheckCollectionResponse**](LineItemCheckCollectionResponse.md)
+[**GetLineItemCheckListResponse**](GetLineItemCheckListResponse.md)
 
 ### Authorization
 
@@ -1674,7 +1961,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | The diagnostic report for the requested line item. |  -  |
+| **200** | Diagnostic results for a single line item or a page of line items in a campaign. Campaign responses include pagination metadata and navigation links and may return empty data. |  -  |
 
 
 ## getLineItem
@@ -1855,6 +2142,188 @@ public class Example {
 | **200** | Success |  -  |
 
 
+## getRetailerCreativeTemplates
+
+> TemplateListResponse getRetailerCreativeTemplates(retailerId, limit, offset)
+
+/experimental/retail-media/retailers/{retailer-id}/templates
+
+Lists the templates a retailer offers, ordered by id, with their variables and constraints as adjusted for the retailer, one page at a time.
+
+### Example
+
+```java
+package com.criteo.api.retailmedia.experimental;
+
+import com.criteo.api.retailmedia.experimental.ApiClient;
+import com.criteo.api.retailmedia.experimental.ApiClientBuilder;
+import com.criteo.api.retailmedia.experimental.ApiException;
+import com.criteo.api.retailmedia.experimental.Configuration;
+import com.criteo.api.retailmedia.experimental.auth.*;
+import com.criteo.api.retailmedia.experimental.model.*;
+import com.criteo.api.retailmedia.experimental.api.CampaignApi;
+
+public class Example {
+    public static void main(String[] args) {
+
+        // Configure OAuth2, two options:
+        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
+        String clientId = "YOUR CLIENT ID";
+        String clientSecret = "YOUR CLIENT SECRET";
+        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
+        
+        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
+        // ApiClient defaultClient = Configuration.getDefaultApiClient();
+        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
+        // oauth.setAccessToken("YOUR ACCESS TOKEN");
+
+        // Configure OAuth2, two options:
+        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
+        String clientId = "YOUR CLIENT ID";
+        String clientSecret = "YOUR CLIENT SECRET";
+        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
+        
+        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
+        // ApiClient defaultClient = Configuration.getDefaultApiClient();
+        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
+        // oauth.setAccessToken("YOUR ACCESS TOKEN");
+
+        CampaignApi apiInstance = new CampaignApi(defaultClient);
+        String retailerId = "retailerId_example"; // String | The id of the retailer.
+        Integer limit = 50; // Integer | The maximum number of templates to return, between 1 and 500. Default: 50.
+        Integer offset = 0; // Integer | The zero-based position of the first template to return. Default: 0.
+        try {
+            TemplateListResponse result = apiInstance.getRetailerCreativeTemplates(retailerId, limit, offset);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling CampaignApi#getRetailerCreativeTemplates");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **retailerId** | **String**| The id of the retailer. | |
+| **limit** | **Integer**| The maximum number of templates to return, between 1 and 500. Default: 50. | [optional] [default to 50] |
+| **offset** | **Integer**| The zero-based position of the first template to return. Default: 0. | [optional] [default to 0] |
+
+### Return type
+
+[**TemplateListResponse**](TemplateListResponse.md)
+
+### Authorization
+
+[oauth](../README.md#oauth), [oauth](../README.md#oauth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success |  -  |
+
+
+## getTargetingConfigurationByLineItemId
+
+> TargetingConfigurationResponse getTargetingConfigurationByLineItemId(lineItemId)
+
+/experimental/retail-media/line-items/{line-item-id}/targeting-configuration
+
+Retrieves a line item&#39;s targeting configuration. &lt;br /&gt; Returns the line item&#39;s targeting configuration.
+
+### Example
+
+```java
+package com.criteo.api.retailmedia.experimental;
+
+import com.criteo.api.retailmedia.experimental.ApiClient;
+import com.criteo.api.retailmedia.experimental.ApiClientBuilder;
+import com.criteo.api.retailmedia.experimental.ApiException;
+import com.criteo.api.retailmedia.experimental.Configuration;
+import com.criteo.api.retailmedia.experimental.auth.*;
+import com.criteo.api.retailmedia.experimental.model.*;
+import com.criteo.api.retailmedia.experimental.api.CampaignApi;
+
+public class Example {
+    public static void main(String[] args) {
+
+        // Configure OAuth2, two options:
+        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
+        String clientId = "YOUR CLIENT ID";
+        String clientSecret = "YOUR CLIENT SECRET";
+        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
+        
+        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
+        // ApiClient defaultClient = Configuration.getDefaultApiClient();
+        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
+        // oauth.setAccessToken("YOUR ACCESS TOKEN");
+
+        // Configure OAuth2, two options:
+        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
+        String clientId = "YOUR CLIENT ID";
+        String clientSecret = "YOUR CLIENT SECRET";
+        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
+        
+        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
+        // ApiClient defaultClient = Configuration.getDefaultApiClient();
+        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
+        // oauth.setAccessToken("YOUR ACCESS TOKEN");
+
+        CampaignApi apiInstance = new CampaignApi(defaultClient);
+        String lineItemId = "lineItemId_example"; // String | The external ID of the line item.
+        try {
+            TargetingConfigurationResponse result = apiInstance.getTargetingConfigurationByLineItemId(lineItemId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling CampaignApi#getTargetingConfigurationByLineItemId");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **lineItemId** | **String**| The external ID of the line item. | |
+
+### Return type
+
+[**TargetingConfigurationResponse**](TargetingConfigurationResponse.md)
+
+### Authorization
+
+[oauth](../README.md#oauth), [oauth](../README.md#oauth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success |  -  |
+
+
 ## getTargetsByLineItemId
 
 > TargetListResponseWithPageMetadata getTargetsByLineItemId(lineItemId, limit, offset)
@@ -1950,11 +2419,11 @@ public class Example {
 
 ## lineItemsDemandSearch
 
-> LineItemListResponseWithPagination lineItemsDemandSearch(demandSearchRequest)
+> DemandAccountLineItemsListResponse lineItemsDemandSearch(demandSearchRequest)
 
 /experimental/retail-media/line-items/demand-search
 
-Search line items of demand accounts. &lt;br /&gt;    Search line items accessible from demand accounts.
+Search line items of demand accounts. &lt;br /&gt;    Search line items accessible from demand accounts.    IDs that cannot be matched contribute no results. If you supply campaign or line item IDs, a result must match at least one ID from either list.
 
 ### Example
 
@@ -1997,7 +2466,7 @@ public class Example {
         CampaignApi apiInstance = new CampaignApi(defaultClient);
         DemandSearchRequest demandSearchRequest = new DemandSearchRequest(); // DemandSearchRequest | Search criteria and pagination.
         try {
-            LineItemListResponseWithPagination result = apiInstance.lineItemsDemandSearch(demandSearchRequest);
+            DemandAccountLineItemsListResponse result = apiInstance.lineItemsDemandSearch(demandSearchRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CampaignApi#lineItemsDemandSearch");
@@ -2019,7 +2488,7 @@ public class Example {
 
 ### Return type
 
-[**LineItemListResponseWithPagination**](LineItemListResponseWithPagination.md)
+[**DemandAccountLineItemsListResponse**](DemandAccountLineItemsListResponse.md)
 
 ### Authorization
 
@@ -2039,11 +2508,11 @@ public class Example {
 
 ## lineItemsSupplySearch
 
-> LineItemListResponseWithPagination lineItemsSupplySearch(supplySearchRequest)
+> SupplyAccountLineItemsListResponse lineItemsSupplySearch(supplySearchRequest)
 
 /experimental/retail-media/line-items/supply-search
 
-Search line items of a supply account. &lt;br /&gt;    Search line items accessible from a supply account and its retailers.
+Search line items of a supply account. &lt;br /&gt;    Search line items accessible from a supply account and its retailers.    IDs that cannot be matched contribute no results. If you supply campaign or line item IDs, a result must match at least one ID from either list.
 
 ### Example
 
@@ -2086,7 +2555,7 @@ public class Example {
         CampaignApi apiInstance = new CampaignApi(defaultClient);
         SupplySearchRequest supplySearchRequest = new SupplySearchRequest(); // SupplySearchRequest | Search criteria and pagination.
         try {
-            LineItemListResponseWithPagination result = apiInstance.lineItemsSupplySearch(supplySearchRequest);
+            SupplyAccountLineItemsListResponse result = apiInstance.lineItemsSupplySearch(supplySearchRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CampaignApi#lineItemsSupplySearch");
@@ -2108,7 +2577,7 @@ public class Example {
 
 ### Return type
 
-[**LineItemListResponseWithPagination**](LineItemListResponseWithPagination.md)
+[**SupplyAccountLineItemsListResponse**](SupplyAccountLineItemsListResponse.md)
 
 ### Authorization
 
@@ -2132,7 +2601,7 @@ public class Example {
 
 /experimental/retail-media/accounts/{account-id}/change-history-entries
 
-Returns a paginated collection of changes to Retail Media objects under the requested account. Use &#x60;event-types&#x60; and &#x60;entity-types&#x60; to narrow the results.  Requests for inaccessible or unknown accounts return &#x60;403&#x60;. Changes outside the caller&#39;s access are omitted. Actor information is limited to role labels; user identifiers are not returned.  Results are returned in descending order by &#x60;occurredAt&#x60;. The relative order of entries with identical &#x60;occurredAt&#x60; values is unspecified.  Additional &#x60;eventType&#x60;, entity &#x60;type&#x60;, and change &#x60;field&#x60; values may be returned. Clients must tolerate values they do not recognize. 
+Returns a paginated collection of changes to Retail Media objects under the requested account. Use &#x60;event-types&#x60; and &#x60;entity-types&#x60; to narrow the results.  Query parameters are validated before access is checked, so an invalid request returns &#x60;400&#x60; even for an inaccessible account. Otherwise, requests for inaccessible or unknown accounts return &#x60;403&#x60;. Changes outside the caller&#39;s access are omitted. Actor information is limited to role labels; user identifiers are not returned.  Results are returned in descending order by &#x60;occurredAt&#x60;. The relative order of entries with identical &#x60;occurredAt&#x60; values is unspecified.  Additional &#x60;eventType&#x60;, entity &#x60;type&#x60;, and change &#x60;field&#x60; values may be returned. Clients must tolerate values they do not recognize. 
 
 ### Example
 
@@ -2176,8 +2645,8 @@ public class Example {
         String accountId = "accountId_example"; // String | External opaque identifier of the advertiser account whose change history is requested.
         List<String> campaignIds = Arrays.asList(); // List<String> | When provided, only changes for these external opaque campaign identifiers are returned. Entries for campaigns outside the caller's account access are excluded without revealing whether the campaign exists. Omission is equivalent to an empty array. 
         OffsetDateTime endTime = OffsetDateTime.now(); // OffsetDateTime | Inclusive upper bound on change time, in UTC (ISO-8601 date-time). Defaults to the request time when omitted.
-        List<String> entityTypes = Arrays.asList(); // List<String> | Restrict results to changes on the given entity types (see the entity `type` field). Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array. 
-        List<String> eventTypes = Arrays.asList(); // List<String> | Restrict results to specific change-event types (see `eventType`). When omitted, all supported event types may be returned. Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array. 
+        List<String> entityTypes = Arrays.asList(); // List<String> | Restrict results to changes on the given entity types (see the entity `type` field). Matching is case-insensitive. Common values include `campaign`, `lineItem`, `creative`, `audience` and `audienceSegment`. Other values are supported; an unsupported value returns `400` with an `invalid-filter-value` error whose `detail` lists every accepted value. Omission is equivalent to an empty array. 
+        List<String> eventTypes = Arrays.asList(); // List<String> | Restrict results to specific change-event types (see `eventType`). Values have the form `<entityType><Action>`; matching is case-insensitive. Common values include `campaignCreated`, `campaignUpdated`, `campaignDeleted`, `lineItemCreated`, `lineItemUpdated`, `lineItemPaused`, `lineItemUnpaused`, `creativeCreated`, `creativeModified`, `audienceCreated` and `audienceUpdated`. Other values are supported; an unsupported value returns `400` with an `invalid-filter-value` error whose `detail` lists every accepted value. When omitted, all supported event types may be returned. Omission is equivalent to an empty array. 
         Integer limit = 25; // Integer | Maximum number of change-history entries to return in a single page.
         List<String> lineItemIds = Arrays.asList(); // List<String> | When provided, only changes for these external opaque line-item identifiers are returned. Entries for line items outside the caller's account access are excluded without revealing whether the line item exists. Omission is equivalent to an empty array. 
         Integer offset = 0; // Integer | Zero-based index of the first change-history entry to return. The sum of offset and limit must not exceed 10000; narrow the time range to page through more history.
@@ -2204,8 +2673,8 @@ public class Example {
 | **accountId** | **String**| External opaque identifier of the advertiser account whose change history is requested. | |
 | **campaignIds** | [**List&lt;String&gt;**](String.md)| When provided, only changes for these external opaque campaign identifiers are returned. Entries for campaigns outside the caller&#39;s account access are excluded without revealing whether the campaign exists. Omission is equivalent to an empty array.  | [optional] |
 | **endTime** | **OffsetDateTime**| Inclusive upper bound on change time, in UTC (ISO-8601 date-time). Defaults to the request time when omitted. | [optional] |
-| **entityTypes** | [**List&lt;String&gt;**](String.md)| Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  | [optional] |
-| **eventTypes** | [**List&lt;String&gt;**](String.md)| Restrict results to specific change-event types (see &#x60;eventType&#x60;). When omitted, all supported event types may be returned. Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  | [optional] |
+| **entityTypes** | [**List&lt;String&gt;**](String.md)| Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Matching is case-insensitive. Common values include &#x60;campaign&#x60;, &#x60;lineItem&#x60;, &#x60;creative&#x60;, &#x60;audience&#x60; and &#x60;audienceSegment&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. Omission is equivalent to an empty array.  | [optional] |
+| **eventTypes** | [**List&lt;String&gt;**](String.md)| Restrict results to specific change-event types (see &#x60;eventType&#x60;). Values have the form &#x60;&lt;entityType&gt;&lt;Action&gt;&#x60;; matching is case-insensitive. Common values include &#x60;campaignCreated&#x60;, &#x60;campaignUpdated&#x60;, &#x60;campaignDeleted&#x60;, &#x60;lineItemCreated&#x60;, &#x60;lineItemUpdated&#x60;, &#x60;lineItemPaused&#x60;, &#x60;lineItemUnpaused&#x60;, &#x60;creativeCreated&#x60;, &#x60;creativeModified&#x60;, &#x60;audienceCreated&#x60; and &#x60;audienceUpdated&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. When omitted, all supported event types may be returned. Omission is equivalent to an empty array.  | [optional] |
 | **limit** | **Integer**| Maximum number of change-history entries to return in a single page. | [optional] [default to 25] |
 | **lineItemIds** | [**List&lt;String&gt;**](String.md)| When provided, only changes for these external opaque line-item identifiers are returned. Entries for line items outside the caller&#39;s account access are excluded without revealing whether the line item exists. Omission is equivalent to an empty array.  | [optional] |
 | **offset** | **Integer**| Zero-based index of the first change-history entry to return. The sum of offset and limit must not exceed 10000; narrow the time range to page through more history. | [optional] [default to 0] |
@@ -2237,7 +2706,7 @@ public class Example {
 
 /experimental/retail-media/retailers/{retailer-id}/change-history-entries
 
-Returns a paginated collection of changes to Retail Media objects under the requested retailer. Use &#x60;event-types&#x60; and &#x60;entity-types&#x60; to narrow the results.  Requests for inaccessible or unknown retailers return &#x60;403&#x60;. Changes outside the caller&#39;s access are omitted. Offsite campaign-level changes are not returned; offsite line-item changes are included. Actor information is limited to role labels; user identifiers are not returned.  Results are returned in descending order by &#x60;occurredAt&#x60;. The relative order of entries with identical &#x60;occurredAt&#x60; values is unspecified.  Additional &#x60;eventType&#x60;, entity &#x60;type&#x60;, and change &#x60;field&#x60; values may be returned. Clients must tolerate values they do not recognize. 
+Returns a paginated collection of changes to Retail Media objects under the requested retailer. Use &#x60;event-types&#x60; and &#x60;entity-types&#x60; to narrow the results.  Query parameters are validated before access is checked, so an invalid request returns &#x60;400&#x60; even for an inaccessible retailer. Otherwise, requests for inaccessible or unknown retailers return &#x60;403&#x60;. Changes outside the caller&#39;s access are omitted. Offsite campaign-level changes are not returned; offsite line-item changes are included. Actor information is limited to role labels; user identifiers are not returned.  Results are returned in descending order by &#x60;occurredAt&#x60;. The relative order of entries with identical &#x60;occurredAt&#x60; values is unspecified.  Additional &#x60;eventType&#x60;, entity &#x60;type&#x60;, and change &#x60;field&#x60; values may be returned. Clients must tolerate values they do not recognize. 
 
 ### Example
 
@@ -2281,8 +2750,8 @@ public class Example {
         String retailerId = "retailerId_example"; // String | External opaque identifier of the retailer whose change history is requested.
         List<String> campaignIds = Arrays.asList(); // List<String> | When provided, only changes for these external opaque campaign identifiers are returned. Entries for campaigns outside the caller's retailer access are excluded without revealing whether the campaign exists. Omission is equivalent to an empty array. 
         OffsetDateTime endTime = OffsetDateTime.now(); // OffsetDateTime | Inclusive upper bound on change time, in UTC (ISO-8601 date-time). Defaults to the request time when omitted.
-        List<String> entityTypes = Arrays.asList(); // List<String> | Restrict results to changes on the given entity types (see the entity `type` field). Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array. 
-        List<String> eventTypes = Arrays.asList(); // List<String> | Restrict results to specific change-event types (see `eventType`). When omitted, all supported event types may be returned. Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array. 
+        List<String> entityTypes = Arrays.asList(); // List<String> | Restrict results to changes on the given entity types (see the entity `type` field). Matching is case-insensitive. Common values include `campaign`, `lineItem`, `creative`, `audience` and `audienceSegment`. Other values are supported; an unsupported value returns `400` with an `invalid-filter-value` error whose `detail` lists every accepted value. Omission is equivalent to an empty array. 
+        List<String> eventTypes = Arrays.asList(); // List<String> | Restrict results to specific change-event types (see `eventType`). Values have the form `<entityType><Action>`; matching is case-insensitive. Common values include `campaignCreated`, `campaignUpdated`, `campaignDeleted`, `lineItemCreated`, `lineItemUpdated`, `lineItemPaused`, `lineItemUnpaused`, `creativeCreated`, `creativeModified`, `audienceCreated` and `audienceUpdated`. Other values are supported; an unsupported value returns `400` with an `invalid-filter-value` error whose `detail` lists every accepted value. When omitted, all supported event types may be returned. Omission is equivalent to an empty array. 
         Integer limit = 25; // Integer | Maximum number of change-history entries to return in a single page.
         List<String> lineItemIds = Arrays.asList(); // List<String> | When provided, only changes for these external opaque line-item identifiers are returned. Entries for line items outside the caller's retailer access are excluded without revealing whether the line item exists. Omission is equivalent to an empty array. 
         Integer offset = 0; // Integer | Zero-based index of the first change-history entry to return. The sum of offset and limit must not exceed 10000; narrow the time range to page through more history.
@@ -2309,8 +2778,8 @@ public class Example {
 | **retailerId** | **String**| External opaque identifier of the retailer whose change history is requested. | |
 | **campaignIds** | [**List&lt;String&gt;**](String.md)| When provided, only changes for these external opaque campaign identifiers are returned. Entries for campaigns outside the caller&#39;s retailer access are excluded without revealing whether the campaign exists. Omission is equivalent to an empty array.  | [optional] |
 | **endTime** | **OffsetDateTime**| Inclusive upper bound on change time, in UTC (ISO-8601 date-time). Defaults to the request time when omitted. | [optional] |
-| **entityTypes** | [**List&lt;String&gt;**](String.md)| Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  | [optional] |
-| **eventTypes** | [**List&lt;String&gt;**](String.md)| Restrict results to specific change-event types (see &#x60;eventType&#x60;). When omitted, all supported event types may be returned. Unknown values are not errors; they simply match no entries. Omission is equivalent to an empty array.  | [optional] |
+| **entityTypes** | [**List&lt;String&gt;**](String.md)| Restrict results to changes on the given entity types (see the entity &#x60;type&#x60; field). Matching is case-insensitive. Common values include &#x60;campaign&#x60;, &#x60;lineItem&#x60;, &#x60;creative&#x60;, &#x60;audience&#x60; and &#x60;audienceSegment&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. Omission is equivalent to an empty array.  | [optional] |
+| **eventTypes** | [**List&lt;String&gt;**](String.md)| Restrict results to specific change-event types (see &#x60;eventType&#x60;). Values have the form &#x60;&lt;entityType&gt;&lt;Action&gt;&#x60;; matching is case-insensitive. Common values include &#x60;campaignCreated&#x60;, &#x60;campaignUpdated&#x60;, &#x60;campaignDeleted&#x60;, &#x60;lineItemCreated&#x60;, &#x60;lineItemUpdated&#x60;, &#x60;lineItemPaused&#x60;, &#x60;lineItemUnpaused&#x60;, &#x60;creativeCreated&#x60;, &#x60;creativeModified&#x60;, &#x60;audienceCreated&#x60; and &#x60;audienceUpdated&#x60;. Other values are supported; an unsupported value returns &#x60;400&#x60; with an &#x60;invalid-filter-value&#x60; error whose &#x60;detail&#x60; lists every accepted value. When omitted, all supported event types may be returned. Omission is equivalent to an empty array.  | [optional] |
 | **limit** | **Integer**| Maximum number of change-history entries to return in a single page. | [optional] [default to 25] |
 | **lineItemIds** | [**List&lt;String&gt;**](String.md)| When provided, only changes for these external opaque line-item identifiers are returned. Entries for line items outside the caller&#39;s retailer access are excluded without revealing whether the line item exists. Omission is equivalent to an empty array.  | [optional] |
 | **offset** | **Integer**| Zero-based index of the first change-history entry to return. The sum of offset and limit must not exceed 10000; narrow the time range to page through more history. | [optional] [default to 0] |
@@ -2338,11 +2807,11 @@ public class Example {
 
 ## searchAccountCreatives
 
-> EntityResourceCollectionOutcomeCreativeSearchResponseAndMetadata searchAccountCreatives(accountId, entityResourceInputCreativeSearchRequest, limit, offset)
+> CreativeSummaryListResponse searchAccountCreatives(accountId, searchCreativeRequest)
 
 /experimental/retail-media/accounts/{account-id}/creatives/search
 
-Get account creatives
+Searches the creatives of an account, one page at a time. Each creative found is returned in its  latest version, with the product collection constraints of its template. Archived creatives are not returned.
 
 ### Example
 
@@ -2383,12 +2852,10 @@ public class Example {
         // oauth.setAccessToken("YOUR ACCESS TOKEN");
 
         CampaignApi apiInstance = new CampaignApi(defaultClient);
-        String accountId = "accountId_example"; // String | External account id to retrieve creatives for
-        EntityResourceInputCreativeSearchRequest entityResourceInputCreativeSearchRequest = new EntityResourceInputCreativeSearchRequest(); // EntityResourceInputCreativeSearchRequest | search request filter
-        Integer limit = 50; // Integer | limit to paginated result
-        Integer offset = 0; // Integer | offset to paginated result
+        String accountId = "accountId_example"; // String | The account that owns the creatives.
+        SearchCreativeRequest searchCreativeRequest = new SearchCreativeRequest(); // SearchCreativeRequest | The filters of the search in {data}, and the page to return in {meta}: {offset}, the  zero-based position of the first creative (default 0), and {limit}, the maximum number of  creatives, between 1 and 500 (default 50).
         try {
-            EntityResourceCollectionOutcomeCreativeSearchResponseAndMetadata result = apiInstance.searchAccountCreatives(accountId, entityResourceInputCreativeSearchRequest, limit, offset);
+            CreativeSummaryListResponse result = apiInstance.searchAccountCreatives(accountId, searchCreativeRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CampaignApi#searchAccountCreatives");
@@ -2406,14 +2873,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| External account id to retrieve creatives for | |
-| **entityResourceInputCreativeSearchRequest** | [**EntityResourceInputCreativeSearchRequest**](EntityResourceInputCreativeSearchRequest.md)| search request filter | |
-| **limit** | **Integer**| limit to paginated result | [optional] [default to 50] |
-| **offset** | **Integer**| offset to paginated result | [optional] [default to 0] |
+| **accountId** | **String**| The account that owns the creatives. | |
+| **searchCreativeRequest** | [**SearchCreativeRequest**](SearchCreativeRequest.md)| The filters of the search in {data}, and the page to return in {meta}: {offset}, the  zero-based position of the first creative (default 0), and {limit}, the maximum number of  creatives, between 1 and 500 (default 50). | |
 
 ### Return type
 
-[**EntityResourceCollectionOutcomeCreativeSearchResponseAndMetadata**](EntityResourceCollectionOutcomeCreativeSearchResponseAndMetadata.md)
+[**CreativeSummaryListResponse**](CreativeSummaryListResponse.md)
 
 ### Authorization
 
@@ -2428,102 +2893,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Creatives found |  -  |
-
-
-## searchAccountCreativesEnriched
-
-> EntityResourceCollectionOutcomeCreativeSearchEnrichedResponseAndMetadata searchAccountCreativesEnriched(accountId, entityResourceInputCreativeSearchEnrichedRequest, limit, offset)
-
-/experimental/retail-media/accounts/{account-id}/creatives/search-enriched
-
-Get account creatives enriched with the product collection constraints of their template.              The returned id is the first parent external id of the creative (stable across versions).
-
-### Example
-
-```java
-package com.criteo.api.retailmedia.experimental;
-
-import com.criteo.api.retailmedia.experimental.ApiClient;
-import com.criteo.api.retailmedia.experimental.ApiClientBuilder;
-import com.criteo.api.retailmedia.experimental.ApiException;
-import com.criteo.api.retailmedia.experimental.Configuration;
-import com.criteo.api.retailmedia.experimental.auth.*;
-import com.criteo.api.retailmedia.experimental.model.*;
-import com.criteo.api.retailmedia.experimental.api.CampaignApi;
-
-public class Example {
-    public static void main(String[] args) {
-
-        // Configure OAuth2, two options:
-        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
-        String clientId = "YOUR CLIENT ID";
-        String clientSecret = "YOUR CLIENT SECRET";
-        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
-        
-        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
-        // ApiClient defaultClient = Configuration.getDefaultApiClient();
-        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
-        // oauth.setAccessToken("YOUR ACCESS TOKEN");
-
-        // Configure OAuth2, two options:
-        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
-        String clientId = "YOUR CLIENT ID";
-        String clientSecret = "YOUR CLIENT SECRET";
-        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
-        
-        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
-        // ApiClient defaultClient = Configuration.getDefaultApiClient();
-        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
-        // oauth.setAccessToken("YOUR ACCESS TOKEN");
-
-        CampaignApi apiInstance = new CampaignApi(defaultClient);
-        String accountId = "accountId_example"; // String | External account id to retrieve creatives for
-        EntityResourceInputCreativeSearchEnrichedRequest entityResourceInputCreativeSearchEnrichedRequest = new EntityResourceInputCreativeSearchEnrichedRequest(); // EntityResourceInputCreativeSearchEnrichedRequest | search request filter
-        Integer limit = 50; // Integer | limit to paginated result
-        Integer offset = 0; // Integer | offset to paginated result
-        try {
-            EntityResourceCollectionOutcomeCreativeSearchEnrichedResponseAndMetadata result = apiInstance.searchAccountCreativesEnriched(accountId, entityResourceInputCreativeSearchEnrichedRequest, limit, offset);
-            System.out.println(result);
-        } catch (ApiException e) {
-            System.err.println("Exception when calling CampaignApi#searchAccountCreativesEnriched");
-            System.err.println("Status code: " + e.getCode());
-            System.err.println("Reason: " + e.getResponseBody());
-            System.err.println("Response headers: " + e.getResponseHeaders());
-            e.printStackTrace();
-        }
-    }
-}
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| External account id to retrieve creatives for | |
-| **entityResourceInputCreativeSearchEnrichedRequest** | [**EntityResourceInputCreativeSearchEnrichedRequest**](EntityResourceInputCreativeSearchEnrichedRequest.md)| search request filter | |
-| **limit** | **Integer**| limit to paginated result | [optional] [default to 50] |
-| **offset** | **Integer**| offset to paginated result | [optional] [default to 0] |
-
-### Return type
-
-[**EntityResourceCollectionOutcomeCreativeSearchEnrichedResponseAndMetadata**](EntityResourceCollectionOutcomeCreativeSearchEnrichedResponseAndMetadata.md)
-
-### Authorization
-
-[oauth](../README.md#oauth), [oauth](../README.md#oauth)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | Creatives found |  -  |
+| **200** | Success |  -  |
 
 
 ## searchAccountRetailers
@@ -2695,97 +3065,6 @@ public class Example {
 ### Return type
 
 [**CampaignResponseModelListResponseWithCampaignSearchMetadataModel**](CampaignResponseModelListResponseWithCampaignSearchMetadataModel.md)
-
-### Authorization
-
-[oauth](../README.md#oauth), [oauth](../README.md#oauth)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | Success |  -  |
-
-
-## setBiddingByLineItemId
-
-> LineItemBiddingResponseResponse setBiddingByLineItemId(lineItemId, lineItemBiddingRequestRequest)
-
-/experimental/retail-media/line-items/{line-item-id}/set-bidding
-
-Sets the Adaptive bidding configuration of a line item under an adaptive budget campaign.
-
-### Example
-
-```java
-package com.criteo.api.retailmedia.experimental;
-
-import com.criteo.api.retailmedia.experimental.ApiClient;
-import com.criteo.api.retailmedia.experimental.ApiClientBuilder;
-import com.criteo.api.retailmedia.experimental.ApiException;
-import com.criteo.api.retailmedia.experimental.Configuration;
-import com.criteo.api.retailmedia.experimental.auth.*;
-import com.criteo.api.retailmedia.experimental.model.*;
-import com.criteo.api.retailmedia.experimental.api.CampaignApi;
-
-public class Example {
-    public static void main(String[] args) {
-
-        // Configure OAuth2, two options:
-        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
-        String clientId = "YOUR CLIENT ID";
-        String clientSecret = "YOUR CLIENT SECRET";
-        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
-        
-        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
-        // ApiClient defaultClient = Configuration.getDefaultApiClient();
-        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
-        // oauth.setAccessToken("YOUR ACCESS TOKEN");
-
-        // Configure OAuth2, two options:
-        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
-        String clientId = "YOUR CLIENT ID";
-        String clientSecret = "YOUR CLIENT SECRET";
-        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
-        
-        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
-        // ApiClient defaultClient = Configuration.getDefaultApiClient();
-        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
-        // oauth.setAccessToken("YOUR ACCESS TOKEN");
-
-        CampaignApi apiInstance = new CampaignApi(defaultClient);
-        String lineItemId = "lineItemId_example"; // String | The identifier of the line item whose bidding is being set.
-        LineItemBiddingRequestRequest lineItemBiddingRequestRequest = new LineItemBiddingRequestRequest(); // LineItemBiddingRequestRequest | The bidding configuration to apply.
-        try {
-            LineItemBiddingResponseResponse result = apiInstance.setBiddingByLineItemId(lineItemId, lineItemBiddingRequestRequest);
-            System.out.println(result);
-        } catch (ApiException e) {
-            System.err.println("Exception when calling CampaignApi#setBiddingByLineItemId");
-            System.err.println("Status code: " + e.getCode());
-            System.err.println("Reason: " + e.getResponseBody());
-            System.err.println("Response headers: " + e.getResponseHeaders());
-            e.printStackTrace();
-        }
-    }
-}
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **lineItemId** | **String**| The identifier of the line item whose bidding is being set. | |
-| **lineItemBiddingRequestRequest** | [**LineItemBiddingRequestRequest**](LineItemBiddingRequestRequest.md)| The bidding configuration to apply. | [optional] |
-
-### Return type
-
-[**LineItemBiddingResponseResponse**](LineItemBiddingResponseResponse.md)
 
 ### Authorization
 
@@ -3077,11 +3356,11 @@ public class Example {
 
 ## updateCreative
 
-> Creative2Response updateCreative(accountId, creativeId, creativeUpdateModel2)
+> CreativeResponse updateCreative(accountId, creativeId, updateCreativeRequest)
 
 /experimental/retail-media/accounts/{account-id}/creatives/{creative-id}
 
-Update a creative
+Updates a creative entirely: its name and variable values are all replaced, and it keeps its stable  id, retailer and template.
 
 ### Example
 
@@ -3122,11 +3401,11 @@ public class Example {
         // oauth.setAccessToken("YOUR ACCESS TOKEN");
 
         CampaignApi apiInstance = new CampaignApi(defaultClient);
-        String accountId = "accountId_example"; // String | External account id containing the creative
-        String creativeId = "creativeId_example"; // String | Creative to update
-        CreativeUpdateModel2 creativeUpdateModel2 = new CreativeUpdateModel2(); // CreativeUpdateModel2 | The creative to create
+        String accountId = "accountId_example"; // String | The account that owns the creative.
+        String creativeId = "creativeId_example"; // String | The stable id of the creative.
+        UpdateCreativeRequest updateCreativeRequest = new UpdateCreativeRequest(); // UpdateCreativeRequest | The new content of the creative.
         try {
-            Creative2Response result = apiInstance.updateCreative(accountId, creativeId, creativeUpdateModel2);
+            CreativeResponse result = apiInstance.updateCreative(accountId, creativeId, updateCreativeRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CampaignApi#updateCreative");
@@ -3144,13 +3423,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| External account id containing the creative | |
-| **creativeId** | **String**| Creative to update | |
-| **creativeUpdateModel2** | [**CreativeUpdateModel2**](CreativeUpdateModel2.md)| The creative to create | |
+| **accountId** | **String**| The account that owns the creative. | |
+| **creativeId** | **String**| The stable id of the creative. | |
+| **updateCreativeRequest** | [**UpdateCreativeRequest**](UpdateCreativeRequest.md)| The new content of the creative. | |
 
 ### Return type
 
-[**Creative2Response**](Creative2Response.md)
+[**CreativeResponse**](CreativeResponse.md)
 
 ### Authorization
 
@@ -3166,16 +3445,15 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Success |  -  |
-| **204** | Creative updated |  -  |
 
 
 ## updateLineItem
 
-> LineItemResponseV2 updateLineItem(lineItemId, externalPatchLineItemModelRequest)
+> LineItemResponse updateLineItem(lineItemId, patchLineItemModelRequest)
 
 /experimental/retail-media/line-items/{line-item-id}
 
-Update a line item. &lt;br /&gt;    Updates the supplied fields of an existing line item. Omitted fields are left unchanged.
+Update a line item. &lt;br /&gt;    Updates core fields, the adaptive default bid, or both. Omitted fields are left unchanged.    The request is polymorphic on &#x60;lineItemType&#x60;, which must be the existing type of the line item (it cannot be  changed) and selects the settings that apply: only &#x60;OnsiteDisplay&#x60; has &#x60;onsiteDisplayDetails&#x60;, which must declare  the existing &#x60;onsiteDisplayBuyType&#x60; when sent. A missing, unknown or conflicting type is rejected with HTTP 400  before anything is written.    &#x60;&#x60;&#x60;json  {    \&quot;data\&quot;: {      \&quot;type\&quot;: \&quot;LineItem\&quot;,      \&quot;attributes\&quot;: {        \&quot;lineItemType\&quot;: \&quot;SponsoredProduct\&quot;,        \&quot;lineItemName\&quot;: \&quot;Back-to-school products\&quot;,        \&quot;isPaused\&quot;: false      }    }  }  &#x60;&#x60;&#x60;    If a write fails or times out, core fields that may have been written are rolled back on a best-effort basis.  A failed rollback returns HTTP 500 because the line item may contain partially applied changes.
 
 ### Example
 
@@ -3217,9 +3495,9 @@ public class Example {
 
         CampaignApi apiInstance = new CampaignApi(defaultClient);
         String lineItemId = "lineItemId_example"; // String | The line item id
-        ExternalPatchLineItemModelRequest externalPatchLineItemModelRequest = new ExternalPatchLineItemModelRequest(); // ExternalPatchLineItemModelRequest | Line item details
+        PatchLineItemModelRequest patchLineItemModelRequest = new PatchLineItemModelRequest(); // PatchLineItemModelRequest | Line item details
         try {
-            LineItemResponseV2 result = apiInstance.updateLineItem(lineItemId, externalPatchLineItemModelRequest);
+            LineItemResponse result = apiInstance.updateLineItem(lineItemId, patchLineItemModelRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CampaignApi#updateLineItem");
@@ -3238,11 +3516,11 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **lineItemId** | **String**| The line item id | |
-| **externalPatchLineItemModelRequest** | [**ExternalPatchLineItemModelRequest**](ExternalPatchLineItemModelRequest.md)| Line item details | |
+| **patchLineItemModelRequest** | [**PatchLineItemModelRequest**](PatchLineItemModelRequest.md)| Line item details | |
 
 ### Return type
 
-[**LineItemResponseV2**](LineItemResponseV2.md)
+[**LineItemResponse**](LineItemResponse.md)
 
 ### Authorization
 
@@ -3334,6 +3612,97 @@ public class Example {
 ### Return type
 
 [**PreferredLineItemV2Response**](PreferredLineItemV2Response.md)
+
+### Authorization
+
+[oauth](../README.md#oauth), [oauth](../README.md#oauth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Success |  -  |
+
+
+## updateTargetingConfigurationByLineItemId
+
+> TargetingConfigurationResponse updateTargetingConfigurationByLineItemId(lineItemId, patchTargetingConfigurationRequest)
+
+/experimental/retail-media/line-items/{line-item-id}/targeting-configuration
+
+Updates a line item&#39;s targeting configuration. &lt;br /&gt; Updates the supplied targeting settings and returns the full resulting configuration.
+
+### Example
+
+```java
+package com.criteo.api.retailmedia.experimental;
+
+import com.criteo.api.retailmedia.experimental.ApiClient;
+import com.criteo.api.retailmedia.experimental.ApiClientBuilder;
+import com.criteo.api.retailmedia.experimental.ApiException;
+import com.criteo.api.retailmedia.experimental.Configuration;
+import com.criteo.api.retailmedia.experimental.auth.*;
+import com.criteo.api.retailmedia.experimental.model.*;
+import com.criteo.api.retailmedia.experimental.api.CampaignApi;
+
+public class Example {
+    public static void main(String[] args) {
+
+        // Configure OAuth2, two options:
+        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
+        String clientId = "YOUR CLIENT ID";
+        String clientSecret = "YOUR CLIENT SECRET";
+        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
+        
+        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
+        // ApiClient defaultClient = Configuration.getDefaultApiClient();
+        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
+        // oauth.setAccessToken("YOUR ACCESS TOKEN");
+
+        // Configure OAuth2, two options:
+        // 1. Use ApiClientBuilder to create the ApiClient with the credentials you want, refresh token mechanism IS handled for you 💚
+        String clientId = "YOUR CLIENT ID";
+        String clientSecret = "YOUR CLIENT SECRET";
+        ApiClient defaultClient = ApiClientBuilder.ForClientCredentials(clientId, clientSecret);
+        
+        // 2. Set your access token manually, refresh token mechanism IS NOT handled by the client
+        // ApiClient defaultClient = Configuration.getDefaultApiClient();
+        // OAuth oauth = (OAuth) defaultClient.getAuthentication("oauth");
+        // oauth.setAccessToken("YOUR ACCESS TOKEN");
+
+        CampaignApi apiInstance = new CampaignApi(defaultClient);
+        String lineItemId = "lineItemId_example"; // String | The external ID of the line item.
+        PatchTargetingConfigurationRequest patchTargetingConfigurationRequest = new PatchTargetingConfigurationRequest(); // PatchTargetingConfigurationRequest | The targeting settings to update.
+        try {
+            TargetingConfigurationResponse result = apiInstance.updateTargetingConfigurationByLineItemId(lineItemId, patchTargetingConfigurationRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling CampaignApi#updateTargetingConfigurationByLineItemId");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **lineItemId** | **String**| The external ID of the line item. | |
+| **patchTargetingConfigurationRequest** | [**PatchTargetingConfigurationRequest**](PatchTargetingConfigurationRequest.md)| The targeting settings to update. | |
+
+### Return type
+
+[**TargetingConfigurationResponse**](TargetingConfigurationResponse.md)
 
 ### Authorization
 
@@ -3490,7 +3859,7 @@ public class Example {
 
         CampaignApi apiInstance = new CampaignApi(defaultClient);
         String lineItemId = "lineItemId_example"; // String | The line item id.
-        UpsertLineItemCreativesRequest upsertLineItemCreativesRequest = new UpsertLineItemCreativesRequest(); // UpsertLineItemCreativesRequest | The creatives to upsert.
+        UpsertLineItemCreativesRequest upsertLineItemCreativesRequest = new UpsertLineItemCreativesRequest(); // UpsertLineItemCreativesRequest | The creatives to add or update.
         try {
             UpsertLineItemCreativesResponse result = apiInstance.upsertCreatives(lineItemId, upsertLineItemCreativesRequest);
             System.out.println(result);
@@ -3511,7 +3880,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **lineItemId** | **String**| The line item id. | |
-| **upsertLineItemCreativesRequest** | [**UpsertLineItemCreativesRequest**](UpsertLineItemCreativesRequest.md)| The creatives to upsert. | |
+| **upsertLineItemCreativesRequest** | [**UpsertLineItemCreativesRequest**](UpsertLineItemCreativesRequest.md)| The creatives to add or update. | |
 
 ### Return type
 

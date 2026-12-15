@@ -15,14 +15,15 @@ package com.criteo.api.retailmedia.experimental.model;
 
 import java.util.Objects;
 import java.util.Arrays;
-import com.criteo.api.retailmedia.experimental.model.AuctionCreativeDetailsInput;
-import com.criteo.api.retailmedia.experimental.model.PreferredDealsCreativeDetailsInput;
+import com.criteo.api.retailmedia.experimental.model.LineItemCreativeInput;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,133 +51,37 @@ import com.criteo.api.retailmedia.experimental.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class UpsertLineItemCreativesInput {
-  public static final String SERIALIZED_NAME_AUCTION_CREATIVE_DETAILS = "auctionCreativeDetails";
-  @SerializedName(SERIALIZED_NAME_AUCTION_CREATIVE_DETAILS)
-  private AuctionCreativeDetailsInput auctionCreativeDetails;
-
-  /**
-   * Gets or Sets creativeType
-   */
-  @JsonAdapter(CreativeTypeEnum.Adapter.class)
-  public enum CreativeTypeEnum {
-    UNKNOWN("Unknown"),
-    
-    AUCTIONCREATIVE("AuctionCreative"),
-    
-    PREFERREDDEALSCREATIVE("PreferredDealsCreative");
-
-    private String value;
-
-    CreativeTypeEnum(String value) {
-      this.value = value;
-    }
-
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    public static CreativeTypeEnum fromValue(String value) {
-      for (CreativeTypeEnum b : CreativeTypeEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-
-    public static class Adapter extends TypeAdapter<CreativeTypeEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final CreativeTypeEnum enumeration) throws IOException {
-        jsonWriter.value(enumeration.getValue());
-      }
-
-      @Override
-      public CreativeTypeEnum read(final JsonReader jsonReader) throws IOException {
-        String value =  jsonReader.nextString();
-        return CreativeTypeEnum.fromValue(value);
-      }
-    }
-  }
-
-  public static final String SERIALIZED_NAME_CREATIVE_TYPE = "creativeType";
-  @SerializedName(SERIALIZED_NAME_CREATIVE_TYPE)
-  private CreativeTypeEnum creativeType;
-
-  public static final String SERIALIZED_NAME_PREFERRED_DEALS_CREATIVE_DETAILS = "preferredDealsCreativeDetails";
-  @SerializedName(SERIALIZED_NAME_PREFERRED_DEALS_CREATIVE_DETAILS)
-  private PreferredDealsCreativeDetailsInput preferredDealsCreativeDetails;
+  public static final String SERIALIZED_NAME_LINE_ITEM_CREATIVES = "lineItemCreatives";
+  @SerializedName(SERIALIZED_NAME_LINE_ITEM_CREATIVES)
+  private List<LineItemCreativeInput> lineItemCreatives = new ArrayList<>();
 
   public UpsertLineItemCreativesInput() {
   }
 
-  public UpsertLineItemCreativesInput auctionCreativeDetails(AuctionCreativeDetailsInput auctionCreativeDetails) {
+  public UpsertLineItemCreativesInput lineItemCreatives(List<LineItemCreativeInput> lineItemCreatives) {
     
-    this.auctionCreativeDetails = auctionCreativeDetails;
+    this.lineItemCreatives = lineItemCreatives;
+    return this;
+  }
+
+  public UpsertLineItemCreativesInput addLineItemCreativesItem(LineItemCreativeInput lineItemCreativesItem) {
+    this.lineItemCreatives.add(lineItemCreativesItem);
     return this;
   }
 
    /**
-   * Get auctionCreativeDetails
-   * @return auctionCreativeDetails
-  **/
-  @javax.annotation.Nullable
-
-  public AuctionCreativeDetailsInput getAuctionCreativeDetails() {
-    return auctionCreativeDetails;
-  }
-
-
-  public void setAuctionCreativeDetails(AuctionCreativeDetailsInput auctionCreativeDetails) {
-    this.auctionCreativeDetails = auctionCreativeDetails;
-  }
-
-
-  public UpsertLineItemCreativesInput creativeType(CreativeTypeEnum creativeType) {
-    
-    this.creativeType = creativeType;
-    return this;
-  }
-
-   /**
-   * Get creativeType
-   * @return creativeType
+   * Get lineItemCreatives
+   * @return lineItemCreatives
   **/
   @javax.annotation.Nonnull
 
-  public CreativeTypeEnum getCreativeType() {
-    return creativeType;
+  public List<LineItemCreativeInput> getLineItemCreatives() {
+    return lineItemCreatives;
   }
 
 
-  public void setCreativeType(CreativeTypeEnum creativeType) {
-    this.creativeType = creativeType;
-  }
-
-
-  public UpsertLineItemCreativesInput preferredDealsCreativeDetails(PreferredDealsCreativeDetailsInput preferredDealsCreativeDetails) {
-    
-    this.preferredDealsCreativeDetails = preferredDealsCreativeDetails;
-    return this;
-  }
-
-   /**
-   * Get preferredDealsCreativeDetails
-   * @return preferredDealsCreativeDetails
-  **/
-  @javax.annotation.Nullable
-
-  public PreferredDealsCreativeDetailsInput getPreferredDealsCreativeDetails() {
-    return preferredDealsCreativeDetails;
-  }
-
-
-  public void setPreferredDealsCreativeDetails(PreferredDealsCreativeDetailsInput preferredDealsCreativeDetails) {
-    this.preferredDealsCreativeDetails = preferredDealsCreativeDetails;
+  public void setLineItemCreatives(List<LineItemCreativeInput> lineItemCreatives) {
+    this.lineItemCreatives = lineItemCreatives;
   }
 
 
@@ -190,23 +95,19 @@ public class UpsertLineItemCreativesInput {
       return false;
     }
     UpsertLineItemCreativesInput upsertLineItemCreativesInput = (UpsertLineItemCreativesInput) o;
-    return Objects.equals(this.auctionCreativeDetails, upsertLineItemCreativesInput.auctionCreativeDetails) &&
-        Objects.equals(this.creativeType, upsertLineItemCreativesInput.creativeType) &&
-        Objects.equals(this.preferredDealsCreativeDetails, upsertLineItemCreativesInput.preferredDealsCreativeDetails);
+    return Objects.equals(this.lineItemCreatives, upsertLineItemCreativesInput.lineItemCreatives);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(auctionCreativeDetails, creativeType, preferredDealsCreativeDetails);
+    return Objects.hash(lineItemCreatives);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class UpsertLineItemCreativesInput {\n");
-    sb.append("    auctionCreativeDetails: ").append(toIndentedString(auctionCreativeDetails)).append("\n");
-    sb.append("    creativeType: ").append(toIndentedString(creativeType)).append("\n");
-    sb.append("    preferredDealsCreativeDetails: ").append(toIndentedString(preferredDealsCreativeDetails)).append("\n");
+    sb.append("    lineItemCreatives: ").append(toIndentedString(lineItemCreatives)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -229,13 +130,11 @@ public class UpsertLineItemCreativesInput {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
-    openapiFields.add("auctionCreativeDetails");
-    openapiFields.add("creativeType");
-    openapiFields.add("preferredDealsCreativeDetails");
+    openapiFields.add("lineItemCreatives");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
-    openapiRequiredFields.add("creativeType");
+    openapiRequiredFields.add("lineItemCreatives");
   }
 
  /**
@@ -265,17 +164,16 @@ public class UpsertLineItemCreativesInput {
           throw new IllegalArgumentException(String.format("The required field `%s` is not found in the JSON string: %s", requiredField, jsonObj.toString()));
         }
       }
-      // validate the optional field `auctionCreativeDetails`
-      if (jsonObj.get("auctionCreativeDetails") != null && !jsonObj.get("auctionCreativeDetails").isJsonNull()) {
-        AuctionCreativeDetailsInput.validateJsonObject(jsonObj.getAsJsonObject("auctionCreativeDetails"));
+      // ensure the json data is an array
+      if (!jsonObj.get("lineItemCreatives").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `lineItemCreatives` to be an array in the JSON string but got `%s`", jsonObj.get("lineItemCreatives").toString()));
       }
-      if (!jsonObj.get("creativeType").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `creativeType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("creativeType").toString()));
-      }
-      // validate the optional field `preferredDealsCreativeDetails`
-      if (jsonObj.get("preferredDealsCreativeDetails") != null && !jsonObj.get("preferredDealsCreativeDetails").isJsonNull()) {
-        PreferredDealsCreativeDetailsInput.validateJsonObject(jsonObj.getAsJsonObject("preferredDealsCreativeDetails"));
-      }
+
+      JsonArray jsonArraylineItemCreatives = jsonObj.getAsJsonArray("lineItemCreatives");
+      // validate the required field `lineItemCreatives` (array)
+      for (int i = 0; i < jsonArraylineItemCreatives.size(); i++) {
+        LineItemCreativeInput.validateJsonObject(jsonArraylineItemCreatives.get(i).getAsJsonObject());
+      };
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

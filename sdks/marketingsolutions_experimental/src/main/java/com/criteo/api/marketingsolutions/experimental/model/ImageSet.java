@@ -15,7 +15,7 @@ package com.criteo.api.marketingsolutions.experimental.model;
 
 import java.util.Objects;
 import java.util.Arrays;
-import com.criteo.api.marketingsolutions.experimental.model.ImageShape;
+import com.criteo.api.marketingsolutions.experimental.model.ImageSetImage;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -58,7 +58,7 @@ public class ImageSet {
 
   public static final String SERIALIZED_NAME_IMAGES = "images";
   @SerializedName(SERIALIZED_NAME_IMAGES)
-  private List<ImageShape> images = new ArrayList<>();
+  private List<ImageSetImage> images = new ArrayList<>();
 
   public ImageSet() {
   }
@@ -85,13 +85,13 @@ public class ImageSet {
   }
 
 
-  public ImageSet images(List<ImageShape> images) {
+  public ImageSet images(List<ImageSetImage> images) {
     
     this.images = images;
     return this;
   }
 
-  public ImageSet addImagesItem(ImageShape imagesItem) {
+  public ImageSet addImagesItem(ImageSetImage imagesItem) {
     this.images.add(imagesItem);
     return this;
   }
@@ -102,12 +102,12 @@ public class ImageSet {
   **/
   @javax.annotation.Nonnull
 
-  public List<ImageShape> getImages() {
+  public List<ImageSetImage> getImages() {
     return images;
   }
 
 
-  public void setImages(List<ImageShape> images) {
+  public void setImages(List<ImageSetImage> images) {
     this.images = images;
   }
 
@@ -254,7 +254,7 @@ public class ImageSet {
       JsonArray jsonArrayimages = jsonObj.getAsJsonArray("images");
       // validate the required field `images` (array)
       for (int i = 0; i < jsonArrayimages.size(); i++) {
-        ImageShape.validateJsonObject(jsonArrayimages.get(i).getAsJsonObject());
+        ImageSetImage.validateJsonObject(jsonArrayimages.get(i).getAsJsonObject());
       };
   }
 

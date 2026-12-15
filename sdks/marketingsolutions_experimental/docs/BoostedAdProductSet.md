@@ -2,7 +2,7 @@
 
 # BoostedAdProductSet
 
-Encapsulate a boosted ad product set association and its configuration
+A product-set boost associated with an ad, including its factor and last modification time.
 
 ## Properties
 
@@ -10,7 +10,7 @@ Encapsulate a boosted ad product set association and its configuration
 |------------ | ------------- | ------------- | -------------|
 |**adId** | **String** |  |  |
 |**boostingFactor** | **Double** |  |  |
-|**modificationDate** | **String** |  |  |
+|**modificationDate** | **String** | The last modification date (UTC time). |  |
 |**productSetId** | **String** |  |  |
 
 

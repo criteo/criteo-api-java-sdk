@@ -2,7 +2,7 @@
 
 # Coupon
 
-Coupons are static images applied on ad set which can be displayed within an ad and link to a landing page.
+Coupons are static images applied on ad set which can be displayed within an ad and link to a landing page.  generationMethod is the AI generation declaration of the whole coupon (all sizes and slides).
 
 ## Properties
 
@@ -14,6 +14,7 @@ Coupons are static images applied on ad set which can be displayed within an ad 
 |**description** | **String** | The description of the Coupon |  [optional] |
 |**endDate** | **String** | The date when we will stop showing this coupon. If the end date is not specified (i.e. null)  then the coupon will go on forever.  String must be in ISO8601 format, more precisely \&quot;yyyy-MM-ddTHH:mm:ss.fffZ\&quot;: a UTC timestamp whose  three millisecond digits and trailing \&quot;Z\&quot; are always present, for example \&quot;2026-10-01T09:00:00.000Z\&quot;. |  [optional] |
 |**format** | **String** | Format of the Coupon, it can have two values: \&quot;FullFrame\&quot; or \&quot;LogoZone\&quot; |  [optional] |
+|**generationMethod** | [**GenerationMethod**](GenerationMethod.md) |  |  [optional] |
 |**id** | **String** |  |  [optional] |
 |**images** | [**List&lt;ImageSlide&gt;**](ImageSlide.md) | List of slides containing the image URLs |  [optional] |
 |**landingPageUrl** | **String** | Web redirection of the landing page url |  [optional] |

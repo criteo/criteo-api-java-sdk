@@ -20,6 +20,7 @@ The attributes specific to create or update an Adaptive creative
 |**layouts** | [**List&lt;LayoutsEnum&gt;**](#List&lt;LayoutsEnum&gt;) | The Adaptive layouts that are enabled.  It can contain any of the following values: \&quot;Editorial\&quot;, “Montage“, \&quot;InBannerVideo\&quot;. |  |
 |**logoBase64String** | **String** | Logo image as a base-64 encoded string |  |
 |**videoBase64Strings** | **List&lt;String&gt;** | Multiple videos potentially in different shapes, each video is a base-64 encoded string. |  [optional] |
+|**videoGenerationMethods** | [**List&lt;GenerationMethod&gt;**](GenerationMethod.md) | Optional declarations parallel to videoBase64Strings. When non-empty, the array must have the same length.  Every file is verified by its content credentials (C2PA): an AI claim found there replaces the declared  aiGenerated and aiModified and is stored with declaredBy c2pa. Without an AI claim the declaration is stored  with declaredBy selfDeclared, and an omitted entry is stored as not AI. |  [optional] |
 
 
 

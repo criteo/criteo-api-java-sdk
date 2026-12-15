@@ -15,8 +15,7 @@ package com.criteo.api.retailmedia.experimental.model;
 
 import java.util.Objects;
 import java.util.Arrays;
-import com.criteo.api.retailmedia.experimental.model.BiddingSettings;
-import com.criteo.api.retailmedia.experimental.model.ExternalLineItem;
+import com.criteo.api.retailmedia.experimental.model.LineItem;
 import com.criteo.api.retailmedia.experimental.model.LineItemAdContentDetails;
 import com.criteo.api.retailmedia.experimental.model.LineItemTargetingDetails;
 import com.google.gson.TypeAdapter;
@@ -57,13 +56,9 @@ public class LineItemDetails {
   @SerializedName(SERIALIZED_NAME_AD_CONTENT)
   private LineItemAdContentDetails adContent;
 
-  public static final String SERIALIZED_NAME_BIDDING = "bidding";
-  @SerializedName(SERIALIZED_NAME_BIDDING)
-  private BiddingSettings bidding;
-
   public static final String SERIALIZED_NAME_CORE = "core";
   @SerializedName(SERIALIZED_NAME_CORE)
-  private ExternalLineItem core;
+  private LineItem core;
 
   public static final String SERIALIZED_NAME_TARGETING = "targeting";
   @SerializedName(SERIALIZED_NAME_TARGETING)
@@ -94,29 +89,7 @@ public class LineItemDetails {
   }
 
 
-  public LineItemDetails bidding(BiddingSettings bidding) {
-    
-    this.bidding = bidding;
-    return this;
-  }
-
-   /**
-   * Get bidding
-   * @return bidding
-  **/
-  @javax.annotation.Nullable
-
-  public BiddingSettings getBidding() {
-    return bidding;
-  }
-
-
-  public void setBidding(BiddingSettings bidding) {
-    this.bidding = bidding;
-  }
-
-
-  public LineItemDetails core(ExternalLineItem core) {
+  public LineItemDetails core(LineItem core) {
     
     this.core = core;
     return this;
@@ -128,12 +101,12 @@ public class LineItemDetails {
   **/
   @javax.annotation.Nonnull
 
-  public ExternalLineItem getCore() {
+  public LineItem getCore() {
     return core;
   }
 
 
-  public void setCore(ExternalLineItem core) {
+  public void setCore(LineItem core) {
     this.core = core;
   }
 
@@ -159,6 +132,50 @@ public class LineItemDetails {
     this.targeting = targeting;
   }
 
+  /**
+   * A container for additional, undeclared properties.
+   * This is a holder for any undeclared properties as specified with
+   * the 'additionalProperties' keyword in the OAS document.
+   */
+  private Map<String, Object> additionalProperties;
+
+  /**
+   * Set the additional (undeclared) property with the specified name and value.
+   * If the property does not already exist, create it otherwise replace it.
+   *
+   * @param key name of the property
+   * @param value value of the property
+   * @return the LineItemDetails instance itself
+   */
+  public LineItemDetails putAdditionalProperty(String key, Object value) {
+    if (this.additionalProperties == null) {
+        this.additionalProperties = new HashMap<String, Object>();
+    }
+    this.additionalProperties.put(key, value);
+    return this;
+  }
+
+  /**
+   * Return the additional (undeclared) property.
+   *
+   * @return a map of objects
+   */
+  public Map<String, Object> getAdditionalProperties() {
+    return additionalProperties;
+  }
+
+  /**
+   * Return the additional (undeclared) property with the specified name.
+   *
+   * @param key name of the property
+   * @return an object
+   */
+  public Object getAdditionalProperty(String key) {
+    if (this.additionalProperties == null) {
+        return null;
+    }
+    return this.additionalProperties.get(key);
+  }
 
 
   @Override
@@ -171,9 +188,9 @@ public class LineItemDetails {
     }
     LineItemDetails lineItemDetails = (LineItemDetails) o;
     return Objects.equals(this.adContent, lineItemDetails.adContent) &&
-        Objects.equals(this.bidding, lineItemDetails.bidding) &&
         Objects.equals(this.core, lineItemDetails.core) &&
-        Objects.equals(this.targeting, lineItemDetails.targeting);
+        Objects.equals(this.targeting, lineItemDetails.targeting)&&
+        Objects.equals(this.additionalProperties, lineItemDetails.additionalProperties);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -182,7 +199,7 @@ public class LineItemDetails {
 
   @Override
   public int hashCode() {
-    return Objects.hash(adContent, bidding, core, targeting);
+    return Objects.hash(adContent, core, targeting, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -197,9 +214,9 @@ public class LineItemDetails {
     StringBuilder sb = new StringBuilder();
     sb.append("class LineItemDetails {\n");
     sb.append("    adContent: ").append(toIndentedString(adContent)).append("\n");
-    sb.append("    bidding: ").append(toIndentedString(bidding)).append("\n");
     sb.append("    core: ").append(toIndentedString(core)).append("\n");
     sb.append("    targeting: ").append(toIndentedString(targeting)).append("\n");
+    sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -223,7 +240,6 @@ public class LineItemDetails {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
     openapiFields.add("adContent");
-    openapiFields.add("bidding");
     openapiFields.add("core");
     openapiFields.add("targeting");
 
@@ -245,14 +261,6 @@ public class LineItemDetails {
         }
       }
 
-      Set<Entry<String, JsonElement>> entries = jsonObj.entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Entry<String, JsonElement> entry : entries) {
-        if (!LineItemDetails.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `LineItemDetails` properties. JSON: %s", entry.getKey(), jsonObj.toString()));
-        }
-      }
-
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : LineItemDetails.openapiRequiredFields) {
         if (jsonObj.get(requiredField) == null) {
@@ -263,12 +271,8 @@ public class LineItemDetails {
       if (jsonObj.get("adContent") != null && !jsonObj.get("adContent").isJsonNull()) {
         LineItemAdContentDetails.validateJsonObject(jsonObj.getAsJsonObject("adContent"));
       }
-      // validate the optional field `bidding`
-      if (jsonObj.get("bidding") != null && !jsonObj.get("bidding").isJsonNull()) {
-        BiddingSettings.validateJsonObject(jsonObj.getAsJsonObject("bidding"));
-      }
       // validate the required field `core`
-      ExternalLineItem.validateJsonObject(jsonObj.getAsJsonObject("core"));
+      LineItem.validateJsonObject(jsonObj.getAsJsonObject("core"));
       // validate the optional field `targeting`
       if (jsonObj.get("targeting") != null && !jsonObj.get("targeting").isJsonNull()) {
         LineItemTargetingDetails.validateJsonObject(jsonObj.getAsJsonObject("targeting"));
@@ -290,6 +294,23 @@ public class LineItemDetails {
            @Override
            public void write(JsonWriter out, LineItemDetails value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
+             obj.remove("additionalProperties");
+             // serialize additional properties
+             if (value.getAdditionalProperties() != null) {
+               for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
+                 if (entry.getValue() instanceof String)
+                   obj.addProperty(entry.getKey(), (String) entry.getValue());
+                 else if (entry.getValue() instanceof Number)
+                   obj.addProperty(entry.getKey(), (Number) entry.getValue());
+                 else if (entry.getValue() instanceof Boolean)
+                   obj.addProperty(entry.getKey(), (Boolean) entry.getValue());
+                 else if (entry.getValue() instanceof Character)
+                   obj.addProperty(entry.getKey(), (Character) entry.getValue());
+                 else {
+                   obj.add(entry.getKey(), gson.toJsonTree(entry.getValue()).getAsJsonObject());
+                 }
+               }
+             }
              elementAdapter.write(out, obj);
            }
 
@@ -297,7 +318,27 @@ public class LineItemDetails {
            public LineItemDetails read(JsonReader in) throws IOException {
              JsonObject jsonObj = elementAdapter.read(in).getAsJsonObject();
              validateJsonObject(jsonObj);
-             return thisAdapter.fromJsonTree(jsonObj);
+             // store additional fields in the deserialized instance
+             LineItemDetails instance = thisAdapter.fromJsonTree(jsonObj);
+             for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
+               if (!openapiFields.contains(entry.getKey())) {
+                 if (entry.getValue().isJsonPrimitive()) { // primitive type
+                   if (entry.getValue().getAsJsonPrimitive().isString())
+                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsString());
+                   else if (entry.getValue().getAsJsonPrimitive().isNumber())
+                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsNumber());
+                   else if (entry.getValue().getAsJsonPrimitive().isBoolean())
+                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsBoolean());
+                   else
+                     throw new IllegalArgumentException(String.format("The field `%s` has unknown primitive type. Value: %s", entry.getKey(), entry.getValue().toString()));
+                 } else if (entry.getValue().isJsonArray()) {
+                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), List.class));
+                 } else { // JSON object
+                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
+                 }
+               }
+             }
+             return instance;
            }
 
        }.nullSafe();

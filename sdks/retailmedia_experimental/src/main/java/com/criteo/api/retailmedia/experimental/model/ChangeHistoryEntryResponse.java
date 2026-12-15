@@ -155,7 +155,7 @@ public class ChangeHistoryEntryResponse {
   }
 
    /**
-   * Semantic type of the configuration change, &#x60;&lt;entityType&gt;&lt;Action&gt;&#x60; style — for example &#x60;campaignCreated&#x60;, &#x60;lineItemUpdated&#x60;, &#x60;balanceUpdated&#x60;. Additional values may be returned. 
+   * Semantic type of the configuration change, &#x60;&lt;entityType&gt;&lt;Action&gt;&#x60; style — for example &#x60;campaignCreated&#x60;, &#x60;lineItemUpdated&#x60;, &#x60;creativeModified&#x60;. Additional values may be returned. 
    * @return eventType
   **/
   @javax.annotation.Nonnull

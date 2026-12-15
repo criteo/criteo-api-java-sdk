@@ -15,7 +15,7 @@ A specific Target configured on the line item
 |**manualKeywordTargetDetails** | [**ManualKeywordTargetDetails**](ManualKeywordTargetDetails.md) |  |  [optional] |
 |**negative** | **Boolean** |  |  [optional] |
 |**pageTypeTargetDetails** | [**PageTypeTargetDetails**](PageTypeTargetDetails.md) |  |  [optional] |
-|**targetType** | [**TargetTypeEnum**](#TargetTypeEnum) |  |  [optional] |
+|**targetType** | **String** |  |  [optional] |
 
 
 
@@ -30,18 +30,6 @@ A specific Target configured on the line item
 | REJECTED | &quot;Rejected&quot; |
 | AUTOREJECTED | &quot;AutoRejected&quot; |
 | UNSUBMITTED | &quot;Unsubmitted&quot; |
-
-
-
-## Enum: TargetTypeEnum
-
-| Name | Value |
-|---- | -----|
-| UNKNOWN | &quot;Unknown&quot; |
-| MANUALKEYWORD | &quot;ManualKeyword&quot; |
-| PAGETYPE | &quot;PageType&quot; |
-| CATEGORY | &quot;Category&quot; |
-| GEOGRAPHY | &quot;Geography&quot; |
 
 
 

@@ -29,6 +29,7 @@ Optional metadata for searching ad sets
 | MEDIATYPE | &quot;MediaType&quot; |
 | VIDEOCHANNEL | &quot;VideoChannel&quot; |
 | ATTRIBUTIONCONFIGURATION | &quot;AttributionConfiguration&quot; |
+| ADSETTYPE | &quot;AdSetType&quot; |
 
 
 

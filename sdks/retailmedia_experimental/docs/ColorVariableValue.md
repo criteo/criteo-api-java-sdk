@@ -2,13 +2,13 @@
 
 # ColorVariableValue
 
-A value of a template color variable
+The value of a color variable.
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**color** | **String** | The displayed color (HEX format) |  |
+|**color** | **String** | The color displayed, in hexadecimal notation, for example {#1A2B3C}. |  |
 
 
 

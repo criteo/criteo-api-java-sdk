@@ -90,7 +90,7 @@ public class RecommendedProduct {
   private String productExternalId;
 
   /**
-   * Product Relevance label
+   * Product Relevance label. This field will be set to Similar by default when the label is not available.
    */
   @JsonAdapter(RelevanceLabelEnum.Adapter.class)
   public enum RelevanceLabelEnum {
@@ -180,7 +180,7 @@ public class RecommendedProduct {
   }
 
    /**
-   * Product brand.
+   * Product brand
    * @return brand
   **/
   @javax.annotation.Nullable
@@ -378,7 +378,7 @@ public class RecommendedProduct {
   }
 
    /**
-   * Product Relevance label
+   * Product Relevance label. This field will be set to Similar by default when the label is not available.
    * @return relevanceLabel
   **/
   @javax.annotation.Nullable
@@ -400,7 +400,7 @@ public class RecommendedProduct {
   }
 
    /**
-   * Product Relevancy score
+   * Product Relevancy score. This field will be set to 0 by default when the scores are not available.
    * @return relevancyScore
   **/
   @javax.annotation.Nullable

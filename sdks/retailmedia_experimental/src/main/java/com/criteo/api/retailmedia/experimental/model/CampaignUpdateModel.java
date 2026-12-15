@@ -61,13 +61,13 @@ public class CampaignUpdateModel {
   @SerializedName(SERIALIZED_NAME_BUDGET_DETAILS)
   private DynamicBudgetUpdateModel budgetDetails;
 
+  public static final String SERIALIZED_NAME_CAMPAIGN_NAME = "campaignName";
+  @SerializedName(SERIALIZED_NAME_CAMPAIGN_NAME)
+  private String campaignName;
+
   public static final String SERIALIZED_NAME_COMPANY_NAME = "companyName";
   @SerializedName(SERIALIZED_NAME_COMPANY_NAME)
   private StringNillableV2 companyName;
-
-  public static final String SERIALIZED_NAME_NAME = "name";
-  @SerializedName(SERIALIZED_NAME_NAME)
-  private String name;
 
   public static final String SERIALIZED_NAME_ON_BEHALF_COMPANY_NAME = "onBehalfCompanyName";
   @SerializedName(SERIALIZED_NAME_ON_BEHALF_COMPANY_NAME)
@@ -124,6 +124,28 @@ public class CampaignUpdateModel {
   }
 
 
+  public CampaignUpdateModel campaignName(String campaignName) {
+    
+    this.campaignName = campaignName;
+    return this;
+  }
+
+   /**
+   * Get campaignName
+   * @return campaignName
+  **/
+  @javax.annotation.Nullable
+
+  public String getCampaignName() {
+    return campaignName;
+  }
+
+
+  public void setCampaignName(String campaignName) {
+    this.campaignName = campaignName;
+  }
+
+
   public CampaignUpdateModel companyName(StringNillableV2 companyName) {
     
     this.companyName = companyName;
@@ -143,28 +165,6 @@ public class CampaignUpdateModel {
 
   public void setCompanyName(StringNillableV2 companyName) {
     this.companyName = companyName;
-  }
-
-
-  public CampaignUpdateModel name(String name) {
-    
-    this.name = name;
-    return this;
-  }
-
-   /**
-   * Get name
-   * @return name
-  **/
-  @javax.annotation.Nullable
-
-  public String getName() {
-    return name;
-  }
-
-
-  public void setName(String name) {
-    this.name = name;
   }
 
 
@@ -224,8 +224,8 @@ public class CampaignUpdateModel {
     CampaignUpdateModel campaignUpdateModel = (CampaignUpdateModel) o;
     return Objects.equals(this.attributionSettings, campaignUpdateModel.attributionSettings) &&
         Objects.equals(this.budgetDetails, campaignUpdateModel.budgetDetails) &&
+        Objects.equals(this.campaignName, campaignUpdateModel.campaignName) &&
         Objects.equals(this.companyName, campaignUpdateModel.companyName) &&
-        Objects.equals(this.name, campaignUpdateModel.name) &&
         Objects.equals(this.onBehalfCompanyName, campaignUpdateModel.onBehalfCompanyName) &&
         Objects.equals(this.scheduleDetails, campaignUpdateModel.scheduleDetails);
   }
@@ -236,7 +236,7 @@ public class CampaignUpdateModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(attributionSettings, budgetDetails, companyName, name, onBehalfCompanyName, scheduleDetails);
+    return Objects.hash(attributionSettings, budgetDetails, campaignName, companyName, onBehalfCompanyName, scheduleDetails);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -252,8 +252,8 @@ public class CampaignUpdateModel {
     sb.append("class CampaignUpdateModel {\n");
     sb.append("    attributionSettings: ").append(toIndentedString(attributionSettings)).append("\n");
     sb.append("    budgetDetails: ").append(toIndentedString(budgetDetails)).append("\n");
+    sb.append("    campaignName: ").append(toIndentedString(campaignName)).append("\n");
     sb.append("    companyName: ").append(toIndentedString(companyName)).append("\n");
-    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    onBehalfCompanyName: ").append(toIndentedString(onBehalfCompanyName)).append("\n");
     sb.append("    scheduleDetails: ").append(toIndentedString(scheduleDetails)).append("\n");
     sb.append("}");
@@ -280,8 +280,8 @@ public class CampaignUpdateModel {
     openapiFields = new HashSet<String>();
     openapiFields.add("attributionSettings");
     openapiFields.add("budgetDetails");
+    openapiFields.add("campaignName");
     openapiFields.add("companyName");
-    openapiFields.add("name");
     openapiFields.add("onBehalfCompanyName");
     openapiFields.add("scheduleDetails");
 
@@ -317,12 +317,12 @@ public class CampaignUpdateModel {
       if (jsonObj.get("budgetDetails") != null && !jsonObj.get("budgetDetails").isJsonNull()) {
         DynamicBudgetUpdateModel.validateJsonObject(jsonObj.getAsJsonObject("budgetDetails"));
       }
+      if ((jsonObj.get("campaignName") != null && !jsonObj.get("campaignName").isJsonNull()) && !jsonObj.get("campaignName").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `campaignName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("campaignName").toString()));
+      }
       // validate the optional field `companyName`
       if (jsonObj.get("companyName") != null && !jsonObj.get("companyName").isJsonNull()) {
         StringNillableV2.validateJsonObject(jsonObj.getAsJsonObject("companyName"));
-      }
-      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
       // validate the optional field `onBehalfCompanyName`
       if (jsonObj.get("onBehalfCompanyName") != null && !jsonObj.get("onBehalfCompanyName").isJsonNull()) {

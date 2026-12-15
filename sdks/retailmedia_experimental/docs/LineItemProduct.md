@@ -2,14 +2,14 @@
 
 # LineItemProduct
 
-One product in a line item's product pool. The product identifier is the resource id;  type-specific fields are grouped under the detail object selected by Criteo.RetailMedia.LineItem.AdContent.Contract.V2.Models.Products.ProductAttributesModel.ProductType.
+One product in a line item's product pool. The product identifier is the resource id.  Exactly one details object is returned, the one matching {productType}; the other is omitted.
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**displayProductDetails** | [**DisplayProductDetails**](DisplayProductDetails.md) |  |  [optional] |
-|**productType** | [**ProductTypeEnum**](#ProductTypeEnum) | The type of the product, selecting which detail object is populated. |  [optional] |
+|**productType** | [**ProductTypeEnum**](#ProductTypeEnum) | The type of the product. A {DisplayProduct} carries {displayProductDetails};  a {SponsoredProduct} carries {sponsoredProductDetails}. |  |
 |**sponsoredProductDetails** | [**SponsoredProductDetails**](SponsoredProductDetails.md) |  |  [optional] |
 
 

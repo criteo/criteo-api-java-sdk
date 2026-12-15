@@ -8,7 +8,7 @@ Onsite Display-specific product details.
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**approvalStatus** | [**ApprovalStatusEnum**](#ApprovalStatusEnum) | The approval status of the product, calculated by the Approvals API. |  [optional] |
+|**approvalStatus** | [**ApprovalStatusEnum**](#ApprovalStatusEnum) | The approval status of the product, calculated by the Approvals API. |  |
 
 
 

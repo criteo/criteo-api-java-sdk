@@ -8,8 +8,8 @@ A sponsored product associated with a line item.
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**productId** | **String** | The identifier of the product. |  [optional] |
-|**status** | [**StatusEnum**](#StatusEnum) | The status of the product in the line item&#39;s product pool. |  [optional] |
+|**productId** | **String** | The identifier of the product. |  |
+|**status** | [**StatusEnum**](#StatusEnum) | The status of the product in the line item&#39;s product pool. |  |
 
 
 

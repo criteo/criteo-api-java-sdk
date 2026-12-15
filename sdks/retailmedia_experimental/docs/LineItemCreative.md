@@ -9,7 +9,7 @@ The association between a line item and one of its creatives.
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**approvalStatus** | [**ApprovalStatusEnum**](#ApprovalStatusEnum) |  |  |
-|**creative** | [**Creative**](Creative.md) |  |  |
+|**creative** | [**LineItemCreativeReference**](LineItemCreativeReference.md) |  |  |
 |**creativePreviewCode** | **String** |  |  [optional] |
 |**creativeProductCollections** | [**List&lt;CreativeProductCollection&gt;**](CreativeProductCollection.md) |  |  |
 

@@ -15,6 +15,7 @@ package com.criteo.api.marketingsolutions.experimental.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.criteo.api.marketingsolutions.experimental.model.GenerationMethod;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -22,6 +23,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.net.URI;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -49,6 +51,10 @@ import com.criteo.api.marketingsolutions.experimental.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ShowcaseBrandingImage {
+  public static final String SERIALIZED_NAME_GENERATION_METHOD = "generationMethod";
+  @SerializedName(SERIALIZED_NAME_GENERATION_METHOD)
+  private GenerationMethod generationMethod;
+
   public static final String SERIALIZED_NAME_SHAPE = "shape";
   @SerializedName(SERIALIZED_NAME_SHAPE)
   private String shape;
@@ -59,6 +65,28 @@ public class ShowcaseBrandingImage {
 
   public ShowcaseBrandingImage() {
   }
+
+  public ShowcaseBrandingImage generationMethod(GenerationMethod generationMethod) {
+    
+    this.generationMethod = generationMethod;
+    return this;
+  }
+
+   /**
+   * Get generationMethod
+   * @return generationMethod
+  **/
+  @javax.annotation.Nullable
+
+  public GenerationMethod getGenerationMethod() {
+    return generationMethod;
+  }
+
+
+  public void setGenerationMethod(GenerationMethod generationMethod) {
+    this.generationMethod = generationMethod;
+  }
+
 
   public ShowcaseBrandingImage shape(String shape) {
     
@@ -158,20 +186,33 @@ public class ShowcaseBrandingImage {
       return false;
     }
     ShowcaseBrandingImage showcaseBrandingImage = (ShowcaseBrandingImage) o;
-    return Objects.equals(this.shape, showcaseBrandingImage.shape) &&
+    return Objects.equals(this.generationMethod, showcaseBrandingImage.generationMethod) &&
+        Objects.equals(this.shape, showcaseBrandingImage.shape) &&
         Objects.equals(this.url, showcaseBrandingImage.url)&&
         Objects.equals(this.additionalProperties, showcaseBrandingImage.additionalProperties);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
-    return Objects.hash(shape, url, additionalProperties);
+    return Objects.hash(generationMethod, shape, url, additionalProperties);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ShowcaseBrandingImage {\n");
+    sb.append("    generationMethod: ").append(toIndentedString(generationMethod)).append("\n");
     sb.append("    shape: ").append(toIndentedString(shape)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -197,6 +238,7 @@ public class ShowcaseBrandingImage {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
+    openapiFields.add("generationMethod");
     openapiFields.add("shape");
     openapiFields.add("url");
 
@@ -224,6 +266,10 @@ public class ShowcaseBrandingImage {
         if (jsonObj.get(requiredField) == null) {
           throw new IllegalArgumentException(String.format("The required field `%s` is not found in the JSON string: %s", requiredField, jsonObj.toString()));
         }
+      }
+      // validate the optional field `generationMethod`
+      if (jsonObj.get("generationMethod") != null && !jsonObj.get("generationMethod").isJsonNull()) {
+        GenerationMethod.validateJsonObject(jsonObj.getAsJsonObject("generationMethod"));
       }
       if (!jsonObj.get("shape").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `shape` to be a primitive type in the JSON string but got `%s`", jsonObj.get("shape").toString()));

@@ -16,6 +16,7 @@ package com.criteo.api.marketingsolutions.experimental.model;
 import java.util.Objects;
 import java.util.Arrays;
 import com.criteo.api.marketingsolutions.experimental.model.AdaptiveAttributes;
+import com.criteo.api.marketingsolutions.experimental.model.AggregateGenerationMethod;
 import com.criteo.api.marketingsolutions.experimental.model.DynamicAttributes;
 import com.criteo.api.marketingsolutions.experimental.model.HtmlTagAttributes;
 import com.criteo.api.marketingsolutions.experimental.model.ImageAttributes;
@@ -63,6 +64,10 @@ public class Creative {
   public static final String SERIALIZED_NAME_ADVERTISER_ID = "advertiserId";
   @SerializedName(SERIALIZED_NAME_ADVERTISER_ID)
   private String advertiserId;
+
+  public static final String SERIALIZED_NAME_AGGREGATE_GENERATION_METHOD = "aggregateGenerationMethod";
+  @SerializedName(SERIALIZED_NAME_AGGREGATE_GENERATION_METHOD)
+  private AggregateGenerationMethod aggregateGenerationMethod;
 
   public static final String SERIALIZED_NAME_AUTHOR = "author";
   @SerializedName(SERIALIZED_NAME_AUTHOR)
@@ -160,6 +165,28 @@ public class Creative {
 
   public void setAdvertiserId(String advertiserId) {
     this.advertiserId = advertiserId;
+  }
+
+
+  public Creative aggregateGenerationMethod(AggregateGenerationMethod aggregateGenerationMethod) {
+    
+    this.aggregateGenerationMethod = aggregateGenerationMethod;
+    return this;
+  }
+
+   /**
+   * Get aggregateGenerationMethod
+   * @return aggregateGenerationMethod
+  **/
+  @javax.annotation.Nullable
+
+  public AggregateGenerationMethod getAggregateGenerationMethod() {
+    return aggregateGenerationMethod;
+  }
+
+
+  public void setAggregateGenerationMethod(AggregateGenerationMethod aggregateGenerationMethod) {
+    this.aggregateGenerationMethod = aggregateGenerationMethod;
   }
 
 
@@ -505,6 +532,7 @@ public class Creative {
     Creative creative = (Creative) o;
     return Objects.equals(this.adaptiveAttributes, creative.adaptiveAttributes) &&
         Objects.equals(this.advertiserId, creative.advertiserId) &&
+        Objects.equals(this.aggregateGenerationMethod, creative.aggregateGenerationMethod) &&
         Objects.equals(this.author, creative.author) &&
         Objects.equals(this.datasetId, creative.datasetId) &&
         Objects.equals(this.description, creative.description) &&
@@ -527,7 +555,7 @@ public class Creative {
 
   @Override
   public int hashCode() {
-    return Objects.hash(adaptiveAttributes, advertiserId, author, datasetId, description, dynamicAttributes, format, htmlTagAttributes, id, imageAttributes, name, showcaseAttributes, socialSettings, status, vastTagAttributes, additionalProperties);
+    return Objects.hash(adaptiveAttributes, advertiserId, aggregateGenerationMethod, author, datasetId, description, dynamicAttributes, format, htmlTagAttributes, id, imageAttributes, name, showcaseAttributes, socialSettings, status, vastTagAttributes, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -543,6 +571,7 @@ public class Creative {
     sb.append("class Creative {\n");
     sb.append("    adaptiveAttributes: ").append(toIndentedString(adaptiveAttributes)).append("\n");
     sb.append("    advertiserId: ").append(toIndentedString(advertiserId)).append("\n");
+    sb.append("    aggregateGenerationMethod: ").append(toIndentedString(aggregateGenerationMethod)).append("\n");
     sb.append("    author: ").append(toIndentedString(author)).append("\n");
     sb.append("    datasetId: ").append(toIndentedString(datasetId)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
@@ -581,6 +610,7 @@ public class Creative {
     openapiFields = new HashSet<String>();
     openapiFields.add("adaptiveAttributes");
     openapiFields.add("advertiserId");
+    openapiFields.add("aggregateGenerationMethod");
     openapiFields.add("author");
     openapiFields.add("datasetId");
     openapiFields.add("description");
@@ -628,6 +658,10 @@ public class Creative {
       }
       if (!jsonObj.get("advertiserId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `advertiserId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("advertiserId").toString()));
+      }
+      // validate the optional field `aggregateGenerationMethod`
+      if (jsonObj.get("aggregateGenerationMethod") != null && !jsonObj.get("aggregateGenerationMethod").isJsonNull()) {
+        AggregateGenerationMethod.validateJsonObject(jsonObj.getAsJsonObject("aggregateGenerationMethod"));
       }
       if (!jsonObj.get("author").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `author` to be a primitive type in the JSON string but got `%s`", jsonObj.get("author").toString()));

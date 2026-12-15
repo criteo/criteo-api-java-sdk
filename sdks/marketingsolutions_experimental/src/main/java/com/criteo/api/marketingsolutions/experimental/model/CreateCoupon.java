@@ -16,6 +16,7 @@ package com.criteo.api.marketingsolutions.experimental.model;
 import java.util.Objects;
 import java.util.Arrays;
 import com.criteo.api.marketingsolutions.experimental.model.CreateImageSlide;
+import com.criteo.api.marketingsolutions.experimental.model.GenerationMethod;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -48,7 +49,7 @@ import java.util.Set;
 import com.criteo.api.marketingsolutions.experimental.JSON;
 
 /**
- * Entity to create a Coupon
+ * Entity to create a Coupon  The optional generationMethod applies to the whole coupon (all sizes and slides). When it is omitted,  the coupon stays undeclared (all flags false, declaredBy unknown): the slides are not verified  with content credentials (C2PA). The declaration is set at creation only and cannot be changed later.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class CreateCoupon {
@@ -114,6 +115,10 @@ public class CreateCoupon {
   public static final String SERIALIZED_NAME_FORMAT = "format";
   @SerializedName(SERIALIZED_NAME_FORMAT)
   private FormatEnum format;
+
+  public static final String SERIALIZED_NAME_GENERATION_METHOD = "generationMethod";
+  @SerializedName(SERIALIZED_NAME_GENERATION_METHOD)
+  private GenerationMethod generationMethod;
 
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -235,6 +240,28 @@ public class CreateCoupon {
 
   public void setFormat(FormatEnum format) {
     this.format = format;
+  }
+
+
+  public CreateCoupon generationMethod(GenerationMethod generationMethod) {
+    
+    this.generationMethod = generationMethod;
+    return this;
+  }
+
+   /**
+   * Get generationMethod
+   * @return generationMethod
+  **/
+  @javax.annotation.Nullable
+
+  public GenerationMethod getGenerationMethod() {
+    return generationMethod;
+  }
+
+
+  public void setGenerationMethod(GenerationMethod generationMethod) {
+    this.generationMethod = generationMethod;
   }
 
 
@@ -483,6 +510,7 @@ public class CreateCoupon {
         Objects.equals(this.description, createCoupon.description) &&
         Objects.equals(this.endDate, createCoupon.endDate) &&
         Objects.equals(this.format, createCoupon.format) &&
+        Objects.equals(this.generationMethod, createCoupon.generationMethod) &&
         Objects.equals(this.id, createCoupon.id) &&
         Objects.equals(this.images, createCoupon.images) &&
         Objects.equals(this.landingPageUrl, createCoupon.landingPageUrl) &&
@@ -500,7 +528,7 @@ public class CreateCoupon {
 
   @Override
   public int hashCode() {
-    return Objects.hash(adSetId, description, endDate, format, id, images, landingPageUrl, name, rotationsNumber, showDuration, showEvery, startDate, additionalProperties);
+    return Objects.hash(adSetId, description, endDate, format, generationMethod, id, images, landingPageUrl, name, rotationsNumber, showDuration, showEvery, startDate, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -518,6 +546,7 @@ public class CreateCoupon {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    endDate: ").append(toIndentedString(endDate)).append("\n");
     sb.append("    format: ").append(toIndentedString(format)).append("\n");
+    sb.append("    generationMethod: ").append(toIndentedString(generationMethod)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    images: ").append(toIndentedString(images)).append("\n");
     sb.append("    landingPageUrl: ").append(toIndentedString(landingPageUrl)).append("\n");
@@ -553,6 +582,7 @@ public class CreateCoupon {
     openapiFields.add("description");
     openapiFields.add("endDate");
     openapiFields.add("format");
+    openapiFields.add("generationMethod");
     openapiFields.add("id");
     openapiFields.add("images");
     openapiFields.add("landingPageUrl");
@@ -605,6 +635,10 @@ public class CreateCoupon {
       }
       if (!jsonObj.get("format").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `format` to be a primitive type in the JSON string but got `%s`", jsonObj.get("format").toString()));
+      }
+      // validate the optional field `generationMethod`
+      if (jsonObj.get("generationMethod") != null && !jsonObj.get("generationMethod").isJsonNull()) {
+        GenerationMethod.validateJsonObject(jsonObj.getAsJsonObject("generationMethod"));
       }
       if ((jsonObj.get("id") != null && !jsonObj.get("id").isJsonNull()) && !jsonObj.get("id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));

@@ -15,6 +15,7 @@ package com.criteo.api.marketingsolutions.experimental.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.criteo.api.marketingsolutions.experimental.model.GenerationMethod;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -51,6 +52,10 @@ import com.criteo.api.marketingsolutions.experimental.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ImageSetBase64 {
+  public static final String SERIALIZED_NAME_GENERATION_METHODS = "generationMethods";
+  @SerializedName(SERIALIZED_NAME_GENERATION_METHODS)
+  private List<GenerationMethod> generationMethods = null;
+
   public static final String SERIALIZED_NAME_HEADLINE_TEXT = "headlineText";
   @SerializedName(SERIALIZED_NAME_HEADLINE_TEXT)
   private String headlineText;
@@ -61,6 +66,36 @@ public class ImageSetBase64 {
 
   public ImageSetBase64() {
   }
+
+  public ImageSetBase64 generationMethods(List<GenerationMethod> generationMethods) {
+    
+    this.generationMethods = generationMethods;
+    return this;
+  }
+
+  public ImageSetBase64 addGenerationMethodsItem(GenerationMethod generationMethodsItem) {
+    if (this.generationMethods == null) {
+      this.generationMethods = new ArrayList<>();
+    }
+    this.generationMethods.add(generationMethodsItem);
+    return this;
+  }
+
+   /**
+   * Optional declarations parallel to imageBase64Strings. When non-empty, the array must have the same length.  Every file is verified by its content credentials (C2PA): an AI claim found there replaces the declared  aiGenerated and aiModified and is stored with declaredBy c2pa. Without an AI claim the declaration is stored  with declaredBy selfDeclared, and an omitted entry is stored as not AI.
+   * @return generationMethods
+  **/
+  @javax.annotation.Nullable
+
+  public List<GenerationMethod> getGenerationMethods() {
+    return generationMethods;
+  }
+
+
+  public void setGenerationMethods(List<GenerationMethod> generationMethods) {
+    this.generationMethods = generationMethods;
+  }
+
 
   public ImageSetBase64 headlineText(String headlineText) {
     
@@ -165,7 +200,8 @@ public class ImageSetBase64 {
       return false;
     }
     ImageSetBase64 imageSetBase64 = (ImageSetBase64) o;
-    return Objects.equals(this.headlineText, imageSetBase64.headlineText) &&
+    return Objects.equals(this.generationMethods, imageSetBase64.generationMethods) &&
+        Objects.equals(this.headlineText, imageSetBase64.headlineText) &&
         Objects.equals(this.imageBase64Strings, imageSetBase64.imageBase64Strings)&&
         Objects.equals(this.additionalProperties, imageSetBase64.additionalProperties);
   }
@@ -176,7 +212,7 @@ public class ImageSetBase64 {
 
   @Override
   public int hashCode() {
-    return Objects.hash(headlineText, imageBase64Strings, additionalProperties);
+    return Objects.hash(generationMethods, headlineText, imageBase64Strings, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -190,6 +226,7 @@ public class ImageSetBase64 {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ImageSetBase64 {\n");
+    sb.append("    generationMethods: ").append(toIndentedString(generationMethods)).append("\n");
     sb.append("    headlineText: ").append(toIndentedString(headlineText)).append("\n");
     sb.append("    imageBase64Strings: ").append(toIndentedString(imageBase64Strings)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -215,6 +252,7 @@ public class ImageSetBase64 {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
+    openapiFields.add("generationMethods");
     openapiFields.add("headlineText");
     openapiFields.add("imageBase64Strings");
 
@@ -240,6 +278,20 @@ public class ImageSetBase64 {
       for (String requiredField : ImageSetBase64.openapiRequiredFields) {
         if (jsonObj.get(requiredField) == null) {
           throw new IllegalArgumentException(String.format("The required field `%s` is not found in the JSON string: %s", requiredField, jsonObj.toString()));
+        }
+      }
+      if (jsonObj.get("generationMethods") != null && !jsonObj.get("generationMethods").isJsonNull()) {
+        JsonArray jsonArraygenerationMethods = jsonObj.getAsJsonArray("generationMethods");
+        if (jsonArraygenerationMethods != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("generationMethods").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `generationMethods` to be an array in the JSON string but got `%s`", jsonObj.get("generationMethods").toString()));
+          }
+
+          // validate the optional field `generationMethods` (array)
+          for (int i = 0; i < jsonArraygenerationMethods.size(); i++) {
+            GenerationMethod.validateJsonObject(jsonArraygenerationMethods.get(i).getAsJsonObject());
+          };
         }
       }
       if ((jsonObj.get("headlineText") != null && !jsonObj.get("headlineText").isJsonNull()) && !jsonObj.get("headlineText").isJsonPrimitive()) {

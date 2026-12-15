@@ -2,14 +2,14 @@
 
 # AdSetTargetingDealIdsDisableResultResource
 
-A class that represents a ValueType in a guild compliant way
+A top-level object that encapsulates a Criteo API response for a single value
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**attributes** | **Object** | Result of the AdSetTargetingDealIds disabling |  [optional] |
-|**type** | **String** |  |  [optional] |
+|**attributes** | **Object** | Outcome of disabling the deal id targeting of an ad set. |  [optional] |
+|**type** | **String** | Type of the resource. |  [optional] |
 
 
 

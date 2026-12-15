@@ -13,11 +13,11 @@ A campaign. A campaign groups line items that share attribution settings, flight
 |**billByRetailerId** | **String** | The retailer this campaign is associated with, set only on creation. Required when using a  retailer budget balance. |  [optional] |
 |**budgetDetails** | [**CampaignBudgetModel**](CampaignBudgetModel.md) |  |  [optional] |
 |**buyType** | [**BuyTypeEnum**](#BuyTypeEnum) | Buy type of campaign, set only on creation. |  [optional] |
+|**campaignId** | **String** | Campaign ID, generated internally by Criteo. |  [optional] |
+|**campaignName** | **String** | Campaign name; must be unique within an Account. |  [optional] |
 |**campaignType** | [**CampaignTypeEnum**](#CampaignTypeEnum) | Type of campaign, set only on creation. |  [optional] |
 |**companyName** | **String** | This optional field, exclusively accessible to marketplaces within the European Union (in  compliance with the Digital Service Act - DSA), will display the name of the company  associated with the advertisement. |  [optional] |
 |**createdAt** | **OffsetDateTime** | Timestamp of campaign creation, in UTC. |  [optional] |
-|**id** | **String** | Campaign ID, generated internally by Criteo. |  [optional] |
-|**name** | **String** | Campaign name; must be unique within an Account. |  [optional] |
 |**objective** | [**ObjectiveEnum**](#ObjectiveEnum) | Objective of a campaign. |  [optional] |
 |**onBehalfCompanyName** | **String** | This optional field, exclusively accessible to marketplaces within the European Union (in  compliance with the Digital Service Act - DSA), will display the name of the company (on  behalf of companyName) associated with the advertisement. |  [optional] |
 |**regulatedCategory** | [**RegulatedCategoryEnum**](#RegulatedCategoryEnum) | Regulated category the campaign advertises in, set only on creation. |  [optional] |
